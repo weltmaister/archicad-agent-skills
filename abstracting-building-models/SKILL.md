@@ -1,9 +1,9 @@
 ---
 name: abstracting-building-models
-description: Use when asked to turn architectural drawings — floor plans, sections, elevations, site plans, details, PDFs, or scans — into a structured parametric building model; to read or interpret measured/dimensioned drawings; to extract building geometry with evidence and uncertainty; to produce BIM-ready parametric JSON; or to prepare an evidence-backed intermediate model for Archicad automation.
+description: Turns architectural drawings (plans, sections, elevations, scans) into an evidence-backed parametric building model with uncertainty tracking. Use when measured drawings must be read or interpreted, building geometry extracted, BIM-ready JSON produced, or input prepared for Archicad automation.
 license: MIT
 metadata:
-  version: 2.0.0
+  version: 2.0.1
   author: weltmaister
 ---
 
