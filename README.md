@@ -27,7 +27,7 @@ not part of this repository.
 
 ## Requirements
 
-- Archicad 25–30 (Windows or macOS) with the [Tapir add-on](https://github.com/ENZYME-APD/tapir-archicad-automation/releases) installed — the skill is synced to Tapir 2.0.0; older releases work with the version gates it documents
+- Archicad 25–30 (Windows or macOS) with the [Tapir add-on](https://github.com/ENZYME-APD/tapir-archicad-automation/releases) installed — the skill is synced to Tapir 2.0.1; older releases work with the version gates it documents
 - An open Archicad project (the JSON port only listens while a project is open)
 - An agent runtime that can reach `localhost` of the Archicad host (ports 19723–19743)
 

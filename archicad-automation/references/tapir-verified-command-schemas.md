@@ -232,6 +232,40 @@ These fields exist since release 1.5.4; older releases return `4002`. **Verified
 - **`GetDetailsOfElements` → `floorPlanPolygons`** (#437): optional per-element output — the cut-fill contour polygons as drawn in the floor plan, works for elements on any story (`allStories`) without switching the active view. Useful for outline extraction / overlay proofs.
 - **`ChangeWindow` → `storyIndex`** (#437): documented to switch the active story by index with `windowType:'FloorPlan'`, but a silent no-op on every release up to 1.6.0. **Works since 1.7.0** (#752, see the 1.7.0 section). `ChangeWindow {navigatorItemId}` is AC27+ only; AC25/AC26 reject it.
 
+## New since release 2.0.1 (2026-11-23, 42 new commands, 789 → 831)
+
+Live-verified on AC26 and AC28 (GER, 2026-11-23, untitled projects from the office templates;
+probe texts deleted and counted back):
+
+- **Multi-line texts work** (#2461, fixed by #2462): `CreateTexts` and `ModifyTexts` with a long
+  first line followed by shorter ones (`"…long line\nkurz\nx"`) succeed on both versions — up to
+  2.0.0 they failed with -2130312696. Each line is written as its own paragraph (#2874).
+- **Text read-back changed:** `GetDetailsOfElements` returns `text` and the new `rawText` with
+  `\n` between lines (no longer `\r`), the new `lines` array (the lines as Archicad breaks them)
+  and `runs` whose text ends in `\n` per paragraph. Compare against `text` or `lines`.
+- **`docs/commands.json` is only an index now**: the schemas moved to
+  `docs/commands/<group>.json`. `scripts/ac_lookup.py` follows the index (older caches are
+  expanded on first use).
+
+From the release and the merged pull requests, **not verified live — probe before relying on
+them**:
+
+- New commands: stories (`InsertStory`, `ModifyStory`, `DeleteStory`), cameras and camera sets
+  (`Create/ModifyCameras`, `Create/ModifyCameraSets`), `Create/ModifyAngleDimensions`,
+  `CreateRadialDimensions`, `Create/ModifyChangeMarkers`, `Create/ModifyPictures`,
+  `ModifyPolylines`, `ModifyHatches`, `ModifyLayers`, `ModifyCurtainWallPanels`, element fields
+  (`Get/SetElementFields`, `GetElementFieldDefinitions`, `Get/SetFieldsOfElementDefaults`),
+  `Recreate*` for doors, windows, skylights, zones, stairs, railings, curtain walls and angle
+  dimensions, `MergeFile`, `Create3DDocuments`, `GetTypedPropertyValuesOfElements`,
+  `GetProfileValuesOfElements`, `SetInteriorElevationsDetails`, `ChangeLayoutSubsetSettings`.
+- `GetElementsInDrawOrder` leaves out items whose element cannot be read (#2492/#2744); the
+  crash (#1548) was already fixed in 2.0.0.
+- `CreateStairs`: `treadDepth` is read back correctly (#2601).
+- `CreateLabels` keeps the favorite's text when neither `text` nor `runs` is given;
+  `ModifyTexts` takes `position` as `GetDetailsOfElements` reads it, and the wrap width reads
+  back as `width`.
+- `ModifyDetailMarkers` boundary `penIndex` (-2130312311 on 2.0.0) was **not re-tested**.
+
 ## New since release 1.8.0 (2026-11-02, monthly minor release)
 
 Live-verified on AC26 and AC28 (GER, 2026-11-03, untitled projects, Archicad in demo mode) with

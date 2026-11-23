@@ -2,13 +2,13 @@
 """Look things up before writing Archicad automation: Tapir commands, Archicad API limits and the
 official Graphisoft Archicad Help of the version and language in use.
 
-    python ac_lookup.py cmd <name|regex> [--tapir 2.0.0]     schema, "since", verified notes
-    python ac_lookup.py find <words> [--tapir 2.0.0]         commands whose name/description match
+    python ac_lookup.py cmd <name|regex> [--tapir 2.0.1]     schema, "since", verified notes
+    python ac_lookup.py find <words> [--tapir 2.0.1]         commands whose name/description match
     python ac_lookup.py limits <words>                        rows of Tapir's "API limits" page
     python ac_lookup.py help <words> --ac 28 [--lang GER] [-n 5] [--full]
                                                              best Help pages (title, link, excerpt)
     python ac_lookup.py build-help --ac 28 [--lang GER]       (re)build the local Help index
-    python ac_lookup.py sources [--tapir 2.0.0]              refresh commands.json / limits for a release
+    python ac_lookup.py sources [--tapir 2.0.1]              refresh commands.json / limits for a release
 
 Data lives OUTSIDE the skill folder (Graphisoft Help text is copyrighted - never commit it):
     $AC_LOOKUP_DATA, default ~/.cache/archicad-lookup/
@@ -52,13 +52,31 @@ def tapir_dir(tag: str) -> Path:
     return DATA / "tapir" / tag
 
 
+def is_index(d: dict) -> bool:
+    """Since Tapir 2.0.1 docs/commands.json is an index; the schemas live in docs/commands/<group>.json."""
+    return isinstance(d, dict) and "groups" in d and not any("inputSchema" in c for c in d.get("commands", []))
+
+
+def expand_index(d: dict, ref: str) -> dict:
+    slugs = [g["slug"] for g in d["groups"]]
+    with ThreadPoolExecutor(8) as ex:
+        parts = list(ex.map(lambda s: json.loads(fetch(TAPIR_RAW.format(ref=ref, file=f"commands/{s}.json"), 120)), slugs))
+    full = {k: v for k, v in d.items() if k != "groups"}
+    full["commands"] = [c for p in parts for c in p.get("commands", [])]
+    full["schemaDefinitions"] = {k: v for p in parts for k, v in (p.get("schemaDefinitions") or {}).items()}
+    return full
+
+
 def ensure_tapir(tag: str) -> Path:
     d = tapir_dir(tag)
+    ref = "main" if tag == "main" else tag
     if not (d / "commands.json").exists():
         d.mkdir(parents=True, exist_ok=True)
-        ref = "main" if tag == "main" else tag
         for f in ("commands.json", "limits/index.md"):
             (d / f.replace("/", "_")).write_bytes(fetch(TAPIR_RAW.format(ref=ref, file=f), 120))
+    data = json.loads((d / "commands.json").read_text(encoding="utf-8"))
+    if is_index(data):
+        (d / "commands.json").write_text(json.dumps(expand_index(data, ref)), encoding="utf-8")
     return d
 
 
@@ -239,10 +257,13 @@ def cmd_sources(a):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):  # notes contain arrows and dashes; a cp1252 console would abort
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in ("cmd", "find", "limits"):
-        s = sub.add_parser(name); s.add_argument("query"); s.add_argument("--tapir", default="2.0.0")
+        s = sub.add_parser(name); s.add_argument("query"); s.add_argument("--tapir", default="2.0.1")
         s.add_argument("-n", type=int, default=10); s.add_argument("--full", action="store_true")
     for name in ("help", "build-help"):
         s = sub.add_parser(name)
@@ -250,7 +271,7 @@ def main():
             s.add_argument("query"); s.add_argument("-n", type=int, default=5)
             s.add_argument("--full", action="store_true"); s.add_argument("--any", action="store_true")
         s.add_argument("--ac", required=True); s.add_argument("--lang", default="GER")
-    s = sub.add_parser("sources"); s.add_argument("--tapir", default="2.0.0")
+    s = sub.add_parser("sources"); s.add_argument("--tapir", default="2.0.1")
     a = p.parse_args()
     {"cmd": cmd_cmd, "find": cmd_find, "limits": cmd_limits, "help": cmd_help,
      "build-help": cmd_build_help, "sources": cmd_sources}[a.cmd](a)

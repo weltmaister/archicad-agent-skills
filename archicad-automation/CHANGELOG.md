@@ -2,6 +2,22 @@
 
 SemVer; `metadata.version` in the SKILL.md frontmatter mirrors the current version.
 
+## [4.1.0] — 2026-11-23
+
+Synced to Tapir **2.0.1** (831 commands, 42 new), installed and live-probed on AC26 and AC28 (GER).
+
+- Full catalog regenerated from the 2.0.1 tag; new section "New since release 2.0.1" in
+  `references/tapir-verified-command-schemas.md`.
+- **Multi-line texts work** (verified AC26 + AC28): `CreateTexts`/`ModifyTexts` with several line
+  breaks succeed; read-back is `\n` with the new `rawText` and `lines` fields. The SKILL.md
+  workaround now applies to releases up to 2.0.0 only.
+- **`ac_lookup.py` fixed for 2.0.1**: `docs/commands.json` became an index, the schemas moved to
+  `docs/commands/<group>.json` — `cmd` showed "input: (none)" for every command. The script now
+  follows the index and expands caches fetched in the old way. Default `--tapir` is 2.0.1.
+- `ac_lookup.py` no longer aborts on a Windows (cp1252) console when a verified note contains
+  arrows or dashes; stdout is UTF-8 now.
+- Which channel: MCP 0.7.0 / multiconn 0.10.0 (801 commands, keyword search, `elements_query`).
+
 ## [4.0.1] — 2026-11-14
 
 Notes from a working session (AC28 GER, Tapir 1.8.1 dev build), each observed once and marked as

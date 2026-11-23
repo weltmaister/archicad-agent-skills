@@ -3,7 +3,7 @@ name: archicad-automation
 description: "Operates Archicad through the Tapir add-on's JSON API (HTTP ports 19723-19743): inspect projects, create/modify elements, dimensions, layers, attributes, sections, details, layouts, publishing. Use when Archicad or Tapir is to be driven; pair with abstracting-building-models for drawings or scans."
 license: MIT
 metadata:
-  version: 4.0.2
+  version: 4.1.0
   author: weltmaister
 ---
 
@@ -133,7 +133,10 @@ server rejects `archicad_call_tool` until discovery has run. Direct HTTP (below)
 which lags behind Tapir: `archicad_list_commands`/`archicad_get_command_schema` answer "not found"
 for newer commands and `archicad_call_tool` cannot send them (seen: MCP 0.6.8 / multiconn 0.9.7
 lacks the Tapir 2.0.0 commands `CreateDetailMarkers`, `ModifyStairs`, `GetPublisherSets`,
-`Get/SetSectionsAndElevationsDetails`). Division of labour: the MCP for commands it lists (schema
+`Get/SetSectionsAndElevationsDetails`; MCP 0.7.0 / multiconn 0.10.0 lists 801 commands, so
+Tapir 2.0.1's new ones are still missing there). MCP 0.7.0 adds keyword search to
+`archicad_list_commands` and an `elements_query` command (type, property, layer and
+classification filters; needs Tapir 2.0.0 or newer). Division of labour: the MCP for commands it lists (schema
 validation, logging, jobs); `ac_lookup.py` for the schema of the connected Tapir release, the API
 limits and the Archicad Help; direct HTTP for commands the MCP does not list yet.
 An agent whose shell runs in a sandbox (a VM, a container) cannot reach the host's Archicad ports
@@ -188,7 +191,7 @@ check each item for an `elementId` vs. an `error` object.
 |---|---|
 | `scripts/ac_lookup.py` | **Look-up tool** (step 5 above): command schemas per Tapir release, API limits, the official Archicad Help per version/language. |
 | `references/tapir-verified-command-schemas.md` | **Read first.** Hand-verified field names, gotchas, and version gates for the most-used commands. The authority when unsure about a payload. |
-| `references/tapir-full-command-catalog.md` | Complete command list (Tapir 2.0.0, 789 commands) with input/response schemas — offline fallback for `ac_lookup.py cmd`. |
+| `references/tapir-full-command-catalog.md` | Complete command list (Tapir 2.0.1, 831 commands) with input/response schemas — offline fallback for `ac_lookup.py cmd`. |
 | `references/tapir-http-direct-protocol.md` | Protocol details, error semantics, command family overview. |
 | `references/modeling-rule-catalog.md` + `scripts/modeling_rules.py` | Fixed modelling rules for `build_from_model.py`: rule IDs with source/implementation/check, role table, situational defaults, live-proven API limits. |
 | `references/wall-reference-lines-and-opening-placement.md` | Wall reference-line direction rules, clean junctions, opening placement. |
@@ -419,11 +422,11 @@ Sources: Graphisoft Help "About Details" and "Create a Detail Drawing Viewpoint 
   layer during creation, set `details.layerIndex` to the target dimension layer (moving onto a
   hidden target layer works), hide it again. The same applies to probe dimensions — delete them
   while their layer is visible and check results.
-- **Multi-line texts**: on releases up to 2.0.0, `CreateTexts`/`ModifyTexts` fail
-  (-2130312696 "Failed to create new Text" / "Failed to modify the Text") when a line is longer
-  than the line after it — in practice with two or more line breaks. Fixed after 2.0.0 (#2461,
-  #2462); until then write one line break at most, or let the text box wrap a long line. Line breaks
-  are written as `\r` and read back as `\n` — compare texts with both forms.
+- **Multi-line texts** work since Tapir 2.0.1 (#2462, verified AC26 + AC28): `CreateTexts` and
+  `ModifyTexts` take `\n` line breaks, and `GetDetailsOfElements` reads back `text`/`rawText` with
+  `\n` plus a `lines` array. On releases up to 2.0.0 they fail (-2130312696 "Failed to create new
+  Text" / "Failed to modify the Text") when a line is longer than the line after it — there write
+  one line break at most or let the text box wrap, and expect `\r` in the read-back.
 - **Texts**: in floor plans pass `floorIndex` to `CreateTexts` (without it the text lands on floor 0;
   `SetDetailsOfElements.floorIndex` on texts is ignored). Text angle = direction of the edge it
   labels; `flipEnabled` keeps it readable. Texts over cut fills (walls): raise `drawIndex`. A text
