@@ -249,7 +249,9 @@ check each item for an `elementId` vs. an `error` object.
   returned. Affected: `GetLibraryPartScripts`, `Get/SetLinkedPropertyObjectsOfElements`,
   `GetClassificationItemVisibility`, `GetHotlinkDesignOptionTables`, `CreateAnalyticalLoads`.
   On 2.0.2 send these only with items copied exactly from the schema (`ac_lookup.py cmd`), save
-  the project first. Fixed by #3211 after the release (expected in 2.0.3); AC26/AC28 not tested.
+  the project first. Fixed by #3211 after the release (expected in 2.0.3). Confirmed on AC26 and AC28
+  too (2026-12-01): the catalog checks `classifications_of_attributes`/`_elements` close Archicad on
+  2.0.2 and pass on 2.0.1.
 - **Queries act on the active window** — `GetElementsByType` without `databases` lists the active
   view's elements (a section, say), not the floor plan. Check `GetCurrentWindowType`; pass
   `databases` or `ChangeWindow` first.

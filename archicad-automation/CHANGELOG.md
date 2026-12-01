@@ -4,6 +4,9 @@ SemVer; `metadata.version` in the SKILL.md frontmatter mirrors the current versi
 
 ## [4.3.0] — 2026-12-01
 
+- Catalog AC26/AC28 against 2.0.1: crash confirmed on AC26/AC28, four schema regressions
+  (`SetGDLDate`, `ModifyRoofs`/`ModifyShells` trimming body, module data, AC26 `GetModelExtent`).
+
 Synced to Tapir **2.0.2** (836 commands, 5 new), installed on AC26, AC28 and AC30 (GER); load
 and availability of the new commands verified live, `GetZoneStampOfDefaults` called on all three.
 

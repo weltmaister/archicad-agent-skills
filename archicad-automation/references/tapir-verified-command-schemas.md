@@ -292,6 +292,15 @@ answers 2.0.2, `API.IsAddOnCommandAvailable` is true for all five new commands o
   `GetLibraryPartScripts`, `Get/SetLinkedPropertyObjectsOfElements`,
   `GetClassificationItemVisibility`, `GetHotlinkDesignOptionTables`, `CreateAnalyticalLoads` —
   a wrong item crashes Archicad instead of returning a schema error.
+  Confirmed on AC26/AC28/AC30 (Windows); on AC26/AC28 the catalog checks
+  `classifications_of_attributes`, `classifications_of_elements` (both) and
+  `set_library_part_scripts_embedded_part` (AC28) close Archicad on 2.0.2 and pass on 2.0.1.
+- **Regressions against 2.0.1 (catalog AC26/AC28 GER, 2026-12-01; the same schema refactor):**
+  `SetGDLDate` accepts a bare integer, a date without seconds and a month out of range — and
+  writes them (the year becomes 2030); `ModifyRoofs`/`ModifyShells` no longer refuse a trimming
+  body of the other element type, an unknown one or `Editable`; module data without content is
+  no longer rejected; AC26 only: `GetModelExtent` answers "Failed to get the model extent".
+  Validate these inputs yourself on 2.0.2 and read the result back.
 - `DuplicateAttributes {attributes:[{attributeId|attributeType+attributeIndex, newName}]}` —
   copies any creatable attribute (layers, line types, fills, composites, surfaces, layer
   combinations, zone categories, profiles, pen tables, MEP systems, operation profiles, building
