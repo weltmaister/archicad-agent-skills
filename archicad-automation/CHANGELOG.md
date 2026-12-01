@@ -2,6 +2,31 @@
 
 SemVer; `metadata.version` in the SKILL.md frontmatter mirrors the current version.
 
+## [4.3.0] — 2026-12-01
+
+Synced to Tapir **2.0.2** (836 commands, 5 new), installed on AC26, AC28 and AC30 (GER); load
+and availability of the new commands verified live, `GetZoneStampOfDefaults` called on all three.
+
+- Golden rule: 2.0.2 can crash Archicad on a malformed item for six input schemas (#3202/#3210,
+  fixed by #3211 after the release).
+- New section "New since release 2.0.2": `DuplicateAttributes`, `Get/SetZoneStampOfDefaults`,
+  `ModifyRadialDimensions`, `GetPolygonVertexIdsOfElements`, `SetDetailsOfElements.keepPosition`,
+  `GetDetailsOfElements.readFromOtherDatabases`, `CreateLabels` default content, staggered sections.
+- Full catalog regenerated from the 2.0.2 tag; `ac_lookup.py` default `--tapir 2.0.2`.
+- Which channel: MCP 0.7.1 / multiconn 0.10.1 (Tapir 2.0.1, 843 commands; GitHub only), tool
+  names in snake_case with group prefix.
+
+## [4.2.1] — 2026-11-29
+
+- Element fields verified live on AC30 GER with Tapir 2.0.1: `SetElementFields` can answer
+  `success:false` although other fields of the same call were changed — verify by read-back.
+
+## [4.2.0] — 2026-11-29
+
+- `ac_lookup.py fields <type> [path-regex] [--status]` reads the field-coverage checklist
+  (archicad-api.com/field-coverage): which settings a command writes by name and which only the
+  generic `Get/SetElementFields` reach. New look-up step 3 in SKILL.md, test `test_ac_lookup_fields.py`.
+
 ## [4.1.0] — 2026-11-23
 
 Synced to Tapir **2.0.1** (831 commands, 42 new), installed and live-probed on AC26 and AC28 (GER).

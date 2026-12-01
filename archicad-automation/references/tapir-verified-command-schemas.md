@@ -15,7 +15,7 @@ All commands go through the `API.ExecuteAddOnCommand` envelope (see SKILL.md "Pr
 3. **Field probes** for version-sensitive fields (create a probe element far outside the model, read back, delete): `CreateWalls.arcAngle` → `4002 additionalProperties` means **< 1.5.4**; `GetStories` stories without `height` → **pre-#434**; `GetDetailsOfElements` wall details without `begThickness` → **<= 1.5.3**.
 4. Cache the result as a per-instance command/field matrix in the project folder and consult it instead of re-probing.
 
-Known variance (verified live). Release gates: **1.5.4** (roll-up #428–#457), **1.5.5** (+ #449 Morph, #458–#462), **1.5.6/1.5.7/1.5.8/1.5.9/1.6.0/1.7.0** (own sections below), **1.7.1** (2026-10-15), **1.7.2** (2026-10-19), **1.7.3** (2026-10-26), **1.8.0 = current** (2026-11-02; own sections below). Tapir's own auto-update (since 1.7.0) offers new releases at Archicad start; **identify each instance by `API.GetProductInfo`, never by its port** — ports follow the start order. Since 2026-10 upstream releases **weekly** (Mondays; the first release of a month is a minor, e.g. 1.7.0, the others patches 1.6.x) — expect frequent version bumps and probe per instance. "<= 1.5.3" = all older releases:
+Known variance (verified live). Release gates: **1.5.4** (roll-up #428–#457), **1.5.5** (+ #449 Morph, #458–#462), **1.5.6/1.5.7/1.5.8/1.5.9/1.6.0/1.7.0** (own sections below), **1.7.1** (2026-10-15), **1.7.2** (2026-10-19), **1.7.3** (2026-10-26), **1.8.0** (2026-11-02), **2.0.0** (2026-11-09), **2.0.1** (2026-11-23), **2.0.2 = current** (2026-11-30; own sections below). Tapir's own auto-update (since 1.7.0) offers new releases at Archicad start; **identify each instance by `API.GetProductInfo`, never by its port** — ports follow the start order. Since 2026-10 upstream releases **weekly** (Mondays; the first release of a month is a minor, e.g. 1.7.0, the others patches 1.6.x) — expect frequent version bumps and probe per instance. "<= 1.5.3" = all older releases:
 
 | Feature | Releases <= 1.5.3 | Since release 1.5.4 (2026-07-21) |
 |---|---|---|
@@ -224,6 +224,55 @@ Tested on a Detail marker placed by hand in a section. Worksheet markers share t
 Requested upstream as #1377 (place markers; settable name, ID, clip polygon, marker settings;
 fail instead of silent success). Until then: place and edit Detail/Worksheet markers by hand.
 
+## Element fields (Get/SetElementFields, since 2.0.1) — verified live on AC30 GER, 2026-11-29
+
+Generic access to every field of an element's API struct by path (`thickness`, `refInd`,
+`shellBase.edgeTrim.sideAngle`, `note.noteFont`). Use when no Tapir command has a key for a
+setting; `ac_lookup.py fields <type> [path-regex]` tells which fields those are (checklist
+https://archicad-api.com/field-coverage/, JSON `api-coverage/field-coverage.json` in the Tapir
+repo, regenerated on every push to main; static estimate from the code).
+
+- `GetElementFieldDefinitions {elementType}` → `structName`, `fields[] {path, type, kind, size,
+  readOnly, ?variant}`. Generated from the **Archicad 29 and 30 DevKit headers; other Archicad
+  versions answer "not available"** (Tapir docs). So on AC25–AC28 the whole family is unusable —
+  fall back to the typed commands, GDL parameters or the UI.
+- `GetElementFields {elements, ?fields}` → `elementFields[] {elementType, structName, fields,
+  ?missingFields, ?inactiveFields}` (or ErrorItem). `inactiveFields` = union members that are not
+  the active variant (e.g. `u.planeRoof.*` on a polyroof).
+- `SetElementFields {elementsWithFields[] {elementId, fields:{path: value}}, ?dryRun}` →
+  `executionResults`. One undoable `ACAPI_Element_Change` with a mask of exactly the given
+  fields; **each value is read back and a value Archicad did not keep is reported as a failure
+  naming the field and the kept value** — the opposite of the "accepted and silently ignored"
+  class, if it holds. Still counter-read one element.
+- Tool defaults: `Get/SetFieldsOfElementDefaults {elementTypes/fieldsOfElementDefaults}` — same
+  paths; restore the old default afterwards (Tapir's own example does).
+- Before probing, check the Archicad version (`API.GetProductInfo`): on AC25–AC28 a probe only
+  confirms "not available" and proves nothing about the commands.
+- **Live results (Tapir 2.0.1, Archicad 30.0.0 GER R1 3001, INT template, throwaway wall):**
+  - `GetElementFieldDefinitions`: Wall → `API_WallType`, 65 fields (4 `readOnly`); Roof →
+    `API_RoofType`, 108 fields (`shellBase.*`, `roofClass` readOnly). `GetElementFields` without
+    `fields` returns all 65; optional values come as `{hasValue, value}` (`cutFillPen`, `refMat`).
+  - `dryRun:true` → `executionResults[] {success:true, wouldChange:{oldValue:{…}, newValue:{…}}}`,
+    model unchanged (read back).
+  - **Partial apply:** `SetElementFields {thickness:0.35, height:2.2}` on a **composite** wall →
+    `success:false`, error `-2130312311` "Archicad did not keep every value: thickness is 0.3. The
+    other given fields were changed." — `height` **was** changed (2.2, confirmed by
+    `GetDetailsOfElements` and `Get3DBoundingBoxes`). So `success:false` does NOT mean "nothing
+    changed": always read back every field, or set one field per call when atomicity matters.
+    Thickness of a composite wall comes from the composite; switch `modelElemStructureType`
+    (or use the typed commands) first — not tested.
+  - `refInd:3` (surface index) → not kept (stays 1), same error. `thickness:-1` → not kept,
+    same error, model intact. The read-back guard works: the "accepted and silently ignored"
+    class is reported here, not hidden.
+  - `hasWindow:true` (derived flag, `readOnly:false` in the definitions) → `success:true`; not
+    read back — treat derived flags as not writable until proven.
+  - `GetFieldsOfElementDefaults {elementTypes:["Wall"], fields:["thickness"]}` →
+    `fieldsOfElementDefaults[] {elementType, structName, fields}`. `SetFieldsOfElementDefaults`
+    not tested.
+  - The wall created by `CreateWalls` with `thickness:0.3` got the tool default
+    `structureType:"Composite"` (thickness came out 0.3 because the composite is 0.3).
+
+
 ## New since release 1.5.4 (#436/#437)
 
 These fields exist since release 1.5.4; older releases return `4002`. **Verified live (AC28):** `floorIndex=1` + `zCoordinate=0.25` → wall zMin exactly story level + offset (3.5); `floorPlanPolygons` returns the closed cut contour top-level in the details item; `GetStories.height` = level difference to the next story up (topmost has none).
@@ -231,6 +280,56 @@ These fields exist since release 1.5.4; older releases return `4002`. **Verified
 - **`SetDetailsOfElements` → `drawIndex`** (#436): repositions display order via `ACAPI_Grouping_Tool` (direct `drawIndex` set is a Graphisoft bug and silently ignored). Known limits: Door/Window/Skylight min level 7 (host-based stepping for 8–14); generic `Opening` immovable; multiple openings in the same host in one batch end at the same level.
 - **`GetDetailsOfElements` → `floorPlanPolygons`** (#437): optional per-element output — the cut-fill contour polygons as drawn in the floor plan, works for elements on any story (`allStories`) without switching the active view. Useful for outline extraction / overlay proofs.
 - **`ChangeWindow` → `storyIndex`** (#437): documented to switch the active story by index with `windowType:'FloorPlan'`, but a silent no-op on every release up to 1.6.0. **Works since 1.7.0** (#752, see the 1.7.0 section). `ChangeWindow {navigatorItemId}` is AC27+ only; AC25/AC26 reject it.
+
+## New since release 2.0.2 (2026-11-30, 5 new commands, 831 → 836)
+
+Installed 2026-12-01 on AC26 (7004), AC28 (7006) and AC30 (3001), all GER: `GetAddOnVersion`
+answers 2.0.2, `API.IsAddOnCommandAvailable` is true for all five new commands on all three, and
+`GetZoneStampOfDefaults` answers on all three (read-only call; the other new commands were
+**not** exercised live — probe before relying on them).
+
+- **Crash risk, see the golden rule in SKILL.md** (#3202/#3210, fix #3211 after the release):
+  `GetLibraryPartScripts`, `Get/SetLinkedPropertyObjectsOfElements`,
+  `GetClassificationItemVisibility`, `GetHotlinkDesignOptionTables`, `CreateAnalyticalLoads` —
+  a wrong item crashes Archicad instead of returning a schema error.
+- `DuplicateAttributes {attributes:[{attributeId|attributeType+attributeIndex, newName}]}` —
+  copies any creatable attribute (layers, line types, fills, composites, surfaces, layer
+  combinations, zone categories, profiles, pen tables, MEP systems, operation profiles, building
+  materials; not pens or fonts) under a new name; `attributeIds` per item, error per item.
+- `GetZoneStampOfDefaults` / `SetZoneStampOfDefaults {libraryPart|useStampOfCategory,
+  categoryAttributeId}` — the zone stamp (`stamp.index/name/guid/isMissing`) and Zone Category
+  of the Zone tool defaults. **Use when `CreateZones` fails because the default stamp is missing
+  from the loaded libraries** (`isMissing:true`). The change is saved with the project like a
+  change in the Zone Settings dialog. Live read on AC26 office template: "Raumstempel DIN 26",
+  category "Wohnen und Aufenthalt" (01 NUF); on the AC28/AC30 international templates "Zone Stamp 02".
+- `ModifyRadialDimensions {radialDimensionsWithDetails:[{elementId, linePen, marker, textHeight,
+  textPen, textPosition, textDirection, textContent, customText, showOrigin, onlyDimensionText,
+  prefix, textBox}]}` — the keys `CreateRadialDimensions` takes and `GetDetailsOfElements` returns.
+- `GetPolygonVertexIdsOfElements {elements}` — vertex IDs (and edge IDs) of each polygon point of
+  slabs, zones, roofs, meshes, fills …, outline and holes in `GetDetailsOfElements` order. The
+  docs date it "since 2.0.1"; it is first in the 2.0.2 release.
+- `SetDetailsOfElements` **`keepPosition`** (only with `floorIndex`): the element keeps its place
+  in the model when its home story changes (moved back by the level difference, openings cut into
+  it keep their height). Without it, changing `floorIndex` moves the element with the story.
+- `GetDetailsOfElements` **`readFromOtherDatabases`** (default false): reads an element of another
+  database (drawing on a closed layout, worksheet, section, master layout) in full without
+  opening a window; without it such elements return only header fields with `fromOtherDatabase:true`.
+  `GetDetailsOfElements` also reads MEP routes with segments, nodes and parts.
+- `CreateLabels` without `text`/`runs` and without a favorite keeps the Label tool's current content.
+- `CreateSections`: staggered section lines from `mainCoordinates` (an odd number of points is
+  refused); works from any window.
+- `SetDetailsOfElements` writes a Drawing's update type (`manualUpdate`).
+- `CreateStairs` takes a per-item `layerIndex`; Create/ModifyStairs read the walking direction
+  and walking line back.
+- `Get/SetProjectPreferences`: new pages Calculation Rules, Legacy, Imaging and Calculation,
+  Layouts, Data Safety.
+- Stricter refusals instead of false success: empty names in `Create…` attribute commands,
+  `SetActiveRenovationFilter` on a non-auto-rebuild viewpoint, `RenameNavigatorItem` on a
+  publisher-set root, `ModifyCurtainWalls` geometry of a slanted curtain wall; `ModifyMorphs`
+  fails when Archicad keeps the old story visibility; `CreateWalls`/`CreateMorphs` keep the given
+  visibility/contour/fill. Exclusive limits are enforced in the input schemas (e.g. zone letter
+  size `roomLSize` 0 is refused by the schema; fill pen ranges: background −1, foreground ≥ 1).
+- Marketplace scripts: "Reduce Polyline Points", "Stories to STL for 3D printing".
 
 ## New since release 2.0.1 (2026-11-23, 42 new commands, 789 → 831)
 

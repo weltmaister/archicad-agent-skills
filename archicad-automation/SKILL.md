@@ -3,7 +3,7 @@ name: archicad-automation
 description: "Operates Archicad through the Tapir add-on's JSON API (HTTP ports 19723-19743): inspect projects, create/modify elements, dimensions, layers, attributes, sections, details, layouts, publishing. Use when Archicad or Tapir is to be driven; pair with abstracting-building-models for drawings or scans."
 license: MIT
 metadata:
-  version: 4.1.0
+  version: 4.3.0
   author: weltmaister
 ---
 
@@ -76,14 +76,25 @@ a fake Archicad that mirrors live-measured behavior (`python -m unittest discove
    2. `ac_lookup.py limits <words>` — whether the Archicad API can do it at all (Tapir's "API
       limits" page, checked against the DevKits AC25–AC30). If not, say so and offer the
       workaround the page names instead of improvising.
-   3. **For a workflow that is new or domain-heavy** (details, sections/elevations, layouts and
+   3. `ac_lookup.py fields <type> [path-regex]` — **when a setting has no obvious key** in any
+      command (a roof's edge trim angle, a wall's surface indices, a dimension's note font): the
+      field-coverage checklist ([archicad-api.com/field-coverage](https://archicad-api.com/field-coverage/))
+      says per API struct field whether a Tapir command writes it by name, only reads it, or reaches
+      it only through the generic field commands. For "generic only" / "key, read" fields use
+      `GetElementFieldDefinitions` → `GetElementFields` → `SetElementFields` (tool defaults:
+      `Get/SetFieldsOfElementDefaults`; Tapir ≥ 2.0.1, Archicad 29/30 per the page) instead of
+      declaring the setting impossible. The checklist is a static code estimate: "written" does not
+      prove a command takes the field as input — verify by read-back. `success:false` from
+      `SetElementFields` can still mean the other fields WERE changed (verified AC30). Verified behaviour of the field
+      commands: `references/tapir-verified-command-schemas.md` → "Element fields".
+   4. **For a workflow that is new or domain-heavy** (details, sections/elevations, layouts and
       publishing, stairs and railings, zones, IFC, renovation, design options):
       `ac_lookup.py help "<words>" --ac <Archicad version> --lang <GER|INT|…>` — the matching pages
       of the official Graphisoft Archicad Help **of the version and language in use**, with link and
       excerpt (`--full` for the page text). Follow how Archicad itself models the task; Help terms
       are the user's menu names. Build the index once per version: `build-help --ac 28 --lang GER`.
-   4. Then the verified gotchas below and in the references. Routine, already-verified calls need
-      only steps 1 and 4.
+   5. Then the verified gotchas below and in the references. Routine, already-verified calls need
+      only steps 1 and 5.
 
    The Graphisoft Help text is copyrighted: keep the index local, quote only short excerpts with
    their link, never commit it.
@@ -133,8 +144,13 @@ server rejects `archicad_call_tool` until discovery has run. Direct HTTP (below)
 which lags behind Tapir: `archicad_list_commands`/`archicad_get_command_schema` answer "not found"
 for newer commands and `archicad_call_tool` cannot send them (seen: MCP 0.6.8 / multiconn 0.9.7
 lacks the Tapir 2.0.0 commands `CreateDetailMarkers`, `ModifyStairs`, `GetPublisherSets`,
-`Get/SetSectionsAndElevationsDetails`; MCP 0.7.0 / multiconn 0.10.0 lists 801 commands, so
-Tapir 2.0.1's new ones are still missing there). MCP 0.7.0 adds keyword search to
+`Get/SetSectionsAndElevationsDetails`; MCP 0.7.0 / multiconn 0.10.0 lists 801 commands;
+MCP 0.7.1 / multiconn 0.10.1 targets Tapir 2.0.1 with 843 commands, so Tapir 2.0.2's five new
+commands — `DuplicateAttributes`, `GetPolygonVertexIdsOfElements`, `Get/SetZoneStampOfDefaults`,
+`ModifyRadialDimensions` — are still missing there; verified 2026-12-01). MCP tool names are
+snake_case with a group prefix (`elements_get_element_fields`), not the Tapir names; search with
+`archicad_list_commands` first. MCP 0.7.1 is on GitHub only (tag `v0.7.1`, not on PyPI) and
+returns compact JSON. MCP 0.7.0 adds keyword search to
 `archicad_list_commands` and an `elements_query` command (type, property, layer and
 classification filters; needs Tapir 2.0.0 or newer). Division of labour: the MCP for commands it lists (schema
 validation, logging, jobs); `ac_lookup.py` for the schema of the connected Tapir release, the API
@@ -189,9 +205,9 @@ check each item for an `elementId` vs. an `error` object.
 
 | File | Use for |
 |---|---|
-| `scripts/ac_lookup.py` | **Look-up tool** (step 5 above): command schemas per Tapir release, API limits, the official Archicad Help per version/language. |
+| `scripts/ac_lookup.py` | **Look-up tool** (step 5 above): command schemas per Tapir release, API limits, field coverage (which settings need `Get/SetElementFields`), the official Archicad Help per version/language. |
 | `references/tapir-verified-command-schemas.md` | **Read first.** Hand-verified field names, gotchas, and version gates for the most-used commands. The authority when unsure about a payload. |
-| `references/tapir-full-command-catalog.md` | Complete command list (Tapir 2.0.1, 831 commands) with input/response schemas — offline fallback for `ac_lookup.py cmd`. |
+| `references/tapir-full-command-catalog.md` | Complete command list (Tapir 2.0.2, 836 commands) with input/response schemas — offline fallback for `ac_lookup.py cmd`. |
 | `references/tapir-http-direct-protocol.md` | Protocol details, error semantics, command family overview. |
 | `references/modeling-rule-catalog.md` + `scripts/modeling_rules.py` | Fixed modelling rules for `build_from_model.py`: rule IDs with source/implementation/check, role table, situational defaults, live-proven API limits. |
 | `references/wall-reference-lines-and-opening-placement.md` | Wall reference-line direction rules, clean junctions, opening placement. |
@@ -227,6 +243,13 @@ check each item for an `elementId` vs. an `error` object.
   (see "Recreating a single zone" in `references/tapir-verified-command-schemas.md`).
 - **Identify each Archicad by `API.GetProductInfo` / `GetProjectInfo`, never by its port** — ports
   follow the start order and swap between sessions.
+- **Tapir 2.0.2 can crash Archicad on a malformed input item** (#3202, #3210; seen on AC30 Win and
+  Mac): six input schemas got bare `$ref` alternatives in a `oneOf`, and Archicad's own schema
+  validator crashes on an item that matches neither — before Tapir's code runs, so no error is
+  returned. Affected: `GetLibraryPartScripts`, `Get/SetLinkedPropertyObjectsOfElements`,
+  `GetClassificationItemVisibility`, `GetHotlinkDesignOptionTables`, `CreateAnalyticalLoads`.
+  On 2.0.2 send these only with items copied exactly from the schema (`ac_lookup.py cmd`), save
+  the project first. Fixed by #3211 after the release (expected in 2.0.3); AC26/AC28 not tested.
 - **Queries act on the active window** — `GetElementsByType` without `databases` lists the active
   view's elements (a section, say), not the floor plan. Check `GetCurrentWindowType`; pass
   `databases` or `ChangeWindow` first.

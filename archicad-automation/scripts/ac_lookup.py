@@ -2,13 +2,16 @@
 """Look things up before writing Archicad automation: Tapir commands, Archicad API limits and the
 official Graphisoft Archicad Help of the version and language in use.
 
-    python ac_lookup.py cmd <name|regex> [--tapir 2.0.1]     schema, "since", verified notes
-    python ac_lookup.py find <words> [--tapir 2.0.1]         commands whose name/description match
+    python ac_lookup.py cmd <name|regex> [--tapir 2.0.2]     schema, "since", verified notes
+    python ac_lookup.py find <words> [--tapir 2.0.2]         commands whose name/description match
     python ac_lookup.py limits <words>                        rows of Tapir's "API limits" page
     python ac_lookup.py help <words> --ac 28 [--lang GER] [-n 5] [--full]
                                                              best Help pages (title, link, excerpt)
     python ac_lookup.py build-help --ac 28 [--lang GER]       (re)build the local Help index
-    python ac_lookup.py sources [--tapir 2.0.1]              refresh commands.json / limits for a release
+    python ac_lookup.py sources [--tapir 2.0.2]              refresh commands.json / limits for a release
+    python ac_lookup.py fields <type|all> [path-regex] [--status generic] [--refresh]
+                                                             which API fields a Tapir command has a key
+                                                             for, which only Get/SetElementFields reach
 
 Data lives OUTSIDE the skill folder (Graphisoft Help text is copyrighted - never commit it):
     $AC_LOOKUP_DATA, default ~/.cache/archicad-lookup/
@@ -152,6 +155,84 @@ def cmd_limits(a):
     print("\n".join(rows) if rows else "no row matches - the Archicad API page lists only known gaps; check the command catalog")
 
 
+# --- Field coverage (archicad-api.com/field-coverage) ------------------------------------------
+
+FIELD_COVERAGE = ("https://raw.githubusercontent.com/ENZYME-APD/tapir-archicad-automation/"
+                  "api-coverage/field-coverage.json")
+FIELD_STATUS = {  # status in field-coverage.json -> what it means for a script
+    "key, written": "a command writes it by name (look for its key)",
+    "key, read": "a command reads it, none writes it -> SetElementFields",
+    "generic only": "only GetElementFields / SetElementFields",
+    "read only": "computed by Archicad, read only",
+    "not needed": "no key needed (maintainer's reason)",
+}
+FIELD_TTL = 7 * 86400
+
+
+def field_coverage(refresh: bool = False) -> dict:
+    """Load the field-coverage checklist, cached under DATA; refetched after FIELD_TTL or on --refresh."""
+    f = DATA / "field-coverage.json"
+    if refresh or not f.exists() or time.time() - f.stat().st_mtime > FIELD_TTL:
+        try:
+            raw = fetch(FIELD_COVERAGE, 120)
+            json.loads(raw)
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(raw)
+        except Exception as e:
+            if not f.exists():
+                sys.exit(f"cannot fetch {FIELD_COVERAGE}: {e}")
+            print(f"(offline, using cached copy from {time.strftime('%Y-%m-%d', time.localtime(f.stat().st_mtime))})")
+    return json.loads(f.read_text(encoding="utf-8"))
+
+
+def norm_type(s: str) -> str:
+    s = s.lower().replace("_", "")
+    s = s[3:] if s.startswith("api") else s
+    return s[:-4] if s.endswith("type") and len(s) > 4 else s
+
+
+def match_types(types: list[dict], q: str) -> list[dict]:
+    if q in ("*", "all"):
+        return types
+    n = norm_type(q)
+    exact = [t for t in types if norm_type(t["struct"]) == n or any(norm_type(m) == n for m in t["members"])]
+    return exact or [t for t in types if n in norm_type(t["struct"])]
+
+
+def cmd_fields(a):
+    d = field_coverage(a.refresh)
+    types = match_types(d["types"], a.type)
+    if not types:
+        sys.exit(f"no element type matches {a.type!r}; types: "
+                 + ", ".join(t["struct"] for t in d["types"]))
+    want = [s for s in FIELD_STATUS if a.status and a.status.lower() in s] if a.status else None
+    rx = re.compile(a.path, re.I) if a.path else None
+    print(f"field coverage {d.get('generatedAt')} (DevKit AC{d.get('devkit')}) - static estimate from the "
+          "Tapir code; 'written' does not prove a command takes it as input. https://archicad-api.com/field-coverage/")
+    shown = 0
+    for t in types:
+        fields = [f for f in t["fields"] if (not rx or rx.search(f["path"])) and (not want or f["status"] in want)]
+        if (rx or want) and not fields:
+            continue
+        counts = {}
+        for f in t["fields"]:
+            counts[f["status"]] = counts.get(f["status"], 0) + 1
+        print(f"\n## {t['struct']}  (elementType {'/'.join(t['members'])})  "
+              + ", ".join(f"{k}: {v}" for k, v in counts.items()))
+        if not rx and not want:  # overview: list what needs the generic commands
+            fields = [f for f in t["fields"] if f["status"] in ("generic only", "key, read")]
+        for f in fields[: a.n]:
+            extra = f" [{f['variant']}]" if f.get("variant") else ""
+            print(f"  {f['path']:<48} {f['kind']:<14} {f['status']:<13}{extra}"
+                  + (f"  - {f['reason']}" if f.get("reason") else ""))
+            shown += 1
+        if len(fields) > a.n:
+            print(f"  ... {len(fields) - a.n} more (-n)")
+    if not shown and (rx or want):
+        print("no field matches")
+    print("\nlegend: " + "; ".join(f"{k} = {v}" for k, v in FIELD_STATUS.items()))
+
+
 # --- Graphisoft Help --------------------------------------------------------------------------
 
 def help_db(ac: str, lang: str) -> Path:
@@ -263,7 +344,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in ("cmd", "find", "limits"):
-        s = sub.add_parser(name); s.add_argument("query"); s.add_argument("--tapir", default="2.0.1")
+        s = sub.add_parser(name); s.add_argument("query"); s.add_argument("--tapir", default="2.0.2")
         s.add_argument("-n", type=int, default=10); s.add_argument("--full", action="store_true")
     for name in ("help", "build-help"):
         s = sub.add_parser(name)
@@ -271,10 +352,12 @@ def main():
             s.add_argument("query"); s.add_argument("-n", type=int, default=5)
             s.add_argument("--full", action="store_true"); s.add_argument("--any", action="store_true")
         s.add_argument("--ac", required=True); s.add_argument("--lang", default="GER")
-    s = sub.add_parser("sources"); s.add_argument("--tapir", default="2.0.1")
+    s = sub.add_parser("sources"); s.add_argument("--tapir", default="2.0.2")
+    s = sub.add_parser("fields"); s.add_argument("type"); s.add_argument("path", nargs="?")
+    s.add_argument("--status"); s.add_argument("-n", type=int, default=60); s.add_argument("--refresh", action="store_true")
     a = p.parse_args()
     {"cmd": cmd_cmd, "find": cmd_find, "limits": cmd_limits, "help": cmd_help,
-     "build-help": cmd_build_help, "sources": cmd_sources}[a.cmd](a)
+     "build-help": cmd_build_help, "sources": cmd_sources, "fields": cmd_fields}[a.cmd](a)
 
 
 if __name__ == "__main__":

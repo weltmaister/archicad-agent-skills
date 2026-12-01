@@ -1,6 +1,6 @@
-# Tapir Archicad Commands v2.0.1
+# Tapir Archicad Commands v2.0.2
 
-Generated from Tapir 2.0.1's command reference (831 commands) by
+Generated from Tapir 2.0.2's command reference (836 commands) by
 `tools/generate_tapir_catalog.py`. Signatures are the add-on's own schemas; the `# ...` lines
 under a description are verified notes and warnings carried over from live use. Field names,
 required fields and version gates that matter in practice are in
@@ -43,28 +43,49 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 - **AccuracyType**: "Off"|"ShowSmall5"|"ShowSmall25"|"ShowSmall1"|"ShowSmall01"|"InchCaseFractions"
 - **ActionCenterCheck**: "Hotlinks"|"All"|"Libraries"|"Drawings"|"Licenses"
-- **AddOnViewpointDetails**: {viewpointId: {guid: Guid}, ?parentViewpointId: {guid: Guid}, itemType: "Root"|"Group"|"Leaf"|"Undefined", displayId: string, displayName: string, viewSettingsFlags: int, data: string}
-- **AddOnViewpointModificationData**: {viewpointId: {guid: Guid}, ?displayId: string, ?displayName: string, ?viewSettingsFlags: int, ?data: string}
+- **AddOnViewpointDetails**: {viewpointId: AddOnViewpointId, ?parentViewpointId: AddOnViewpointId, itemType: AddOnViewpointTypeOrUndefined, displayId: string, displayName: string, viewSettingsFlags: int, data: string}
+- **AddOnViewpointId**: {guid: Guid}
+- **AddOnViewpointIdArrayItem**: {viewpointId: AddOnViewpointId}
+- **AddOnViewpointModificationData**: {viewpointId: AddOnViewpointId, ?displayId: string, ?displayName: string, ?viewSettingsFlags: int, ?data: string}
 - **AddOnViewpointType**: "Root"|"Group"|"Leaf"
+- **AddOnViewpointTypeOrUndefined**: "Root"|"Group"|"Leaf"|"Undefined"
+- **AffectedAttribute**: {attributeType: string, attributeId: AttributeId, name: string}
 - **AnalyticalCoordSysDirection**: "Global"|"Local"
 - **AnalyticalCoordinateSystem**: {xVector: Coordinate3D, yVector: Coordinate3D}
-- **AnalyticalCrossSection**: {?crossSectionType: "Rectangle"|"Circle"|"Attribute"|"Custom", ?width: float, ?height: float, ?veneerThickness: float, ?profileAttrIndex: int, ?materialAttrIndices: [int], ?profileParameters: [{parameterId: GuidId, value: float}], ?alignment: "TopLeft"|"Top"|"TopRight"|"Left"|"Center"|"Right"|"BottomLeft"|"Bottom"|"BottomRight"|"None"}
-- **AnalyticalCurve**: {?type: "Line"|"Arc"|"Spline"|"Bezier"|"Ellipse", begNode: AnalyticalNode, endNode: AnalyticalNode, midCoords: [Coordinate3D]}
-- **AnalyticalCurveMember**: {?analyticalMemberType: AnalyticalMemberType, ?elemGuid: GuidId, ?crossSection: AnalyticalCrossSection, ?curve: AnalyticalCurve, ?internalNodes: [AnalyticalNode], ?rotationAngle: float, ?ey: float, ?eyVector: Coordinate3D, ?ez: float, ?ezVector: Coordinate3D, ?layerAttrIndex: int, ?FEMType: "Standard"|"AxialForceOnly"|"CompressionOnly"|"TensionOnly", ?varyingSegmentList: [{begProfile: AnalyticalCrossSection, ?endProfile: AnalyticalCrossSection, span: float}]}
+- **AnalyticalCrossSection**: {?crossSectionType: AnalyticalCrossSectionType, ?width: float, ?height: float, ?veneerThickness: float, ?profileAttrIndex: int, ?materialAttrIndices: [int], ?profileParameters: [AnalyticalProfileParameter], ?alignment: AnalyticalCrossSectionAlignment}
+- **AnalyticalCrossSectionAlignment**: "TopLeft"|"Top"|"TopRight"|"Left"|"Center"|"Right"|"BottomLeft"|"Bottom"|"BottomRight"|"None"
+- **AnalyticalCrossSectionType**: "Rectangle"|"Circle"|"Attribute"|"Custom"
+- **AnalyticalCurve**: {?type: AnalyticalCurveType, begNode: AnalyticalNode, endNode: AnalyticalNode, midCoords: [Coordinate3D]}
+- **AnalyticalCurveMember**: {?analyticalMemberType: AnalyticalMemberType, ?elemGuid: GuidId, ?crossSection: AnalyticalCrossSection, ?curve: AnalyticalCurve, ?internalNodes: [AnalyticalNode], ?rotationAngle: float, ?ey: float, ?eyVector: Coordinate3D, ?ez: float, ?ezVector: Coordinate3D, ?layerAttrIndex: int, ?FEMType: AnalyticalCurveMemberFEMType, ?varyingSegmentList: [AnalyticalVaryingSegment]}
 - **AnalyticalCurveMemberDetails**: {curveMember: AnalyticalCurveMember, connections: AnalyticalMemberConnections}
+- **AnalyticalCurveMemberFEMType**: "Standard"|"AxialForceOnly"|"CompressionOnly"|"TensionOnly"
 - **AnalyticalCurveMemberStretch**: {begAdditionalLength: float, endAdditionalLength: float}
 - **AnalyticalCurveMemberStretchUpdate**: {elementId: ElementId, begAdditionalLength: float, endAdditionalLength: float}
-- **AnalyticalEdgeLoad**: {loadSettings: {loadCaseId: GuidId, loadForceType: AnalyticalLoadForceType, loadDistributionType: "Uniform"|"Trapezoid", coordinateSystemType: AnalyticalCoordSysDirection, startValue: Coordinate3D, endValue: Coordinate3D}, loadedMemberPartRef: AnalyticalMemberPartRef}
+- **AnalyticalCurveType**: "Line"|"Arc"|"Spline"|"Bezier"|"Ellipse"
+- **AnalyticalCustomVertexData**: {?customVertexCoord: Coordinate3D}
+- **AnalyticalCylinderSurface**: {?basePoint: Coordinate3D, ?axisDirection: Coordinate3D, ?referenceRay: Coordinate3D}
+- **AnalyticalEdgeLoad**: {loadSettings: AnalyticalEdgeLoadSettings, loadedMemberPartRef: AnalyticalMemberPartRef}
 - **AnalyticalEdgeLoadCustomData**: {curve: [AnalyticalCurve]}
+- **AnalyticalEdgeLoadData**: {edgeLoad: AnalyticalEdgeLoad, customData: AnalyticalEdgeLoadCustomData}
 - **AnalyticalEdgeLoadDetails**: {edgeLoad: AnalyticalEdgeLoad, customData: AnalyticalEdgeLoadCustomData, geometry: AnalyticalEdgeLoadCustomData}
+- **AnalyticalEdgeLoadSettings**: {loadCaseId: GuidId, loadForceType: AnalyticalLoadForceType, loadDistributionType: AnalyticalLoadDistributionType, coordinateSystemType: AnalyticalCoordSysDirection, startValue: Coordinate3D, endValue: Coordinate3D}
+- **AnalyticalElementPartId**: {memberGuid: GuidId, contourIndex: int, edgeOrVertexIndex: int}
 - **AnalyticalExportIdMapping**: {edges: AnalyticalExportMappingTable, vertices: AnalyticalExportMappingTable}
-- **AnalyticalExportMappingTable**: {items: [{partId: AnalyticalInternalMemberPartId, elemPartIds: [{memberGuid: GuidId, contourIndex: int, edgeOrVertexIndex: int}]}]}
+- **AnalyticalExportMappingItem**: {partId: AnalyticalInternalMemberPartId, elemPartIds: [AnalyticalElementPartId]}
+- **AnalyticalExportMappingTable**: {items: [AnalyticalExportMappingItem]}
+- **AnalyticalHoleContour**: {contour: [AnalyticalCurve]}
 - **AnalyticalImportIdMapping**: {edges: AnalyticalImportMappingTable, vertices: AnalyticalImportMappingTable}
-- **AnalyticalImportMappingTable**: {items: [{elemPartId: {memberGuid: GuidId, contourIndex: int, edgeOrVertexIndex: int}, memberPartRef: AnalyticalMemberPartRef}]}
+- **AnalyticalImportMapping**: {elemPartId: AnalyticalElementPartId, memberPartRef: AnalyticalMemberPartRef}
+- **AnalyticalImportMappingTable**: {items: [AnalyticalImportMapping]}
 - **AnalyticalInternalMemberPartId**: {?contourIdx: int, ?edgeOrVertexIdx: int, ?edgeFragmentIndex: int}
-- **AnalyticalLink**: {linkSettings: {geometry: "Link1D"|"Link2D", type: "Rigid"|"Spring", rigidSettings: {startConnectionType: "RigidConnection"|"HingeConnection", endConnectionType: "RigidConnection"|"HingeConnection"}, springSettings: {direction: AnalyticalCoordSysDirection, translation: {kxType: AnalyticalRigidityType, ?kxValue: float, kyType: AnalyticalRigidityType, ?kyValue: float, kzType: AnalyticalRigidityType, ?kzValue: float, ?resistanceFx: bool, ?fxValue: float, ?resistanceFy: bool, ?fyValue: float, ?resistanceFz: bool, ?fzValue: float}, rotation: {kxxType: AnalyticalRigidityType, ?kxxValue: float, kyyType: AnalyticalRigidityType, ?kyyValue: float, kzzType: AnalyticalRigidityType, ?kzzValue: float, ?resistanceMx: bool, ?mxValue: float, ?resistanceMy: bool, ?myValue: float, ?resistanceMz: bool, ?mzValue: float}}}, startElementPartRef: AnalyticalMemberPartRef, endElementPartRef: AnalyticalMemberPartRef}
+- **AnalyticalLayerConnectionClass**: {layerIndex: int, connectionClassId: int}
+- **AnalyticalLink**: {linkSettings: AnalyticalLinkSettings, startElementPartRef: AnalyticalMemberPartRef, endElementPartRef: AnalyticalMemberPartRef}
+- **AnalyticalLinkConnectionType**: "RigidConnection"|"HingeConnection"
 - **AnalyticalLinkDetails**: {link: AnalyticalLink, geometry: AnalyticalLinkGeometry}
 - **AnalyticalLinkGeometry**: {coordinates: [Coordinate3D], translationStiffnessVector: Coordinate3D, rotationStiffnessVector: Coordinate3D, curves: [AnalyticalCurve]}
+- **AnalyticalLinkGeometryType**: "Link1D"|"Link2D"
+- **AnalyticalLinkSettings**: {geometry: AnalyticalLinkGeometryType, type: AnalyticalLinkType, rigidSettings: AnalyticalRigidLinkSettings, springSettings: AnalyticalSpringLinkSettings}
+- **AnalyticalLinkType**: "Rigid"|"Spring"
 - **AnalyticalLoadCase**: {loadCaseId: GuidId, name: string, ?description: string, ?actionType: AnalyticalLoadCaseActionType, loadGroupId: GuidId, ?loadType: AnalyticalLoadCaseLoadType, ?duration: AnalyticalLoadCaseDuration}
 - **AnalyticalLoadCaseActionType**: "PermanentAction"|"VariableAction"|"AccidentalAction"
 - **AnalyticalLoadCaseData**: {name: string, ?description: string, actionType: AnalyticalLoadCaseActionType, loadGroupId: GuidId, loadType: AnalyticalLoadCaseLoadType, ?duration: AnalyticalLoadCaseDuration}
@@ -77,6 +98,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **AnalyticalLoadCombinationIdArrayItem**: {loadCombinationId: GuidId}
 - **AnalyticalLoadCombinationNationalStandard**: "ENULSSTRGEOSetB"|"ENULSSTRGEOSetC"|"ENAccidental1"|"ENAccidental2"|"ENSeismic"|"ENSLSCharacteristic"|"ENSLSFrequent"|"ENSLSQuasipermanent"|"IBCLRFDultimate"|"IBCASDultimate"|"IBCASDserviceability"|"IBCASDseismic"|"IBCLRFDseismic"
 - **AnalyticalLoadCombinationType**: "Envelope"|"Linear"|"Nonlinear"
+- **AnalyticalLoadDistributionType**: "Uniform"|"Trapezoid"
 - **AnalyticalLoadFactor**: {loadCaseId: GuidId, ?factor: float, multiplier: float}
 - **AnalyticalLoadForceType**: "Force"|"Moment"
 - **AnalyticalLoadGroup**: {loadGroupId: GuidId, name: string, ?groupType: AnalyticalLoadGroupType, ?relation: AnalyticalLoadGroupRelation, ?loadType: string}
@@ -84,35 +106,71 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **AnalyticalLoadGroupIdArrayItem**: {loadGroupId: GuidId}
 - **AnalyticalLoadGroupRelation**: "ExclusiveRelation"|"StandardRelation"|"TogetherRelation"
 - **AnalyticalLoadGroupType**: "PermanentLoad"|"VariableLoad"|"AccidentalLoad"|"SeismicLoad"|"MovingLoad"|"TensioningLoad"|"FireLoad"
+- **AnalyticalLoadVisibilityMode**: "FilterByActive"|"HideAll"|"ShowAll"
 - **AnalyticalMemberConnections**: [GuidId]
+- **AnalyticalMemberCoordinateSystem**: {localCoordinateSystem: AnalyticalCoordinateSystem}
 - **AnalyticalMemberCoordinateSystemRequest**: {memberPartRef: AnalyticalMemberPartRef, ?intersectingMemberPartRef: AnalyticalMemberPartRef}
-- **AnalyticalMemberPartRef**: {elemGuid: GuidId, partRefType: "BegVertex"|"EndVertex"|"CustomVertex"|"Edge"|"RatioEdge"|"Surface"|"CustomSurface"|"CustomEdge", ?partId: AnalyticalInternalMemberPartId, ?customVertexData: {?customVertexCoord: Coordinate3D}, ?ratioEdgeData: {?ratioStart: float, ?ratioEnd: float}}
+- **AnalyticalMemberPartCurve**: {curve: AnalyticalCurve}
+- **AnalyticalMemberPartNode**: {node: AnalyticalNode}
+- **AnalyticalMemberPartRef**: {elemGuid: GuidId, partRefType: AnalyticalMemberPartRefType, ?partId: AnalyticalInternalMemberPartId, ?customVertexData: AnalyticalCustomVertexData, ?ratioEdgeData: AnalyticalRatioEdgeData}
+- **AnalyticalMemberPartRefType**: "BegVertex"|"EndVertex"|"CustomVertex"|"Edge"|"RatioEdge"|"Surface"|"CustomSurface"|"CustomEdge"
 - **AnalyticalMemberType**: "Unknown"|"Beam"|"Column"|"Roof"|"Slab"|"Wall"
-- **AnalyticalModelVariation**: {?amVariationGuid: GuidId, ?renovationFilterGuid: GuidId, ?layerConnectionClassIds: [int | {layerIndex: int, connectionClassId: int}]}
+- **AnalyticalMemberTypeResult**: {memberType: AnalyticalMemberType}
+- **AnalyticalModelVariation**: {?amVariationGuid: GuidId, ?renovationFilterGuid: GuidId, ?layerConnectionClassIds: [int | AnalyticalLayerConnectionClass]}
 - **AnalyticalNode**: {nodeId: int, coord: Coordinate3D}
-- **AnalyticalPointLoad**: {loadSettings: {loadCaseId: GuidId, loadForceType: AnalyticalLoadForceType, coordinateSystemType: AnalyticalCoordSysDirection, xValue: float, yValue: float, zValue: float}, loadedMemberPartRef: AnalyticalMemberPartRef}
-- **AnalyticalPointLoadDetails**: {pointLoad: AnalyticalPointLoad, geometry: {coordinate: Coordinate3D}}
-- **AnalyticalRelease**: {guid: GuidId, releaseDescriptions: [{ux: AnalyticalRigidityType, ?stiffnessX: float, uy: AnalyticalRigidityType, ?stiffnessY: float, uz: AnalyticalRigidityType, ?stiffnessZ: float, fix: AnalyticalRigidityType, ?stiffnessFix: float, fiy: AnalyticalRigidityType, ?stiffnessFiy: float, fiz: AnalyticalRigidityType, ?stiffnessFiz: float, amPartRef: AnalyticalMemberPartRef}]}
+- **AnalyticalPlaneSurface**: {?basePoint: Coordinate3D, ?normalVector: Coordinate3D}
+- **AnalyticalPointLoad**: {loadSettings: AnalyticalPointLoadSettings, loadedMemberPartRef: AnalyticalMemberPartRef}
+- **AnalyticalPointLoadData**: {pointLoad: AnalyticalPointLoad}
+- **AnalyticalPointLoadDetails**: {pointLoad: AnalyticalPointLoad, geometry: AnalyticalPointLoadGeometry}
+- **AnalyticalPointLoadGeometry**: {coordinate: Coordinate3D}
+- **AnalyticalPointLoadSettings**: {loadCaseId: GuidId, loadForceType: AnalyticalLoadForceType, coordinateSystemType: AnalyticalCoordSysDirection, xValue: float, yValue: float, zValue: float}
+- **AnalyticalProfileParameter**: {parameterId: GuidId, value: float}
+- **AnalyticalRatioEdgeData**: {?ratioStart: float, ?ratioEnd: float}
+- **AnalyticalRelease**: {guid: GuidId, releaseDescriptions: [AnalyticalReleaseDescription]}
+- **AnalyticalReleaseDescription**: {ux: AnalyticalRigidityType, ?stiffnessX: float, uy: AnalyticalRigidityType, ?stiffnessY: float, uz: AnalyticalRigidityType, ?stiffnessZ: float, fix: AnalyticalRigidityType, ?stiffnessFix: float, fiy: AnalyticalRigidityType, ?stiffnessFiy: float, fiz: AnalyticalRigidityType, ?stiffnessFiz: float, amPartRef: AnalyticalMemberPartRef}
+- **AnalyticalReleaseResult**: {release: AnalyticalRelease}
+- **AnalyticalRigidLinkSettings**: {startConnectionType: AnalyticalLinkConnectionType, endConnectionType: AnalyticalLinkConnectionType}
 - **AnalyticalRigidityType**: "Free"|"Rigid"|"Custom"|"RigidCompressionOnly"|"RigidTensionOnly"|"CustomCompressionOnly"|"CustomTensionOnly"
 - **AnalyticalSegmentedSurfaceMemberDetails**: {segmentedSurfaceMembers: [AnalyticalSurfaceMember], ?idMapping: AnalyticalExportIdMapping, connections: AnalyticalMemberConnections}
-- **AnalyticalSupport**: {supportSettings: {supportType: "SimplePoint"|"SingleLine"|"Surface", supportValues: {xType: AnalyticalRigidityType, ?xValue: float, yType: AnalyticalRigidityType, ?yValue: float, zType: AnalyticalRigidityType, ?zValue: float, rxType: AnalyticalRigidityType, ?rxValue: float, ryType: AnalyticalRigidityType, ?ryValue: float, rzType: AnalyticalRigidityType, ?rzValue: float}, coordinateSystem: AnalyticalCoordSysDirection}, supportedMemberPartRef: AnalyticalMemberPartRef}
+- **AnalyticalSpringLinkSettings**: {direction: AnalyticalCoordSysDirection, translation: AnalyticalSpringTranslation, rotation: AnalyticalSpringRotation}
+- **AnalyticalSpringRotation**: {kxxType: AnalyticalRigidityType, ?kxxValue: float, kyyType: AnalyticalRigidityType, ?kyyValue: float, kzzType: AnalyticalRigidityType, ?kzzValue: float, ?resistanceMx: bool, ?mxValue: float, ?resistanceMy: bool, ?myValue: float, ?resistanceMz: bool, ?mzValue: float}
+- **AnalyticalSpringTranslation**: {kxType: AnalyticalRigidityType, ?kxValue: float, kyType: AnalyticalRigidityType, ?kyValue: float, kzType: AnalyticalRigidityType, ?kzValue: float, ?resistanceFx: bool, ?fxValue: float, ?resistanceFy: bool, ?fyValue: float, ?resistanceFz: bool, ?fzValue: float}
+- **AnalyticalSupport**: {supportSettings: AnalyticalSupportSettings, supportedMemberPartRef: AnalyticalMemberPartRef}
 - **AnalyticalSupportDetails**: {support: AnalyticalSupport, geometry: AnalyticalSupportGeometry}
 - **AnalyticalSupportGeometry**: {coordinates: [Coordinate3D], translationStiffnessVector: Coordinate3D, rotationStiffnessVector: Coordinate3D}
-- **AnalyticalSurfaceLoad**: {loadSettings: {loadCaseId: GuidId, coordinateSystemType: AnalyticalCoordSysDirection, xValue: float, yValue: float, zValue: float}, loadedMemberPartRef: AnalyticalMemberPartRef}
+- **AnalyticalSupportSettings**: {supportType: AnalyticalSupportType, supportValues: AnalyticalSupportValues, coordinateSystem: AnalyticalCoordSysDirection}
+- **AnalyticalSupportType**: "SimplePoint"|"SingleLine"|"Surface"
+- **AnalyticalSupportValues**: {xType: AnalyticalRigidityType, ?xValue: float, yType: AnalyticalRigidityType, ?yValue: float, zType: AnalyticalRigidityType, ?zValue: float, rxType: AnalyticalRigidityType, ?rxValue: float, ryType: AnalyticalRigidityType, ?ryValue: float, rzType: AnalyticalRigidityType, ?rzValue: float}
+- **AnalyticalSurface**: {?surfaceType: AnalyticalSurfaceType, ?planeSurface: AnalyticalPlaneSurface, ?cylinderSurface: AnalyticalCylinderSurface}
+- **AnalyticalSurfaceLoad**: {loadSettings: AnalyticalSurfaceLoadSettings, loadedMemberPartRef: AnalyticalMemberPartRef}
 - **AnalyticalSurfaceLoadCustomData**: {contour: [AnalyticalCurve]}
+- **AnalyticalSurfaceLoadData**: {surfaceLoad: AnalyticalSurfaceLoad, customData: AnalyticalSurfaceLoadCustomData}
 - **AnalyticalSurfaceLoadDetails**: {surfaceLoad: AnalyticalSurfaceLoad, customData: AnalyticalSurfaceLoadCustomData, geometry: AnalyticalSurfaceLoadCustomData}
-- **AnalyticalSurfaceMember**: {?analyticalMemberType: AnalyticalMemberType, ?elemGuid: GuidId, ?surface: {?surfaceType: "Plane"|"Cylinder", ?planeSurface: {?basePoint: Coordinate3D, ?normalVector: Coordinate3D}, ?cylinderSurface: {?basePoint: Coordinate3D, ?axisDirection: Coordinate3D, ?referenceRay: Coordinate3D}}, ?contour: [AnalyticalCurve], ?holeContours: [{contour: [AnalyticalCurve]}], ?internalNodes: [AnalyticalNode], ?thickness: float, ?lcsXVector: Coordinate3D, ?ez: float, ?ezVector: Coordinate3D, ?materialAttrIndex: int, ?layerAttrIndex: int, ?FEMType: "Plate"|"Wall"|"Shell", ?groupId: GuidId}
+- **AnalyticalSurfaceLoadSettings**: {loadCaseId: GuidId, coordinateSystemType: AnalyticalCoordSysDirection, xValue: float, yValue: float, zValue: float}
+- **AnalyticalSurfaceMember**: {?analyticalMemberType: AnalyticalMemberType, ?elemGuid: GuidId, ?surface: AnalyticalSurface, ?contour: [AnalyticalCurve], ?holeContours: [AnalyticalHoleContour], ?internalNodes: [AnalyticalNode], ?thickness: float, ?lcsXVector: Coordinate3D, ?ez: float, ?ezVector: Coordinate3D, ?materialAttrIndex: int, ?layerAttrIndex: int, ?FEMType: AnalyticalSurfaceMemberFEMType, ?groupId: GuidId}
 - **AnalyticalSurfaceMemberDetails**: {surfaceMember: AnalyticalSurfaceMember, ?idMapping: AnalyticalExportIdMapping, connections: AnalyticalMemberConnections}
-- **AnalyticalVisibilitySettings**: {?visibilityMode: "AnalyticalModelOnly"|"AnalyticalModelWithinEntireModel", ?isAnalyticalModelVisible: bool, ?areMembersTransparent: bool, ?areSymbolsTransparent: bool, ?areNodesVisible: bool, ?areReleasesVisible: bool, ?areCrossSectionsVisible: bool, ?areCoordinationProfilesVisible: bool, ?areLocalCoordSystemsVisible: bool, ?loadVisibilityMode: "FilterByActive"|"HideAll"|"ShowAll"}
-- **AngleDimensionDetails**: {firstLine: AngleDimensionLine, secondLine: AngleDimensionLine, arcPosition: Coordinate2D, arcCenter: Coordinate2D, radius: float, measuredAngle: float, smallArc: bool, pen: int, textHeight: float, textPen: int}
+- **AnalyticalSurfaceMemberFEMType**: "Plate"|"Wall"|"Shell"
+- **AnalyticalSurfaceType**: "Plane"|"Cylinder"
+- **AnalyticalVaryingSegment**: {begProfile: AnalyticalCrossSection, ?endProfile: AnalyticalCrossSection, span: float}
+- **AnalyticalVisibilityMode**: "AnalyticalModelOnly"|"AnalyticalModelWithinEntireModel"
+- **AnalyticalVisibilitySettings**: {?visibilityMode: AnalyticalVisibilityMode, ?isAnalyticalModelVisible: bool, ?areMembersTransparent: bool, ?areSymbolsTransparent: bool, ?areNodesVisible: bool, ?areReleasesVisible: bool, ?areCrossSectionsVisible: bool, ?areCoordinationProfilesVisible: bool, ?areLocalCoordSystemsVisible: bool, ?loadVisibilityMode: AnalyticalLoadVisibilityMode}
+- **AngleDimensionDetails**: {firstLine: AngleDimensionLine, secondLine: AngleDimensionLine, arcPosition: Coordinate2D, arcCenter: Coordinate2D, radius: float, measuredAngle: float, smallArc: bool, pen: int, textHeight: float, textPen: int, onlyDimensionText: bool, textPosition: AngleDimensionTextPosition, textDirection: "Parallel"|"Horizontal"|"Perpendicular"|"Unknown", witnessForm: "None"|"Small"|"Large"|"Fix"|"Unknown", witnessValue: float, marker: DimensionMarker, textBox: DimensionNote}
+- **AngleDimensionFormat**: {unit: AngleType, decimals: int, hideZeroDecimals: bool}
+- **AngleDimensionFormatUpdate**: {?unit: AngleType, ?decimals: int, ?hideZeroDecimals: bool}
 - **AngleDimensionLine**: {begCoordinate: Coordinate2D, endCoordinate: Coordinate2D}
+- **AngleDimensionTextPosition**: "Above"|"In"|"Below"
 - **AngleType**: "DecimalDegree"|"DegreeMinSec"|"Grad"|"Radian"|"Surveyors"
 - **AngleUnitFormat**: {unit: AngleType, decimals: int, accuracy: int}
+- **AngleUnitFormatUpdate**: {?unit: AngleType, ?decimals: int, ?accuracy: int}
 - **ArcDetails**: {origin: Coordinate2D, radius: float, angle: float, ratio: float, ?begAngle: float, ?endAngle: float, reflected: bool, ?roomSeparator: bool, ?linePenIndex: int, ?lineTypeId: AttributeId, ?startArrow: LineArrowhead, ?endArrow: LineArrowhead, ?linkedArrowAttributes: LinkedArrowAttributes, zCoordinate: float}
 - **ArcSettings**: {?origin: Coordinate2D, ?radius: float, ?angle: float, ?ratio: float, ?begAngle: float, ?endAngle: float, ?reflected: bool, ?roomSeparator: bool, ?linePenIndex: int, ?lineTypeId: AttributeId, ?startArrow: LineArrowhead, ?endArrow: LineArrowhead, ?linkedArrowAttributes: LinkedArrowAttributes}
+- **AreaDimensionFormat**: {unit: AreaType, decimals: int, hideZeroDecimals: bool}
+- **AreaDimensionFormatUpdate**: {?unit: AreaType, ?decimals: int, ?hideZeroDecimals: bool}
 - **AreaType**: "SquareMeter"|"SquareCentimeter"|"SquareMillimeter"|"SquareFoot"|"SquareInch"
-- **AssemblySegmentLength**: {lengthType: "Fixed"|"Proportional"|"Unknown", fixedLength: float, lengthProportion: float}
-- **AssemblySegmentLengthModification**: {?lengthType: "Fixed"|"Proportional", ?fixedLength: float, ?lengthProportion: float}
+- **AssemblySegmentLength**: {lengthType: AssemblySegmentLengthType, fixedLength: float, lengthProportion: float}
+- **AssemblySegmentLengthModification**: {?lengthType: AssemblySegmentLengthTypeInput, ?fixedLength: float, ?lengthProportion: float}
+- **AssemblySegmentLengthType**: "Fixed"|"Proportional"|"Unknown"
+- **AssemblySegmentLengthTypeInput**: "Fixed"|"Proportional"
 - **AssociativeWitnessPoint**: {?elementId: ElementId, ?coordinate: Coordinate2D, ?line: bool, ?inIndex: int, ?special: int, ?nodeType: int, ?nodeStatus: int, ?nodeId: float}
 - **AttributeBuiltInPropertyValues**: {attributeId: AttributeId, properties: [BuiltInPropertyValue]}
 - **AttributeClassification**: {attributeId: AttributeId, classificationId: ClassificationId}
@@ -130,20 +188,29 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **AttributeIdOrError**: AttributeIdArrayItem | ErrorItem
 - **AttributeIds**: [AttributeIdArrayItem]
 - **AttributeIdsOrErrors**: [AttributeIdOrError]
+- **AttributeImportTypeResult**: {attributeType: AttributeType, attributes: [ImportedAttribute]}
+- **AttributeIndexSummary**: {attributeIndexes: [AttributeTypeIndexes | ErrorItem]}
 - **AttributePropertyDefinitionFilter**: "UserDefined"|"FundamentalBuiltIn"|"All"
 - **AttributePropertyIds**: {propertyIds: PropertyIds}
 - **AttributePropertyValue**: {attributeId: AttributeId, propertyId: PropertyId, propertyValue: PropertyValue}
 - **AttributePropertyValueStatus**: {?propertyValue: PropertyValue, isAvailable: bool, isEditable: bool, isVisible: bool}
 - **AttributePropertyValues**: [AttributePropertyValue]
 - **AttributePropertyValuesResult**: {propertyValues: [PropertyValueArrayItem | AttributePropertyValueStatus | ErrorItem]}
+- **AttributeReindexData**: {attributeId: AttributeId, newIndex: int}
+- **AttributeReindexResult**: {attributeId: AttributeId, oldIndex: int, newIndex: int, placeholders: int, elements: Elements, hotlinkElements: Elements, toolDefaults: [ElementType], favorites: [string], attributes: [AffectedAttribute], overrideRules: [string], ?layersShown: [AttributeIdArrayItem], ?warnings: [string]}
+- **AttributeRename**: {attributeId: AttributeId, newName: string}
+- **AttributeReplacementResult**: {attributeId: AttributeId, replacementAttributeId: AttributeId, ?wouldDelete: true, elements: Elements, hotlinkElements: Elements, toolDefaults: [ElementType], favorites: [string], attributes: [AffectedAttribute], overrideRules: [string], ?layersShown: [AttributeIdArrayItem], ?viewsToRebuild: Databases, ?warnings: [string]}
 - **AttributeType**: "Layer"|"Line"|"Fill"|"Composite"|"Surface"|"LayerCombination"|"ZoneCategory"|"Profile"|"PenTable"|"MEPSystem"|"OperationProfile"|"BuildingMaterial"
+- **AttributeTypeIndexes**: {attributeType: AttributeType, count: int, ?firstIndex: int, ?lastIndex: int, freeIndexes: [int]}
+- **AttributeUsageType**: "layer"|"fill"|"surface"|"buildingMaterial"|"composite"|"profile"|"lineType"|"penTable"|"zoneCategory"
 - **AttributeUserData**: {pairs: UserDataPairs}
 - **AutoTextKeyValue**: string
 - **AutoTextName**: {name: string}
 - **AutoTextNameOrError**: AutoTextName | ErrorItem
 - **AutoTextNamesOrErrors**: [AutoTextNameOrError]
 - **AutomaticZoneGeometry**: {referencePosition: Coordinate2D}
-- **AvailableLibraryPart**: {?guid: string, ?index: int, ?documentName: string, ?fileName: string, ?typeId: LibraryPartType, ?type: "Object"|"Image"|"Text"|"BinaryListCrit"|"Other"}
+- **AvailableLibraryPart**: {?guid: string, ?index: int, ?documentName: string, ?fileName: string, ?typeId: LibraryPartType, ?type: AvailableLibraryPartType}
+- **AvailableLibraryPartType**: "Object"|"Image"|"Text"|"BinaryListCrit"|"Other"
 - **AxonometryProjectionType**: "YZ"|"XZ"|"XY"|"Frontal"|"Monometric"|"Isometric"|"Dimetric"|"Bottom"|"FrontalBottom"|"MonometricBottom"|"IsometricBottom"|"DimetricBottom"|"Parallel"|"Custom"|"Unknown"
 - **BasicDefaultValue**: {basicDefaultValue: PropertyValueDetails}
 - **BeamAnchorPoint**: "TopLeft"|"TopCenter"|"TopRight"|"MiddleLeft"|"Center"|"MiddleRight"|"BottomLeft"|"BottomCenter"|"BottomRight"
@@ -156,12 +223,17 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **BeamSegmentDetails**: {?ownerElementId: ElementId, structureType: SegmentStructureType, width: float, height: float, isWidthAndHeightLinked: bool, circleBased: bool, ?buildingMaterialId: AttributeId, ?profileId: AttributeId, ?isHomogeneous: bool, ?endWidth: float, ?endHeight: float, ?isEndWidthAndHeightLinked: bool, ?segmentIndex: int, ?length: AssemblySegmentLength}
 - **BeamSegmentGeometry**: {structureType: SegmentStructureType, width: float, height: float, isWidthAndHeightLinked: bool, circleBased: bool, ?buildingMaterialId: AttributeId, ?profileId: AttributeId, isHomogeneous: bool, endWidth: float, endHeight: float, isEndWidthAndHeightLinked: bool, ?length: AssemblySegmentLength}
 - **BeamSegmentGeometryModification**: {?structureType: SegmentStructureType, ?width: float, ?height: float, ?isWidthAndHeightLinked: bool, ?circleBased: bool, ?buildingMaterialId: AttributeId, ?profileId: AttributeId, ?isHomogeneous: bool, ?endWidth: float, ?endHeight: float, ?isEndWidthAndHeightLinked: bool, ?length: AssemblySegmentLengthModification}
-- **BeamSegmentModification**: {?segmentIndex: int, ?geometry: BeamSegmentGeometryModification}
+- **BeamSegmentModification**: {?segmentIndex: int, ?geometry: BeamSegmentGeometryModification, ?leftMaterial: OverriddenMaterial, ?topMaterial: OverriddenMaterial, ?rightMaterial: OverriddenMaterial, ?bottomMaterial: OverriddenMaterial, ?endsMaterial: OverriddenMaterial, ?extrusionMaterial: OverriddenMaterial, ?materialsChained: bool}
 - **BeamSegmentQuantities**: {volume: float, holesVolume: float, length: float, leftLength: float, rightLength: float, topSurface: float, bottomSurface: float, leftSurface: float, rightSurface: float, endSurface: float, holesSurface: float}
 - **BeamSegmentRelations**: {beamSegmentConnections: EndpointConnections}
 - **BeamSegmentSurfaces**: {?geometry: BeamSegmentGeometry, leftMaterial: OverriddenMaterial, topMaterial: OverriddenMaterial, rightMaterial: OverriddenMaterial, bottomMaterial: OverriddenMaterial, endsMaterial: OverriddenMaterial, ?extrusionMaterial: OverriddenMaterial, materialsChained: bool}
 - **BeamVisibleLines**: "ShowAlways"|"HideAlways"|"ByMVO"
-- **Body3D**: {vertices: [Coordinate3D], polygons: [{vertexIds: [int], ?holes: [{vertexIds: [int]}], ?surfaceId: AttributeId}]}
+- **Body3D**: {vertices: [Coordinate3D], polygons: [Body3DPolygon]}
+- **Body3DPolygon**: {vertexIds: [int], ?holes: [Body3DPolygonHole], ?surfaceId: AttributeId}
+- **Body3DPolygonHole**: {vertexIds: [int]}
+- **BodyCutPolygons**: {bodyIndex: int, ?buildingMaterialId: AttributeId, ?buildingMaterialName: string, area: float, polygons: [CutPolygon]}
+- **BodyMaterialDetails**: {bodyIndex: int, ?buildingMaterialId: AttributeId, ?buildingMaterialName: string}
+- **BodyTextureCoordinates**: {polygons: [TextureCoordinate | ErrorItem]}
 - **BoundingBox2D**: {xMin: float, yMin: float, xMax: float, yMax: float}
 - **BoundingBox2DArrayItem**: {boundingBox2D: BoundingBox2D}
 - **BoundingBox2DOrError**: BoundingBox2DArrayItem | ErrorItem
@@ -178,11 +250,18 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **BuildingMaterialPhysicalPropertiesList**: [BuildingMaterialPhysicalPropertiesArrayItem]
 - **BuiltInPropertyValue**: {propertyId: PropertyId, propertyValue: PropertyValue}
 - **CalculationUnitAreaFormat**: {unit: AreaType, accuracy: AccuracyType, decimals: int}
+- **CalculationUnitAreaFormatUpdate**: {?unit: AreaType, ?accuracy: AccuracyType, ?decimals: int}
+- **CalculationUnitLengthFormat**: {unit: LengthType, accuracy: AccuracyType, decimals: int}
+- **CalculationUnitLengthFormatUpdate**: {?unit: LengthType, ?accuracy: AccuracyType, ?decimals: int}
+- **CalculationUnitPreferences**: {length: CalculationUnitLengthFormat, area: CalculationUnitAreaFormat, volume: CalculationUnitVolumeFormat, angle: AngleUnitFormat}
+- **CalculationUnitPreferencesUpdate**: {?length: CalculationUnitLengthFormatUpdate, ?area: CalculationUnitAreaFormatUpdate, ?volume: CalculationUnitVolumeFormatUpdate, ?angle: AngleUnitFormatUpdate}
 - **CalculationUnitVolumeFormat**: {unit: VolumeType, accuracy: AccuracyType, decimals: int}
+- **CalculationUnitVolumeFormatUpdate**: {?unit: VolumeType, ?accuracy: AccuracyType, ?decimals: int}
 - **ChangeExecutionResult**: SuccessfulExecutionResult | WouldChangeExecutionResult | FailedExecutionResult
 - **ChangeExecutionResults**: [ChangeExecutionResult]
 - **ChangeMarkerComponent**: "HeadOnly"|"CloudOnly"|"HeadAndCloud"
 - **ChangeMarkerDetails**: {linkType: "Linked"|"Unlinked"|"NewChange"|"Unknown", markerComponent: ChangeMarkerComponent, changeId: string, changeDescription: string, position: Coordinate2D, ?polygon: [Coordinate2D], ?polygonArcs: [PolyArc], ?markerId: ElementId, angle: float, horizontalMarker: bool}
+- **ChangedLayoutSubset**: {navigatorItemId: NavigatorItemId, oldNavigatorItemId: NavigatorItemId}
 - **ClassificationId**: {classificationSystemId: ClassificationSystemId, ?classificationItemId: ClassificationItemId}
 - **ClassificationIdArrayItem**: {classificationId: ClassificationId}
 - **ClassificationIdOrError**: ClassificationIdArrayItem | ErrorItem
@@ -209,6 +288,8 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ClassificationSystemSummary**: {classificationSystemId: ClassificationSystemId, name: string, description: string, source: string, version: string, date: Date}
 - **ClassificationSystemUpdate**: {classificationSystemId: ClassificationSystemId, ?name: string, ?description: string, ?source: string, ?version: string, ?date: Date}
 - **ClassificationSystemsWithItems**: [{classificationSystem: ClassificationSystemDetails, classificationItems: [ClassificationItemDetails]}]
+- **ClassificationVisibilityToolDefault**: {elementType: ElementType}
+- **CollisionCheckSettings**: {volumeTolerance: float, performSurfaceCheck: bool, surfaceTolerance: float}
 - **ColorRGB**: {red: float, green: float, blue: float}
 - **ColumnCoreAnchor**: "TopLeft"|"TopCenter"|"TopRight"|"MiddleLeft"|"Center"|"MiddleRight"|"BottomLeft"|"BottomCenter"|"BottomRight"
 - **ColumnCoreSymbolType**: "Plain"|"Slash"|"X"|"CrossHair"
@@ -220,8 +301,11 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ColumnSegmentSurfacesModification**: {?segmentIndex: int, ?extrusionSurfaceMaterial: OverriddenMaterial, ?endsMaterial: OverriddenMaterial, ?materialsChained: bool, ?veneer: ColumnVeneer, ?structureType: SegmentStructureType, ?width: float, ?depth: float, ?isWidthAndHeightLinked: bool, ?circleBased: bool, ?buildingMaterialId: AttributeId, ?profileId: AttributeId, ?taper: ColumnSegmentTaperModification, ?length: AssemblySegmentLengthModification}
 - **ColumnSegmentTaper**: {isHomogeneous: bool, endWidth: float, endDepth: float, isEndWidthAndDepthLinked: bool}
 - **ColumnSegmentTaperModification**: {?isHomogeneous: bool, ?endWidth: float, ?endDepth: float, ?isEndWidthAndDepthLinked: bool}
-- **ColumnVeneer**: {?type: "Core"|"Finish"|"Other", ?thickness: float, ?buildingMaterialId: AttributeId}
+- **ColumnVeneer**: {?type: ColumnVeneerType, ?thickness: float, ?buildingMaterialId: AttributeId}
+- **ColumnVeneerType**: "Core"|"Finish"|"Other"
 - **ComponentId**: {guid: Guid}
+- **ComponentPropertyDefinition**: {propertyId: PropertyId, propertyName: string, propertyType: PropertyDefinitionType}
+- **ComponentPropertyDefinitions**: {propertyDefinitions: [ComponentPropertyDefinition]}
 - **CompositeAttribute**: {attributeId: AttributeId, index: int, name: string, ?useWith: [string], ?skins: [CompositeSkin], ?separators: [CompositeSeparator]}
 - **CompositeAttributeField**: "useWith"|"skins"|"separators"
 - **CompositeAttributeOrError**: CompositeAttribute | ErrorItem
@@ -232,7 +316,9 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ConnectedElementsWrapper**: {connectedElements: [{elements: Elements}]}
 - **ConnectionItem**: {elementId: ElementId, connectedWithBeginPoint: bool}
 - **ContainingDatabase**: {databaseId: DatabaseId, windowType: WindowType, name: string}
+- **ConvertedAnalyticalLink**: {link: AnalyticalLink}
 - **ConvertedUnitValue**: {convertedValue: string, extraAccuracy: string, unit: string}
+- **ConvexPolygon**: {vertices: [Coordinate3D]}
 - **Coordinate2D**: {x: float, y: float}
 - **Coordinate3D**: {x: float, y: float, z: float}
 - **CoordinateSystem3D**: {?origin: Coordinate3D, ?xAxis: Coordinate3D, ?yAxis: Coordinate3D, ?zAxis: Coordinate3D}
@@ -242,45 +328,57 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **CoverFillOrientation**: {?type: HatchOrientationType, ?origo: Coordinate2D, ?matrix00: float, ?matrix10: float, ?matrix01: float, ?matrix11: float, ?innerRadius: float}
 - **CoverFillTransformation**: {origin: Coordinate2D, xAxis: Coordinate2D, yAxis: Coordinate2D}
 - **CreatedDatabase**: {databaseId: DatabaseId, ?navigatorItemId: NavigatorItemId}
+- **CreatedLayoutWithPlacementError**: {databaseId: DatabaseId, error: Error}
+- **CreatedLibraryPart**: {guid: string, index: int, documentName: string, fileName: string}
 - **CreatedProjectInfoField**: {?projectInfoId: string, ?projectInfoFieldId: ProjectInfoFieldId, projectInfoName: string, projectInfoValue: string}
 - **CreatedProjectInfoFieldOrError**: CreatedProjectInfoField | ErrorItem
 - **CreatedProjectInfoFieldsOrErrors**: [CreatedProjectInfoFieldOrError]
 - **CriteriaPropertyObject**: {libraryPartIndex: int, ?name: string, ?guid: string}
 - **CurtainWallAbsoluteBottom**: {absoluteBottom: float, bottomFromHomeStory: float}
-- **CurtainWallAccessoryDetails**: {category: "System"|"Custom", flipped: bool, referenceFrameId: ElementId, curtainWallId: ElementId}
+- **CurtainWallAccessoryCategory**: "System"|"Custom"
+- **CurtainWallAccessoryDetails**: {category: CurtainWallAccessoryCategory, flipped: bool, referenceFrameId: ElementId, curtainWallId: ElementId}
 - **CurtainWallCrossingFrameType**: "None"|"FromBottomLeftToTopRight"|"FromTopLeftToBottomRight"
 - **CurtainWallDetails**: {height: float, ?actualHeight: float, zCoordinate: float, referenceLine: [Coordinate2D], flipped: bool, ?offset: float, ?nominalWidth: float, ?primaryPattern: CurtainWallPattern, ?secondaryPattern: CurtainWallPattern, ?cells: [CurtainWallPatternCell], angle: float, displayOption: DisplayOption, viewDepthLimitation: ViewDepthLimitation, visibility: StoryVisibility, isAutoOnStoryVisibility: bool, cutProjectionMode: ElemProjectionMode, uncutProjectionMode: ElemProjectionMode, overheadProjectionMode: ElemProjectionMode, cutFillPen: OverriddenPen, cutFillBackgroundPen: OverriddenPen, frameCutLinePen: int, ?frameCutLineTypeId: AttributeId, panelCutLinePen: int, ?panelCutLineTypeId: AttributeId, useFrameTypesAttributes: bool, usePanelTypesAttributes: bool, pen: int, belowViewLinePen: int, ?belowViewLineTypeId: AttributeId, aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId}
+- **CurtainWallFlexibleIndex**: int
+- **CurtainWallFrameContourUpdate**: {?a1: float, ?a2: float, ?b1: float, ?b2: float}
 - **CurtainWallFrameDetails**: {?homeStoryLevel: float, begCoordinate: Coordinate3D, endCoordinate: Coordinate3D, orientationVector: Coordinate3D, panelConnectionHole: {d: float, w: float}, frameContour: {a1: float, a2: float, b1: float, b2: float}, segmentIndex: float, className: string, type: CurtainWallFrameType, classIndex: int, objectType: CurtainWallFrameObjectType}
 - **CurtainWallFrameObjectType**: "Invisible"|"GDL"|"InvisibleConnectedTurning"|"InvisibleConnectedStill"
 - **CurtainWallFrameType**: "Deleted"|"Division"|"Corner"|"Boundary"|"Custom"
-- **CurtainWallJunctionDetails**: {category: "System"|"Custom", flipped: bool, clampingFrameCount: int, clampingPanelCount: int, curtainWallId: ElementId}
+- **CurtainWallJunctionCategory**: "System"|"Custom"
+- **CurtainWallJunctionDetails**: {category: CurtainWallJunctionCategory, flipped: bool, clampingFrameCount: int, clampingPanelCount: int, curtainWallId: ElementId}
 - **CurtainWallPanelDetails**: {?homeStoryLevel: float, polygonCoordinates: [Coordinate3D], isHidden: bool, ?isDegenerate: bool, segmentIndex: float, className: string, ?classIndex: int, frames: [ElementIdArrayItem]}
-- **CurtainWallPattern**: {sizes: [float], ?logic: CurtainWallPatternLogic, ?origin: CurtainWallPatternOrigin, ?flexibleIndices: [int]}
+- **CurtainWallPattern**: {sizes: [CurtainWallPatternSize], ?logic: CurtainWallPatternLogic, ?origin: CurtainWallPatternOrigin, ?flexibleIndices: [CurtainWallFlexibleIndex]}
 - **CurtainWallPatternCell**: {columnIndex: int, rowIndex: int, ?panelClassIndex: int, ?rightPanelClassIndex: int, ?leftFrameClassIndex: int, ?bottomFrameClassIndex: int, ?crossingFrameType: CurtainWallCrossingFrameType, ?crossingFrameClassIndex: int}
 - **CurtainWallPatternLogic**: "FixedSizes"|"BestDivision"
 - **CurtainWallPatternOrigin**: "StartWithPattern"|"StartFromCenter"|"AlignToCenter"|"EndWithPattern"
+- **CurtainWallPatternSize**: float
 - **CurtainWallSegmentDetails**: {begCoordinate: Coordinate3D, endCoordinate: Coordinate3D, extrusionVector: Coordinate3D, gridOrigin: Coordinate3D, gridAngle: float, ?homeStoryLevel: float, ?arcOrigin: Coordinate3D, ?isNegativeArc: bool}
 - **CutPlane**: {pa: float, pb: float, pc: float, pd: float, ?cutPen: int, ?cutSurfaceId: AttributeId}
-- **DatabaseById**: {?windowType: WindowType, databaseId: DatabaseId, ?storyIndex: int}
-- **DatabaseByWindowType**: {windowType: WindowType, ?databaseId: DatabaseId, ?storyIndex: int}
+- **CutPolygon**: {polygonOutline: [Coordinate2D], holes: Holes2D}
 - **DatabaseDetails**: {type: string, databaseId: DatabaseId, ?name: string, ?referenceId: string}
 - **DatabaseId**: {guid: Guid}
-- **DatabaseIdAndWindowType**: DatabaseByWindowType | DatabaseById
+- **DatabaseIdAndWindowType**: any | any
 - **DatabaseIdArrayItem**: {databaseId: DatabaseId}
 - **DatabaseIdOrError**: DatabaseIdArrayItem | ErrorItem
 - **DatabaseIdsOrErrors**: [DatabaseIdOrError]
 - **DatabaseType**: "Section"|"Elevation"|"InteriorElevation"|"Detail"|"Worksheet"|"DocumentFrom3D"|"Layout"|"MasterLayout"
 - **Databases**: [DatabaseIdArrayItem]
 - **Date**: string
+- **DefaultCategoryValue**: {type: ElementCategoryType, categoryId: ElementCategoryId, ?categoryValueId: ElementCategoryValueId, ?name: string}
+- **DefaultCategoryValueData**: {type: ElementCategoryType, categoryValueId: ElementCategoryValueId}
+- **DefaultCategoryValues**: {categoryValues: [DefaultCategoryValue]}
 - **DefaultPropertyAvailability**: {available: bool, visible: bool}
+- **DeleteAndReplaceAttributeData**: {attributeId: AttributeId, replacementAttributeId: AttributeId}
 - **DeletionExecutionResult**: SuccessfulExecutionResult | WouldDeleteExecutionResult | FailedExecutionResult
 - **DeletionExecutionResults**: [DeletionExecutionResult]
+- **DesignOptionActivation**: {designOptionCombinationId: DesignOptionCombinationId, designOptionId: DesignOptionId}
 - **DesignOptionCombinationData**: {name: string, activeDesignOptions: [DesignOptionIdArrayItem]}
 - **DesignOptionCombinationDetails**: {designOptionCombinationId: GuidId, name: string, ?activeDesignOptions: [DesignOptionIdArrayItem], ?isEditable: bool, ?notEditableError: Error}
 - **DesignOptionCombinationId**: {guid: Guid}
 - **DesignOptionCombinationIdArrayItem**: {designOptionCombinationId: DesignOptionCombinationId}
 - **DesignOptionCombinationIdOrError**: DesignOptionCombinationIdArrayItem | ErrorItem
 - **DesignOptionCombinationIdsOrErrors**: [DesignOptionCombinationIdOrError]
+- **DesignOptionCombinationRename**: {designOptionCombinationId: DesignOptionCombinationId, name: string}
 - **DesignOptionData**: {name: string, id: string, ownerSetName: string}
 - **DesignOptionDeactivation**: {designOptionCombinationId: DesignOptionCombinationId, designOptions: [DesignOptionIdArrayItem]}
 - **DesignOptionDetails**: {designOptionId: DesignOptionId, name: string, id: string, ownerSetName: string, ?isEditable: bool, ?notEditableError: Error}
@@ -289,18 +387,29 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **DesignOptionIdOrError**: DesignOptionIdArrayItem | ErrorItem
 - **DesignOptionIdsOrErrors**: [DesignOptionIdOrError]
 - **DesignOptionLinkType**: "NotExistingElement"|"MissingDesignOption"|"NotLinkedToAnyDesignOption"|"LinkedToDesignOption"
+- **DesignOptionMove**: {designOptionId: DesignOptionId, ?beforeDesignOptionId: DesignOptionId}
+- **DesignOptionMoveCapability**: {elementId: ElementId, canMove: bool, ?error: Error}
+- **DesignOptionRename**: {designOptionId: DesignOptionId, ?name: string, ?id: string}
 - **DesignOptionSetId**: {guid: Guid}
 - **DesignOptionSetIdArrayItem**: {designOptionSetId: DesignOptionSetId}
+- **DesignOptionSetMove**: {designOptionSetId: DesignOptionSetId, ?beforeDesignOptionSetId: DesignOptionSetId}
+- **DesignOptionSetRename**: {designOptionSetId: DesignOptionSetId, name: string}
 - **DetailWorksheetDetails**: {basePoint: Coordinate2D, angle: float, markerId: ElementId, detailName: string, detailIdStr: string, isHorizontalMarker: bool, isWindowOpened: bool, constructionElementsOnly: bool, clipPolygon: [Coordinate2D], linkData: {?referredView: ElementId, ?referredDrawing: ElementId, ?referredPMViewPoint: ElementId}}
 - **DetailsOfElement**: {?elementId: ElementId, type: ElementType, id: string, floorIndex: float, layerIndex: float, drawIndex: float, ?hotlinkId: ElementId, details: TypeSpecificDetails, ?floorPlanPolygons: [{?coordinates: [Coordinate2D]}], ?infoString: string, ?compoundInfoString: string, ?libraryPartUnId: string, ?creatorToolUnId: string}
 - **DimensionData**: {?elementId: ElementId, ?direction: Coordinate2D, ?dimensionLinePosition: Coordinate2D, ?appearance: "Linear"|"Cumulative"|"Baseline"|"Elevation", ?elevationOrigin: DimensionOrigin, ?elevationMarker: DimensionElevationMarker, ?witnessPoints: [CoordinateWitnessPoint], ?linePen: int, ?marker: DimensionMarker, ?textPlacement: DimensionTextPlacement, ?defaultWitnessForm: "None"|"Small"|"Large"|"Fix"|"Unknown", ?defaultWitnessVal: float, ?staticDimension: bool, ?onlyDimensionText: bool, ?openingHeightsInChain: bool, ?openingHeightsNominal: bool, ?layeredElementDimensions: LayeredElementDimensions}
 - **DimensionDataOrError**: DimensionData | ErrorItem
-- **DimensionDetails**: {appearance: "Linear"|"Cumulative"|"Baseline"|"Elevation", elevationOrigin: DimensionOrigin, elevationMarker: DimensionElevationMarker, dimensionLinePosition: Coordinate2D, direction: Coordinate2D, witnessPointCount: int, linePen: int, marker: DimensionMarker, textPlacement: DimensionTextPlacement, textHeight: float, textPen: int, textFrame: bool, textStyle: DimensionTextStyle, defaultWitnessForm: "None"|"Small"|"Large"|"Fix"|"Unknown", defaultWitnessVal: float, staticDimension: bool, onlyDimensionText: bool, openingHeightsInChain: bool, openingHeightsNominal: bool, layeredElementDimensions: LayeredElementDimensions, ?witnessPointTexts: [DimensionWitnessPointText]}
-- **DimensionElevationMarker**: {?form: int, ?arrowAngle: 30|45|60, ?arrowFilled: bool, ?arrowUp: bool, ?plusSign: bool}
+- **DimensionDetails**: {appearance: "Linear"|"Cumulative"|"Baseline"|"Elevation", elevationOrigin: DimensionOrigin, elevationMarker: DimensionElevationMarker, dimensionLinePosition: Coordinate2D, direction: Coordinate2D, witnessPointCount: int, linePen: int, marker: DimensionMarker, textPlacement: DimensionTextPlacement, textHeight: float, textPen: int, textFrame: bool, textStyle: DimensionTextStyle, defaultWitnessForm: "None"|"Small"|"Large"|"Fix"|"Unknown", defaultWitnessVal: float, staticDimension: bool, onlyDimensionText: bool, openingHeightsInChain: bool, openingHeightsNominal: bool, layeredElementDimensions: LayeredElementDimensions, textBox: DimensionNote, ?textFillOrder: "UnderDimensionLine"|"AboveDimensionLine"|"Unknown", ?clipDimensionLine: bool, ?clipWitnessLine: bool, ?witnessExtensionLine: DimensionWitnessExtensionLine, ?witnessPointTexts: [DimensionWitnessPointText]}
+- **DimensionElevationMarker**: {?form: int, ?arrowAngle: 30|45|60, ?arrowFilled: bool, ?arrowUp: bool, ?plusSign: bool, ?circleFill: "Empty"|"NorthwestBlack"|"NortheastBlack"|"Unknown"}
 - **DimensionMarker**: {?type: "CrossLine"|"EmptyCircle"|"SlashLine60"|"OpenArrow30"|"ClosedArrow30"|"FullArrow30"|"SlashLine45"|"CrossCircle"|"OpenArrow90"|"ClosedArrow90"|"FullArrow90"|"FullCircle"|"PepitaCircle"|"BandArrow"|"OpenArrow60"|"ClosedArrow60"|"FullArrow60"|"SlashLine75", ?pen: int, ?size: float}
+- **DimensionNote**: {?textAngle: float, ?opaque: bool, ?frame: bool, ?backgroundPen: int, ?framePen: int, ?justification: Justification, ?anchorRow: "First"|"Last", ?anchorPoint: LabelLeaderLineAnchorPoint, ?anchorAtTextEnd: bool, ?leaderPen: int, ?leaderLineTypeId: AttributeId, ?leaderShape: "Segmented"|"Splinear", ?arrowType: LabelArrowType, ?arrowVisible: bool, ?arrowPen: int, ?arrowSize: float}
 - **DimensionOrigin**: "ProjectZero"|"ReferenceLevel1"|"ReferenceLevel2"|"StoredOrigin"|"Altitude"
-- **DimensionTextPlacement**: {?method: "Classic"|"Flexible"|"Centered"|"Off"|"Unknown", ?placeBelowLine: bool, ?pushNeighbors: bool}
+- **DimensionPreferences**: {dimensionStandardIndex: int, linear: LengthDimensionFormat, angle: AngleDimensionFormat, radial: LengthDimensionFormat, level: LengthDimensionFormat, elevation: LengthDimensionFormat, doorWindow: LengthDimensionFormat, parapet: LengthDimensionFormat, area: AreaDimensionFormat}
+- **DimensionPreferencesUpdate**: {?dimensionStandardIndex: int, ?linear: LengthDimensionFormatUpdate, ?angle: AngleDimensionFormatUpdate, ?radial: LengthDimensionFormatUpdate, ?level: LengthDimensionFormatUpdate, ?elevation: LengthDimensionFormatUpdate, ?doorWindow: LengthDimensionFormatUpdate, ?parapet: LengthDimensionFormatUpdate, ?area: AreaDimensionFormatUpdate}
+- **DimensionStandard**: {index: int, name: string, settings: DimensionStandardSettings}
+- **DimensionStandardSettings**: {linear: StandardLengthDimensionFormat, angle: StandardAngleDimensionFormat, radial: StandardLengthDimensionFormat, level: StandardLengthDimensionFormat, elevation: StandardLengthDimensionFormat, doorWindow: StandardLengthDimensionFormat, parapet: StandardLengthDimensionFormat, area: AreaDimensionFormat}
+- **DimensionTextPlacement**: {?method: "Classic"|"Flexible"|"Centered"|"Off"|"Unknown", ?placeBelowLine: bool, ?pushNeighbors: bool, ?advanced: bool}
 - **DimensionTextStyle**: {?fontIndex: int, ?fontName: string, ?bold: bool, ?italic: bool, ?underline: bool, ?widthFactor: float, ?spacingFactor: float}
+- **DimensionWitnessExtensionLine**: {?overridePenAndLineType: bool, ?pen: int, ?lineTypeId: AttributeId, ?gap: bool, ?gapSize: float}
 - **DimensionWitnessPointText**: {index: int, ?content: "MeasuredValue"|"CustomText", ?customText: string, ?superscript: bool, ?resetTextPosition: bool, ?textPosition: Coordinate2D}
 - **Dimensions3D**: {x: float, y: float, z: float}
 - **DisplayOption**: "Standard"|"StandardWithAbstract"|"CutOnly"|"OutLinesOnly"|"AbstractAll"|"CutAll"
@@ -321,11 +430,16 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **DrawingNumberingGridLine**: {begC: Coordinate2D, endC: Coordinate2D, penIndex: int, lineTypeIndex: int}
 - **DrawingNumberingType**: "ByLayout"|"ByViewId"|"CustomNumber"
 - **DrawingPenTableUsageMode**: "OwnPenTable"|"ModelPenTable"|"PenTableIndex"
-- **DrawingPrimitive**: {type: "Point"|"Line"|"Arc"|"Text"|"PLine"|"Tri"|"Poly"|"Pict"|"Ctrl_Beg"|"Ctrl_HatchBorderBeg"|"Ctrl_HatchBorderEnd"|"Ctrl_HatchLinesBeg"|"Ctrl_HatchLinesEnd"|"Ctrl_HoledimLinesBeg"|"Ctrl_HoledimLinesEnd"|"Ctrl_ArrowBeg"|"Ctrl_ArrowEnd"|"Ctrl_ElementRef"|"Ctrl_End"|"Ctrl_PlacedBorderBeg"|"Ctrl_PlacedBorderEnd"|"Ctrl_TextBeg"|"Ctrl_TextEnd"|"Ctrl_CWallPanelBeg"|"Ctrl_CWallPanelEnd"|"Ctrl_BackgroundFillBeg"|"Ctrl_BackgroundFillEnd"|"Ctrl_FrameBeg"|"Ctrl_FrameEnd"|"Unknown", ?layer: AttributeIdArrayItem, pen: int, drwIndex: int, renovationStatus: "Undefined"|"Existing"|"New"|"Demolished", ?lineType: AttributeIdArrayItem, ?determination: int, ?penWeight: float, ?solid: bool, ?loc: Coordinate2D, ?c1: Coordinate2D, ?c2: Coordinate2D, ?whole: bool, ?reflected: bool, ?orig: Coordinate2D, ?r: float, ?begAng: float, ?endAng: float, ?angle: float, ?ratio: float, ?font: int, ?faceBits: int, ?effectBits: int, ?anchor: string, ?just: string, ?heightMM: float, ?widthMM: float, ?widthFactor: float, ?charSpaceFactor: float, ?content: string, ?drawSegmentMode: int, ?nCoords: int, ?nSubPolys: int, ?nArcs: int, ?useRgb: bool, ?fillPen: int, ?rgbColor: {red: float, green: float, blue: float}, ?coordinates: [Coordinate2D], ?polygons: [{coordinates: [Coordinate2D]}], ?rotAngle: float, ?destBox: {xMin: float, yMin: float, xMax: float, yMax: float}, ?hatchBorder: {doFrame: bool, ?fill: AttributeIdArrayItem, fillPen: int, fillbkgPen: int, determination: int}, ?referencedElement: {elementId: ElementId, type: ElementType, drwIndex: int}}
-- **DrawingSettings**: {?pos: Coordinate2D, ?angle: float, ?ratio: float, ?drawingScale: float, ?modelOffset: Coordinate2D, ?isCutWithFrame: bool, ?clipPolygon: [Coordinate2D], ?nameType: DrawingNameType, ?customName: string, ?numberingType: DrawingNumberingType, ?customNumber: string, ?isInNumbering: bool, ?isScaleIncludedInAutotextAndIndex: bool, ?hasBorderLine: bool, ?borderLineTypeIndex: int, ?borderPenIndex: int, ?borderSize: float, ?titleLibraryPartIndex: float, ?penTableUsageMode: DrawingPenTableUsageMode, ?penTableIndex: int, ?colorMode: DrawingColorMode, ?isTransparentBackground: bool, ?rasterizeDPI: float, ?anchorPoint: DrawingAnchorPoint, ?useOwnOriginAsAnchor: bool}
+- **DrawingPrimitive**: {type: DrawingPrimitiveType, ?layer: AttributeIdArrayItem, pen: int, drwIndex: int, renovationStatus: DrawingPrimitiveRenovationStatus, ?lineType: AttributeIdArrayItem, ?determination: int, ?penWeight: float, ?solid: bool, ?loc: Coordinate2D, ?c1: Coordinate2D, ?c2: Coordinate2D, ?whole: bool, ?reflected: bool, ?orig: Coordinate2D, ?r: float, ?begAng: float, ?endAng: float, ?angle: float, ?ratio: float, ?font: int, ?faceBits: int, ?effectBits: int, ?anchor: string, ?just: string, ?heightMM: float, ?widthMM: float, ?widthFactor: float, ?charSpaceFactor: float, ?content: string, ?drawSegmentMode: int, ?nCoords: int, ?nSubPolys: int, ?nArcs: int, ?useRgb: bool, ?fillPen: int, ?rgbColor: ColorRGB, ?coordinates: [Coordinate2D], ?polygons: [DrawingPrimitivePolygon], ?rotAngle: float, ?destBox: BoundingBox2D, ?hatchBorder: DrawingPrimitiveHatchBorder, ?referencedElement: {elementId: ElementId, type: ElementType, drwIndex: int}}
+- **DrawingPrimitiveHatchBorder**: {doFrame: bool, ?fill: AttributeIdArrayItem, fillPen: int, fillbkgPen: int, determination: int}
+- **DrawingPrimitivePolygon**: {coordinates: [Coordinate2D]}
+- **DrawingPrimitiveRenovationStatus**: "Undefined"|"Existing"|"New"|"Demolished"
+- **DrawingPrimitiveType**: "Point"|"Line"|"Arc"|"Text"|"PLine"|"Tri"|"Poly"|"Pict"|"Ctrl_Beg"|"Ctrl_HatchBorderBeg"|"Ctrl_HatchBorderEnd"|"Ctrl_HatchLinesBeg"|"Ctrl_HatchLinesEnd"|"Ctrl_HoledimLinesBeg"|"Ctrl_HoledimLinesEnd"|"Ctrl_ArrowBeg"|"Ctrl_ArrowEnd"|"Ctrl_ElementRef"|"Ctrl_End"|"Ctrl_PlacedBorderBeg"|"Ctrl_PlacedBorderEnd"|"Ctrl_TextBeg"|"Ctrl_TextEnd"|"Ctrl_CWallPanelBeg"|"Ctrl_CWallPanelEnd"|"Ctrl_BackgroundFillBeg"|"Ctrl_BackgroundFillEnd"|"Ctrl_FrameBeg"|"Ctrl_FrameEnd"|"Unknown"
+- **DrawingSettings**: {?pos: Coordinate2D, ?angle: float, ?ratio: float, ?drawingScale: float, ?modelOffset: Coordinate2D, ?isCutWithFrame: bool, ?clipPolygon: [Coordinate2D], ?nameType: DrawingNameType, ?customName: string, ?numberingType: DrawingNumberingType, ?customNumber: string, ?isInNumbering: bool, ?isScaleIncludedInAutotextAndIndex: bool, ?hasBorderLine: bool, ?borderLineTypeIndex: int, ?borderPenIndex: int, ?borderSize: float, ?titleLibraryPartIndex: float, ?penTableUsageMode: DrawingPenTableUsageMode, ?penTableIndex: int, ?colorMode: DrawingColorMode, ?isTransparentBackground: bool, ?rasterizeDPI: float, ?anchorPoint: DrawingAnchorPoint, ?useOwnOriginAsAnchor: bool, ?manualUpdate: bool}
 - **DrawingStatus**: "UpToDate"|"Modified"|"Unknown"
 - **DryRun**: bool
 - **DryRunFlag**: true
+- **EdgeTrimTypeUpdate**: "Vertical"|"Perpendicular"|"Horizontal"|"CustomAngle"
 - **EditModeStateItem**: {inEditMode: bool, ?elementId: ElementId}
 - **ElectricalCircuitConnectionData**: {elementId: ElementId, circuitId: ElementId}
 - **ElectricalCircuitData**: {electricalPanelId: ElementId, ?description: string, ?voltage: float, ?wiringTypeName: string, ?isPhaseAUsed: bool, ?isPhaseBUsed: bool, ?isPhaseCUsed: bool}
@@ -346,6 +460,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ElectricalWiringType**: {name: string, crossSectionalArea: float}
 - **ElemProjectionMode**: "Symbolic"|"Projected"|"Hybrid"
 - **ElementAnalyticalRelease**: {elementId: ElementId, release: AnalyticalRelease}
+- **ElementBodyMaterials**: {bodies: [BodyMaterialDetails]}
 - **ElementCategoryDetails**: {categoryId: ElementCategoryId, type: ElementCategoryType, name: string, values: [ElementCategoryValueDetails]}
 - **ElementCategoryId**: {guid: Guid}
 - **ElementCategoryType**: "StructuralFunction"|"Position"|"RenovationStatus"|"RenovationFilter"|"BRI"
@@ -361,11 +476,16 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ElementClassificationsOrErrors**: [ElementClassificationOrError]
 - **ElementComponentId**: {elementId: ElementId, componentId: ComponentId}
 - **ElementComponentIdArrayItem**: {elementComponentId: ElementComponentId}
+- **ElementComponentQuantities**: {buildingMaterialId: AttributeIdArrayItem, volume: float, projectedArea: float, isCore: bool, isFinish: bool, ?subElementId: ElementId}
 - **ElementComponents**: [ElementComponentIdArrayItem]
 - **ElementComponentsArrayItem**: {elementComponents: ElementComponents}
 - **ElementComponentsOrError**: ElementComponentsArrayItem | ErrorItem
 - **ElementComponentsOrErrorArray**: [ElementComponentsOrError]
-- **ElementConvexPolygons**: {convexPolygons: [{vertices: [Coordinate3D]}]}
+- **ElementConnection**: {elementId1: ElementId, elementId2: ElementId, polygons: [ElementConnectionPolygon]}
+- **ElementConnectionPolygon**: {coordinates: [Coordinate3D]}
+- **ElementConvexPolygons**: {convexPolygons: [ConvexPolygon]}
+- **ElementCutPlane**: {basePoint: Coordinate3D, axisX: Coordinate3D, axisY: Coordinate3D, axisZ: Coordinate3D}
+- **ElementCutPolygons**: {bodies: [BodyCutPolygons]}
 - **ElementDefaultClassification**: {elementType: ElementType, classificationId: ClassificationId}
 - **ElementDescriptor**: {libraryPartIndex: int, ?name: string, ?guid: string, setIndex: int, index: int, status: ElementDescriptorStatus}
 - **ElementDescriptorStatus**: "Normal"|"Deleted"|"Local"|"Unknown"
@@ -373,22 +493,29 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ElementDetailsAdditionalField**: "infoString"|"compoundInfoString"|"libraryPartUnId"|"creatorToolUnId"
 - **ElementDetailsField**: "elementId"|"type"|"id"|"floorIndex"|"layerIndex"|"drawIndex"|"details"|"floorPlanPolygons"|"hotlinkId"
 - **ElementDrawingPrimitives**: {primitives: [DrawingPrimitive], texts: [string]}
+- **ElementFieldDefinition**: {path: string, type: ElementFieldJsonType, kind: ElementFieldKind, size: int, readOnly: bool, ?readOnlyReason: string, ?variant: string}
+- **ElementFieldJsonType**: "number"|"boolean"|"integer"|"string"|"object"
+- **ElementFieldKind**: "Real"|"Bool"|"SignedInt"|"UnsignedInt"|"CString"|"UString"|"AttributeIndex"|"Guid"|"OverriddenPen"|"OverriddenAttribute"|"UniStringPointer"
 - **ElementFieldOptionalValue**: {?hasValue: bool, ?value: int}
 - **ElementFieldValue**: float|int|bool|string | ElementFieldOptionalValue
+- **ElementFieldValues**: {elementType: ElementType, structName: string, fields: object, ?missingFields: [string], ?inactiveFields: [string]}
+- **ElementFieldsUpdate**: {elementId: ElementId, fields: object}
 - **ElementFilter**: "IsEditable"|"IsVisibleByLayer"|"IsVisibleByRenovation"|"IsVisibleByStructureDisplay"|"IsVisibleIn3D"|"OnActualFloor"|"OnActualLayout"|"InMyWorkspace"|"IsIndependent"|"InCroppedView"|"HasAccessRight"|"IsOverriddenByRenovation"|"IncludeSubElemObjects"
 - **ElementFromAnalyticalMember**: {elementId: ElementId, ?idMapping: AnalyticalImportIdMapping}
 - **ElementFromAnalyticalMemberData**: any | any | any
+- **ElementGDLParameterData**: {name: string, value: any}
 - **ElementGeometry3D**: {bodies: [Body3D]}
 - **ElementGroupParameters**: {elements: ElementOrGroupIds, ?parentGroupId: GroupId}
 - **ElementHeaderFromOtherDatabase**: {?elementId: ElementId, ?type: ElementType, ?floorIndex: float, ?layerIndex: float, ?drawIndex: float, ?hotlinkId: ElementId, fromOtherDatabase: bool}
+- **ElementHotspots**: {hotspots: [Coordinate2D]}
 - **ElementIFCAttribute**: {name: string, valueType: string, ?value: string}
 - **ElementIFCAttributeValue**: {elementId: ElementId, name: string, value: string}
 - **ElementIFCAttributes**: {elementId: ElementId, ifcAttributes: [ElementIFCAttribute]}
 - **ElementIFCAttributesOrError**: ElementIFCAttributes | ErrorItem
 - **ElementIFCAttributesOrErrors**: [ElementIFCAttributesOrError]
-- **ElementIFCClassificationReference**: {?identification: string, ?name: string, ?location: string, ?description: string, ?sort: string, ?relAssociatesClassificationName: string, referencedSource: {name: string, ?source: string, ?edition: string, ?editionDate: string, ?description: string, ?location: string}, ?source: "preview"|"local"}
-- **ElementIFCClassificationReferenceRemoval**: {elementId: ElementId, referencedSource: {name: string}, ?identification: string}
-- **ElementIFCClassificationReferenceUpdate**: {elementId: ElementId, ?identification: string, ?name: string, ?location: string, referencedSource: {name: string, ?edition: string, ?editionDate: string, ?description: string, ?location: string}}
+- **ElementIFCClassificationReference**: {?identification: string, ?name: string, ?location: string, ?description: string, ?sort: string, ?relAssociatesClassificationName: string, referencedSource: IFCClassificationSource, ?source: IFCClassificationReferenceSource}
+- **ElementIFCClassificationReferenceRemoval**: {elementId: ElementId, referencedSource: IFCClassificationSourceReference, ?identification: string}
+- **ElementIFCClassificationReferenceUpdate**: {elementId: ElementId, ?identification: string, ?name: string, ?location: string, referencedSource: IFCClassificationSourceData}
 - **ElementIFCClassificationReferences**: {elementId: ElementId, ifcClassificationReferences: [ElementIFCClassificationReference]}
 - **ElementIFCClassificationReferencesOrError**: ElementIFCClassificationReferences | ErrorItem
 - **ElementIFCClassificationReferencesOrErrors**: [ElementIFCClassificationReferencesOrError]
@@ -409,7 +536,8 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ElementIdOrError**: ElementIdArrayItem | ErrorItem
 - **ElementIdsOrErrors**: [ElementIdOrError]
 - **ElementInfoString**: {elementId: ElementId, infoString: string}
-- **ElementLibraryPartTransformation**: {transformation: {location: Coordinate2D, angle: float, xRatio: float, yRatio: float}}
+- **ElementLibraryPartChange**: {elementId: ElementId, libraryPart: LibraryPartNameIndexOrGuid, ?keepParameters: bool, ?keepSize: bool}
+- **ElementLibraryPartTransformation**: {transformation: LibraryPartTransformation}
 - **ElementLinkData**: {fromElementId: ElementId, toElementId: ElementId, ?flags: int}
 - **ElementLinkDetails**: {elementId: ElementId, flags: int}
 - **ElementLinkReference**: {fromElementId: ElementId, toElementId: ElementId}
@@ -418,24 +546,35 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ElementLinksOrError**: ElementLinks | ErrorItem
 - **ElementMEPRoutingParameters**: {elementId: ElementId, ?routingNodeParameters: MEPRoutingNodeParametersUpdate, ?routingSegmentParameters: MEPRoutingSegmentDefaults, ?elbowParameters: MEPElbowParameters, ?transitionParameters: MEPTransitionDefaults}
 - **ElementMirrorData**: {elementId: ElementId, mirrorAxis: {beginPoint: Coordinate2D, endPoint: Coordinate2D}, ?copy: bool}
+- **ElementNotSplit**: {notCut: bool}
 - **ElementOrGroupId**: ElementIdArrayItem | GroupIdArrayItem
 - **ElementOrGroupIds**: [ElementOrGroupId]
-- **ElementProfileValue**: {?segmentIndex: int, ?profileId: AttributeIdArrayItem, width: float, height: float, profileModifiers: [ProfileModifier]}
+- **ElementProfileValue**: {?segmentIndex: int, ?profileId: AttributeIdArrayItem, width: float, height: float, profileModifiers: [ProfileModifier], ?modifiersIncludeStretch: bool}
 - **ElementProfileValues**: {elementId: ElementId, profiles: [ElementProfileValue]}
 - **ElementProfileValuesOrError**: ElementProfileValues | ErrorItem
+- **ElementPropertyEditabilityResult**: {propertyEditabilities: [ElementPropertyEditabilityStatus | ErrorItem]}
+- **ElementPropertyEditabilityStatus**: {editable: bool, visible: bool}
 - **ElementPropertyObject**: {libraryPartIndex: int, ?name: string, ?guid: string, isIndividuallyAssigned: bool}
 - **ElementPropertyObjects**: {propertyObjects: [ElementPropertyObject]}
 - **ElementPropertyValue**: any | any
 - **ElementPropertyValues**: [ElementPropertyValue]
 - **ElementQuantities**: WallQuantities | ColumnQuantities | BeamQuantities | SlabQuantities | RoofQuantities | ShellQuantities | MorphQuantities | ZoneQuantities | ColumnSegmentQuantities | BeamSegmentQuantities | StairQuantities
-- **ElementQuantityDetails**: {type: ElementType, quantities: ElementQuantities, composites: [{buildingMaterialId: AttributeIdArrayItem, volume: float, projectedArea: float, isCore: bool, isFinish: bool, ?subElementId: ElementId}]}
+- **ElementQuantityDetails**: {type: ElementType, quantities: ElementQuantities, composites: [ElementComponentQuantities]}
 - **ElementRelationsOrError**: WallRelations | BeamRelations | BeamSegmentRelations | ZoneRelationsOfElement | OpeningRelationsOfElement | RoofOrShellRelationsOfElement | ErrorItem
 - **ElementReservationState**: "Free"|"Editable"|"Locked"
 - **ElementReservationStatus**: {status: ElementReservationState, ?reservedBy: User, ?owner: User}
+- **ElementSetDetails**: {elements: Elements, userData: ElementSetUserData}
+- **ElementSetId**: {guid: Guid}
+- **ElementSetIdArrayItem**: {elementSetId: ElementSetId}
+- **ElementSetUserData**: {dataVersion: int, platformSign: int, data: string}
 - **ElementSetsOfElement**: {elementSets: [{elementSetId: {guid: Guid}}]}
+- **ElementStateId**: {guid: Guid}
+- **ElementStateType**: "ModificationStamp"|"3DModel"
 - **ElementSurfaceQuantities**: {surfaces: [ElementSurfaceQuantity]}
 - **ElementSurfaceQuantity**: {?surfaceId: AttributeIdArrayItem, buildingMaterialId: AttributeIdArrayItem, exposedArea: float}
-- **ElementTextureCoordinates**: {bodies: [{polygons: [{point: Coordinate3D, u: float, v: float} | ErrorItem]} | ErrorItem]}
+- **ElementSurfaceType**: {bodyIndex: int, polygonIndex: int, polygonId: int, surfaceType: int}
+- **ElementSurfaceTypes**: {polygons: [ElementSurfaceType]}
+- **ElementTextureCoordinates**: {bodies: [BodyTextureCoordinates | ErrorItem]}
 - **ElementTriangulation**: {triangles: [{vertices: [Coordinate2D]}]}
 - **ElementTrimPair**: {elementId: ElementId, trimmingElementId: ElementId}
 - **ElementTrims**: {trimmedBy: [{elementId: ElementId, trimType: TrimType}], trims: Elements}
@@ -443,6 +582,12 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ElementType**: "Wall"|"Column"|"Beam"|"Window"|"Door"|"Object"|"Lamp"|"Slab"|"Roof"|"Mesh"|"Dimension"|"RadialDimension"|"LevelDimension"|"AngleDimension"|"Text"|"Label"|"Zone"|"Hatch"|"Line"|"PolyLine"|"Arc"|"Circle"|"Spline"|"Hotspot"|"CutPlane"|"Camera"|"CamSet"|"Group"|"SectElem"|"Drawing"|"Picture"|"Detail"|"Elevation"|"InteriorElevation"|"Worksheet"|"Hotlink"|"CurtainWall"|"CurtainWallSegment"|"CurtainWallFrame"|"CurtainWallPanel"|"CurtainWallJunction"|"CurtainWallAccessory"|"Shell"|"Skylight"|"Morph"|"ChangeMarker"|"Stair"|"Riser"|"Tread"|"StairStructure"|"Railing"|"RailingToprail"|"RailingHandrail"|"RailingRail"|"RailingPost"|"RailingInnerPost"|"RailingBaluster"|"RailingPanel"|"RailingSegment"|"RailingNode"|"RailingBalusterSet"|"RailingPattern"|"RailingToprailEnd"|"RailingHandrailEnd"|"RailingRailEnd"|"RailingToprailConnection"|"RailingHandrailConnection"|"RailingRailConnection"|"RailingEndFinish"|"BeamSegment"|"ColumnSegment"|"Opening"|"Unknown"
 - **ElementTypeFloorLayerFilter**: {?types: [ElementType], ?floorIndices: [int], ?layerIndices: [int]}
 - **ElementTypeName**: {elementType: ElementType, name: string}
+- **ElementURLReference**: {url: string, description: string}
+- **ElementURLReferenceUpdate**: {elementId: ElementId, url: string, ?description: string}
+- **ElementUnmergePair**: {elementId1: ElementId, elementId2: ElementId}
+- **ElementUserData**: {userData: [ElementUserDataPair]}
+- **ElementUserDataPair**: {key: string, value: string}
+- **ElementUserDataUpdate**: {elementId: ElementId, ?userData: [UserDataPair], ?keysToDelete: [UserDataKey]}
 - **Elements**: [ElementIdArrayItem]
 - **ElementsByIFCIds**: [{ifcId: string, elements: [ElementIdArrayItem]}]
 - **ElementsOfDesignOption**: {designOptionId: DesignOptionId, elements: Elements}
@@ -464,14 +609,17 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **Error**: {code: int, message: string}
 - **ErrorItem**: {error: Error}
 - **ExecutionResult**: SuccessfulExecutionResult | FailedExecutionResult
+- **ExecutionResultWithWarnings**: SuccessfulExecutionResultWithWarnings | FailedExecutionResult
 - **ExecutionResults**: [ExecutionResult]
+- **ExecutionResultsWithWarnings**: [ExecutionResultWithWarnings]
 - **ExpressionDefaultValue**: {expressions: [string]}
 - **FailedExecutionResult**: {success: false, error: Error}
-- **FavoriteContents**: {name: string, folderPath: [string], classifications: ClassificationIdsOrErrors, categoryValues: [{type: ElementCategoryType, categoryId: ElementCategoryId, categoryValueId: ElementCategoryValueId, name: string}], properties: [{propertyId: PropertyId, ?propertyValue: PropertyValue, ?error: Error}]}
+- **FavoriteCategoryValue**: {categoryId: GuidId, categoryName: string, categoryValueId: GuidId, categoryValueName: string}
+- **FavoriteContents**: {name: string, folderPath: [string], classifications: ClassificationIdsOrErrors, categoryValues: [{type: ElementCategoryType, categoryId: ElementCategoryId, categoryValueId: ElementCategoryValueId, name: string}], properties: [FavoritePropertyValue]}
 - **FavoriteCreationConflictPolicy**: "Error"|"Skip"|"OverwriteExisting"|"RenameNew"
 - **FavoriteCreationOutcome**: "Created"|"Skipped"|"Overwritten"
 - **FavoriteDefaults**: {favorite: string, elementType: ElementType, layerIndex: int, ?elementId: string, ?folder: [string], ?libPart: LibPartDetails, parameters: [StoredGDLParameter], ?marker: {elementType: ElementType, ?libPart: LibPartDetails, parameters: [StoredGDLParameter]}, subElements: [{elementType: ElementType, ?libPart: LibPartDetails, parameters: [StoredGDLParameter], subTypes: ["MainMarker"|"SHMarker"|"CommonMarker"|"CWFrameClass"|"CWPanelClass"|"CWJunction"|"CWAccessory"|"StairRiser"|"StairTread"|"StairStructure"|"StairFPDMarker"|"StairRCPDMarker"|"RailingNode"|"RailingSegment"|"RailingPost"|"RailingInnerPost"|"RailingRail"|"RailingHandrail"|"RailingToprail"|"RailingPanel"|"RailingBaluster"|"RailingPattern"|"RailingBalusterSet"|"RailingRailEnd"|"RailingHandrailEnd"|"RailingToprailEnd"|"RailingRailConnection"|"RailingHandrailConnection"|"RailingToprailConnection"|"RailingFinish"|"CWTag"|"NoElem"|"NoParams"]}]}
-- **FavoriteDetails**: {favorite: string, elementType: string, classifications: [ClassificationIdArrayItem], properties: [{propertyId: PropertyId, propertyName: string, status: "HasValue"|"NotEvaluated"|"NotAvailable", isDefault: bool, ?propertyValue: PropertyValue, ?error: Error}], categoryValues: [{categoryId: GuidId, categoryName: string, categoryValueId: GuidId, categoryValueName: string}]}
+- **FavoriteDetails**: {favorite: string, elementType: string, classifications: [ClassificationIdArrayItem], properties: [FavoriteProperty], categoryValues: [FavoriteCategoryValue]}
 - **FavoriteExportFormat**: "prefs"|"xml"|"legacyPRF"
 - **FavoriteFileEntry**: {name: string, elementType: ElementType, folder: [string]}
 - **FavoriteFolderDetails**: {name: string, path: [string], favorites: [string], subFolders: [FavoriteFolderDetails]}
@@ -480,7 +628,11 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **FavoriteImportFormat**: "prefs"|"xml"|"legacyPRF"
 - **FavoriteKeepField**: "id"|"layerIndex"|"width"|"height"|"depth"|"sillHeight"|"referenceLineLocation"|"topOffset"|"relativeTopStory"
 - **FavoriteNameAndFolder**: {name: string, ?folderPath: [string]}
+- **FavoriteProperty**: {propertyId: PropertyId, propertyName: string, status: FavoritePropertyStatus, isDefault: bool, ?propertyValue: PropertyValue, ?error: Error}
+- **FavoritePropertyStatus**: "HasValue"|"NotEvaluated"|"NotAvailable"
+- **FavoritePropertyValue**: {propertyId: PropertyId, ?propertyValue: PropertyValue, ?error: Error}
 - **FavoriteRename**: {oldName: string, newName: string}
+- **FavoriteSettingGroup**: "FloorPlanAndSection"|"ClassificationAndProperties"
 - **FavoriteSettings**: {favorite: string, elementType: ElementType, ?folder: [string], ?libPart: LibPartDetails, parameters: [StoredGDLParameter], ?marker: {?libPart: LibPartDetails, parameters: [StoredGDLParameter]}, subElements: [FavoriteSubelement]}
 - **FavoriteSettingsSource**: {?favoriteName: string, ?toolDefault: "Opening"}
 - **FavoriteSubelement**: {subType: FavoriteSubelementType, elementType: ElementType, ?libPart: LibPartDetails, parameters: [StoredGDLParameter]}
@@ -500,19 +652,38 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **FillSymbolLine**: {begin: Coordinate2D, end: Coordinate2D}
 - **FillSymbolSolidFill**: {coordinates: [Coordinate2D], subPolygons: [int], ?arcs: [PolyArc]}
 - **FloorFill**: {?use: bool, ?foregroundPen: int, ?backgroundPen: int, ?fillId: AttributeId, ?use3DHatching: bool, ?orientation: HatchOrientation}
+- **FloorPlanCutPlaneLevel**: {relativeStory: int, offset: float}
+- **FloorPlanCutPlaneLevelUpdate**: {?relativeStory: int, ?offset: float}
+- **FloorPlanCutPlanePreferences**: {cutPlaneHeight: float, topLevel: FloorPlanCutPlaneLevel, bottomLevel: FloorPlanCutPlaneLevel, absoluteDisplayLimit: float}
+- **FloorPlanCutPlanePreferencesUpdate**: {?cutPlaneHeight: float, ?topLevel: FloorPlanCutPlaneLevelUpdate, ?bottomLevel: FloorPlanCutPlaneLevelUpdate, ?absoluteDisplayLimit: float}
 - **FontDetails**: {fontIndex: int, fontName: string}
 - **FoundLibraryPart**: {?name: string, ?path: string, ?index: int}
+- **GDLDate**: {year: int, month: int, day: int, hour: int, minute: int, second: int}
 - **GDLParameterArray**: [GDLParameterDetails]
 - **GDLParameterDetails**: {name: string, displayName: string, index: int, type: string, ?dimension1: int, ?dimension2: int, value: any, ?valueDescription: string, isLocked: bool, flags: ["Hidden"|"HiddenFromScript"|"Disabled"|"Child"|"Unique"|"Fixed"|"BoldName"|"Open"], ?possibleValues: PossibleStringValues | PossibleNumericValues, ?canHaveCustomValue: bool, ?itemDescriptions: [string]}
 - **GDLParameterList**: {parameters: GDLParameterArray}
 - **GeoReferencingParameters**: {crsName: string, description: string, geodeticDatum: string, verticalDatum: string, mapProjection: string, mapZone: string, xAxisAbscissa: float, xAxisOrdinate: float, scale: float}
 - **GeoReferencingParametersUpdate**: {?crsName: string, ?description: string, ?geodeticDatum: string, ?verticalDatum: string, ?mapProjection: string, ?mapZone: string, ?xAxisAbscissa: float, ?xAxisOrdinate: float, ?scale: float}
+- **GraphicOverrideColumnCoatingType**: "Core"|"Finish"|"Other"
+- **GraphicOverrideColumnCrossSectionType**: "Rectangular"|"Circular"|"Profiled"
 - **GraphicOverrideCombinationId**: {guid: Guid}
 - **GraphicOverrideCombinationIdArrayItem**: {graphicOverrideCombinationId: GraphicOverrideCombinationId}
 - **GraphicOverrideCombinationIdOrError**: GraphicOverrideCombinationIdArrayItem | ErrorItem
-- **GraphicOverrideCriterion**: {?and: [GraphicOverrideCriterion], ?or: [GraphicOverrideCriterion], ?criterionXML: string, ?elementType: GraphicOverrideElementType, ?elementTypeNot: GraphicOverrideElementType, ?libraryPartSubtype: {mainGuid: string, revGuid: string}, ?classification: string, ?classificationNot: string, ?classificationSystem: string, ?all3DTypes: bool, ?all2DTypes: bool, ?missingAttributes: bool, ?missingLibraryPart: bool, ?layer: string, ?layerNot: string, ?layerLocked: bool, ?layerVisible: bool, ?layerCombination: string, ?layerCombinationNot: string, ?layerNameIs: string, ?layerNameIsNot: string, ?layerNameContains: string, ?layerNameNotContains: string, ?layerNameStartsWith: string, ?layerNameEndsWith: string, ?compositeStructure: string, ?compositeStructureNot: string, ?zoneCategory: string, ?zoneCategoryNot: string, ?complexProfile: string, ?complexProfileNot: string, ?compositeStructureNameIs: string, ?compositeStructureNameIsNot: string, ?compositeStructureNameContains: string, ?compositeStructureNameNotContains: string, ?compositeStructureNameStartsWith: string, ?compositeStructureNameEndsWith: string, ?complexProfileNameIs: string, ?complexProfileNameIsNot: string, ?complexProfileNameContains: string, ?complexProfileNameNotContains: string, ?complexProfileNameStartsWith: string, ?complexProfileNameEndsWith: string, ?roofConnected: bool, ?structureType: "Basic"|"Composite"|"ComplexProfile", ?seaLevelAltitude: float, ?seaLevelAltitudeNot: float, ?seaLevelAltitudeLessThan: float, ?seaLevelAltitudeGreaterThan: float, ?seaLevelAltitudeLessOrEqual: float, ?seaLevelAltitudeGreaterOrEqual: float, ?projectZeroAltitude: float, ?projectZeroAltitudeNot: float, ?projectZeroAltitudeLessThan: float, ?projectZeroAltitudeGreaterThan: float, ?projectZeroAltitudeLessOrEqual: float, ?projectZeroAltitudeGreaterOrEqual: float, ?groundFloorAltitude: float, ?groundFloorAltitudeNot: float, ?groundFloorAltitudeLessThan: float, ?groundFloorAltitudeGreaterThan: float, ?groundFloorAltitudeLessOrEqual: float, ?groundFloorAltitudeGreaterOrEqual: float, ?roofAltitude: float, ?roofAltitudeNot: float, ?roofAltitudeLessThan: float, ?roofAltitudeGreaterThan: float, ?roofAltitudeLessOrEqual: float, ?roofAltitudeGreaterOrEqual: float, ?floorIndex: int, ?sillHeight: float, ?sillHeightNot: float, ?sillHeightLessThan: float, ?sillHeightGreaterThan: float, ?sillHeightLessOrEqual: float, ?sillHeightGreaterOrEqual: float, ?lintelHeight: float, ?lintelHeightNot: float, ?lintelHeightLessThan: float, ?lintelHeightGreaterThan: float, ?lintelHeightLessOrEqual: float, ?lintelHeightGreaterOrEqual: float, ?screedThickness: float, ?screedThicknessNot: float, ?screedThicknessLessThan: float, ?screedThicknessGreaterThan: float, ?screedThicknessLessOrEqual: float, ?screedThicknessGreaterOrEqual: float, ?linkedUpperStoryAbsolute: int, ?linkedUpperStoryRelative: int, ?mepDiameter: float, ?mepDiameterNot: float, ?mepDiameterLessThan: float, ?mepDiameterGreaterThan: float, ?mepDiameterLessOrEqual: float, ?mepDiameterGreaterOrEqual: float, ?mepDiameter2: float, ?mepDiameter2Not: float, ?mepDiameter2LessThan: float, ?mepDiameter2GreaterThan: float, ?mepDiameter2LessOrEqual: float, ?mepDiameter2GreaterOrEqual: float, ?mepDN: int, ?mepDNNot: int, ?mepDNLessThan: int, ?mepDNGreaterThan: int, ?mepDNLessOrEqual: int, ?mepDNGreaterOrEqual: int, ?mepDN2: int, ?mepDN2Not: int, ?mepDN2LessThan: int, ?mepDN2GreaterThan: int, ?mepDN2LessOrEqual: int, ?mepDN2GreaterOrEqual: int, ?mepHeight: float, ?mepHeightNot: float, ?mepHeightLessThan: float, ?mepHeightGreaterThan: float, ?mepHeightLessOrEqual: float, ?mepHeightGreaterOrEqual: float, ?mepHeight2: float, ?mepHeight2Not: float, ?mepHeight2LessThan: float, ?mepHeight2GreaterThan: float, ?mepHeight2LessOrEqual: float, ?mepHeight2GreaterOrEqual: float, ?mepWidth: float, ?mepWidthNot: float, ?mepWidthLessThan: float, ?mepWidthGreaterThan: float, ?mepWidthLessOrEqual: float, ?mepWidthGreaterOrEqual: float, ?mepWidth2: float, ?mepWidth2Not: float, ?mepWidth2LessThan: float, ?mepWidth2GreaterThan: float, ?mepWidth2LessOrEqual: float, ?mepWidth2GreaterOrEqual: float, ?mepAngle: float, ?mepAngleNot: float, ?mepAngleLessThan: float, ?mepAngleGreaterThan: float, ?mepAngleLessOrEqual: float, ?mepAngleGreaterOrEqual: float, ?mepCustomAngle: float, ?mepCustomAngleNot: float, ?mepCustomAngleLessThan: float, ?mepCustomAngleGreaterThan: float, ?mepCustomAngleLessOrEqual: float, ?mepCustomAngleGreaterOrEqual: float, ?mepInsulationThickness: float, ?mepInsulationThicknessNot: float, ?mepInsulationThicknessLessThan: float, ?mepInsulationThicknessGreaterThan: float, ?mepInsulationThicknessLessOrEqual: float, ?mepInsulationThicknessGreaterOrEqual: float, ?mepLength: float, ?mepLengthNot: float, ?mepLengthLessThan: float, ?mepLengthGreaterThan: float, ?mepLengthLessOrEqual: float, ?mepLengthGreaterOrEqual: float, ?mepDescriptionIs: string, ?mepDescriptionIsNot: string, ?mepDescriptionContains: string, ?mepDescriptionNotContains: string, ?mepDescriptionStartsWith: string, ?mepDescriptionEndsWith: string, ?mepMaterialNameIs: string, ?mepMaterialNameIsNot: string, ?mepMaterialNameContains: string, ?mepMaterialNameNotContains: string, ?mepMaterialNameStartsWith: string, ?mepMaterialNameEndsWith: string, ?wallComplexity: "Straight"|"Slanted"|"DoubleSlanted", ?wallComplexityNot: "Straight"|"Slanted"|"DoubleSlanted", ?wallLevelOffset: float, ?wallLevelOffsetNot: float, ?wallLevelOffsetLessThan: float, ?wallLevelOffsetGreaterThan: float, ?wallLevelOffsetLessOrEqual: float, ?wallLevelOffsetGreaterOrEqual: float, ?wallTopOffset: float, ?wallTopOffsetNot: float, ?wallTopOffsetLessThan: float, ?wallTopOffsetGreaterThan: float, ?wallTopOffsetLessOrEqual: float, ?wallTopOffsetGreaterOrEqual: float, ?wallReferenceLinePosition: "Outside"|"Center"|"Inside"|"CoreOutside"|"CoreCenter"|"CoreInside", ?wallReferenceLinePositionNot: "Outside"|"Center"|"Inside"|"CoreOutside"|"CoreCenter"|"CoreInside", ?wallOutsideAngle: float, ?wallOutsideAngleNot: float, ?wallOutsideAngleLessThan: float, ?wallOutsideAngleGreaterThan: float, ?wallOutsideAngleLessOrEqual: float, ?wallOutsideAngleGreaterOrEqual: float, ?wallInsideAngle: float, ?wallInsideAngleNot: float, ?wallInsideAngleLessThan: float, ?wallInsideAngleGreaterThan: float, ?wallInsideAngleLessOrEqual: float, ?wallInsideAngleGreaterOrEqual: float, ?wallThickness: float, ?wallThicknessNot: float, ?wallThicknessLessThan: float, ?wallThicknessGreaterThan: float, ?wallThicknessLessOrEqual: float, ?wallThicknessGreaterOrEqual: float, ?wallHeight: float, ?wallHeightNot: float, ?wallHeightLessThan: float, ?wallHeightGreaterThan: float, ?wallHeightLessOrEqual: float, ?wallHeightGreaterOrEqual: float, ?wallProfileHeight: float, ?wallProfileHeightNot: float, ?wallProfileHeightLessThan: float, ?wallProfileHeightGreaterThan: float, ?wallProfileHeightLessOrEqual: float, ?wallProfileHeightGreaterOrEqual: float, ?wallHeightReversed: bool, ?wallWidth: float, ?wallWidthNot: float, ?wallWidthLessThan: float, ?wallWidthGreaterThan: float, ?wallWidthLessOrEqual: float, ?wallWidthGreaterOrEqual: float, ?wallProfileWidth: float, ?wallProfileWidthNot: float, ?wallProfileWidthLessThan: float, ?wallProfileWidthGreaterThan: float, ?wallProfileWidthLessOrEqual: float, ?wallProfileWidthGreaterOrEqual: float, ?objectLength: float, ?objectLengthNot: float, ?objectLengthLessThan: float, ?objectLengthGreaterThan: float, ?objectLengthLessOrEqual: float, ?objectLengthGreaterOrEqual: float, ?jambThickness1: float, ?jambThickness1Not: float, ?jambThickness1LessThan: float, ?jambThickness1GreaterThan: float, ?jambThickness1LessOrEqual: float, ?jambThickness1GreaterOrEqual: float, ?jambThickness2: float, ?jambThickness2Not: float, ?jambThickness2LessThan: float, ?jambThickness2GreaterThan: float, ?jambThickness2LessOrEqual: float, ?jambThickness2GreaterOrEqual: float, ?curtainWallPanelOffset: float, ?curtainWallPanelOffsetNot: float, ?curtainWallPanelOffsetLessThan: float, ?curtainWallPanelOffsetGreaterThan: float, ?curtainWallPanelOffsetLessOrEqual: float, ?curtainWallPanelOffsetGreaterOrEqual: float, ?stairRiserInclineAngle: float, ?stairRiserInclineAngleNot: float, ?stairRiserInclineAngleLessThan: float, ?stairRiserInclineAngleGreaterThan: float, ?stairRiserInclineAngleLessOrEqual: float, ?stairRiserInclineAngleGreaterOrEqual: float, ?stairMinHeadroom: float, ?stairMinHeadroomNot: float, ?stairMinHeadroomLessThan: float, ?stairMinHeadroomGreaterThan: float, ?stairMinHeadroomLessOrEqual: float, ?stairMinHeadroomGreaterOrEqual: float, ?stairInvalidHeight: bool, ?stairDefaultWidth: float, ?stairDefaultWidthNot: float, ?stairDefaultWidthLessThan: float, ?stairDefaultWidthGreaterThan: float, ?stairDefaultWidthLessOrEqual: float, ?stairDefaultWidthGreaterOrEqual: float, ?stairSlope: float, ?stairSlopeNot: float, ?stairSlopeLessThan: float, ?stairSlopeGreaterThan: float, ?stairSlopeLessOrEqual: float, ?stairSlopeGreaterOrEqual: float, ?stairMaxRiserHeight: float, ?stairMaxRiserHeightNot: float, ?stairMaxRiserHeightLessThan: float, ?stairMaxRiserHeightGreaterThan: float, ?stairMaxRiserHeightLessOrEqual: float, ?stairMaxRiserHeightGreaterOrEqual: float, ?stairMinRiserHeight: float, ?stairMinRiserHeightNot: float, ?stairMinRiserHeightLessThan: float, ?stairMinRiserHeightGreaterThan: float, ?stairMinRiserHeightLessOrEqual: float, ?stairMinRiserHeightGreaterOrEqual: float, ?stairMaxGoing: float, ?stairMaxGoingNot: float, ?stairMaxGoingLessThan: float, ?stairMaxGoingGreaterThan: float, ?stairMaxGoingLessOrEqual: float, ?stairMaxGoingGreaterOrEqual: float, ?stairMinGoing: float, ?stairMinGoingNot: float, ?stairMinGoingLessThan: float, ?stairMinGoingGreaterThan: float, ?stairMinGoingLessOrEqual: float, ?stairMinGoingGreaterOrEqual: float, ?stairRiserCount: int, ?stairRiserCountNot: int, ?stairRiserCountLessThan: int, ?stairRiserCountGreaterThan: int, ?stairRiserCountLessOrEqual: int, ?stairRiserCountGreaterOrEqual: int, ?stairStepCount: int, ?stairStepCountNot: int, ?stairStepCountLessThan: int, ?stairStepCountGreaterThan: int, ?stairStepCountLessOrEqual: int, ?stairStepCountGreaterOrEqual: int, ?stairStepCountPerFlight: int, ?classificationIs: string, ?classificationIsNot: string, ?classificationChildOf: string, ?classificationNotChildOf: string, ?classificationHasValue: bool, ?classificationHasNoValue: bool, ?morphBodyType: "NonSolid"|"Solid", ?morphBodyTypeNot: "NonSolid"|"Solid", ?beamCrossSectionType: "Rectangular"|"Profiled"|"Circular", ?hatchCategory: "Drafting"|"Cover"|"Cut"|"BuildingMaterialCut"|"SurfaceColor"|"SurfaceCover"|"SurfaceTexture", ?openingShape: "Square"|"Rectangle"|"Circle"|"Ellipse"|"Polygonal", ?openingShapeNot: "Square"|"Rectangle"|"Circle"|"Ellipse"|"Polygonal", ?openingLimits: "Infinite"|"BothSides"|"OneSide", ?openingLimitsNot: "Infinite"|"BothSides"|"OneSide", ?openingOrientation: "Vertical"|"Horizontal"|"Aligned"|"Custom", ?openingOrientationNot: "Vertical"|"Horizontal"|"Aligned"|"Custom", ?textAlignment: "Left"|"Center"|"Right"|"Justified", ?textStyle: ["Bold"|"Italic"|"Underline"|"Strikethrough"|"Superscript"|"Subscript"], ?textLineSpacing: int, ?meshEdgePen: int, ?meshSkirtSurface: string, ?meshSkirtSurfaceNot: string, ?dimensionMarkerSize: float, ?dimensionMarkerSizeNot: float, ?dimensionMarkerSizeLessThan: float, ?dimensionMarkerSizeGreaterThan: float, ?dimensionMarkerSizeLessOrEqual: float, ?dimensionMarkerSizeGreaterOrEqual: float, ?dimensionMarkerPen: int, ?dimensionMarkerPenContains: int, ?dimensionPointerPenContains: int, ?dimensionPointerLineTypeContains: string, ?stairRisersPerFlight: int, ?renovationStatus: "Existing"|"ToBeDemolished"|"New", ?variantSetNameContains: string, ?variantNameContains: string, ?mepOpenConnection: bool, ?profileParameterList: {name: string, equals: float}, ?wallGeometryType: "Uniform"|"Trapezoid"|"Polygonal", ?wallGeometryTypeNot: "Uniform"|"Trapezoid"|"Polygonal", ?wallReferenceLineOffset: float, ?wallReferenceLineOffsetNot: float, ?wallReferenceLineOffsetLessThan: float, ?wallReferenceLineOffsetGreaterThan: float, ?wallReferenceLineOffsetLessOrEqual: float, ?wallReferenceLineOffsetGreaterOrEqual: float, ?wallTopLine: string, ?wallTopLineNot: string, ?wallCutLine: string, ?wallCutLineNot: string, ?wallUncutLine: string, ?wallUncutLineNot: string, ?wallHatchForegroundPen: int, ?wallHatchForegroundPenNot: int, ?wallContourPen: int, ?wallContourPenNot: int, ?wallTopLinePen: int, ?wallTopLinePenNot: int, ?wallCutHatchBackgroundPen: int, ?wallCutHatchBackgroundPenNot: int, ?wallHatchBackgroundPen: int, ?wallHatchBackgroundPenNot: int, ?wallUncutLinePen: int, ?wallUncutLinePenNot: int, ?wallOutsideSurface: string, ?wallOutsideSurfaceNot: string, ?wallInsideSurface: string, ?wallInsideSurfaceNot: string, ?wallSideSurface: string, ?wallSideSurfaceNot: string, ?wallParentIdIs: string, ?wallParentIdIsNot: string, ?wallParentIdContains: string, ?wallParentIdNotContains: string, ?wallParentIdStartsWith: string, ?wallParentIdEndsWith: string, ?wallConnectedOpeningIdsIs: string, ?wallConnectedOpeningIdsIsNot: string, ?wallConnectedOpeningIdsContains: string, ?wallConnectedOpeningIdsNotContains: string, ?wallConnectedOpeningIdsStartsWith: string, ?wallConnectedOpeningIdsEndsWith: string, ?libraryPartNameIs: string, ?libraryPartNameIsNot: string, ?libraryPartNameContains: string, ?libraryPartNameNotContains: string, ?libraryPartNameStartsWith: string, ?libraryPartNameEndsWith: string, ?subTypeNameIs: string, ?subTypeNameIsNot: string, ?subTypeNameContains: string, ?subTypeNameNotContains: string, ?subTypeNameStartsWith: string, ?subTypeNameEndsWith: string, ?columnCoatingType: "Core"|"Finish"|"Other", ?columnCoatingTypeNot: "Core"|"Finish"|"Other", ?columnInclinationAngle: float, ?columnInclinationAngleNot: float, ?columnInclinationAngleLessThan: float, ?columnInclinationAngleGreaterThan: float, ?columnInclinationAngleLessOrEqual: float, ?columnInclinationAngleGreaterOrEqual: float, ?columnCrossSectionType: "Rectangular"|"Circular"|"Profiled", ?columnCoreDiameter: float, ?columnCoreDiameterNot: float, ?columnCoreDiameterLessThan: float, ?columnCoreDiameterGreaterThan: float, ?columnCoreDiameterLessOrEqual: float, ?columnCoreDiameterGreaterOrEqual: float, ?columnCoatingThickness: float, ?columnCoatingThicknessNot: float, ?columnCoatingThicknessLessThan: float, ?columnCoatingThicknessGreaterThan: float, ?columnCoatingThicknessLessOrEqual: float, ?columnCoatingThicknessGreaterOrEqual: float, ?columnBottomCrossSectionHeightCut: float, ?columnBottomCrossSectionHeightCutNot: float, ?columnBottomCrossSectionHeightCutLessThan: float, ?columnBottomCrossSectionHeightCutGreaterThan: float, ?columnBottomCrossSectionHeightCutLessOrEqual: float, ?columnBottomCrossSectionHeightCutGreaterOrEqual: float, ?columnBottomCrossSectionHeightPerpendicular: float, ?columnBottomCrossSectionHeightPerpendicularNot: float, ?columnBottomCrossSectionHeightPerpendicularLessThan: float, ?columnBottomCrossSectionHeightPerpendicularGreaterThan: float, ?columnBottomCrossSectionHeightPerpendicularLessOrEqual: float, ?columnBottomCrossSectionHeightPerpendicularGreaterOrEqual: float, ?columnTopCrossSectionHeightCut: float, ?columnTopCrossSectionHeightCutNot: float, ?columnTopCrossSectionHeightCutLessThan: float, ?columnTopCrossSectionHeightCutGreaterThan: float, ?columnTopCrossSectionHeightCutLessOrEqual: float, ?columnTopCrossSectionHeightCutGreaterOrEqual: float, ?columnTopCrossSectionHeightPerpendicular: float, ?columnTopCrossSectionHeightPerpendicularNot: float, ?columnTopCrossSectionHeightPerpendicularLessThan: float, ?columnTopCrossSectionHeightPerpendicularGreaterThan: float, ?columnTopCrossSectionHeightPerpendicularLessOrEqual: float, ?columnTopCrossSectionHeightPerpendicularGreaterOrEqual: float, ?columnProfileCoreHeight: float, ?columnProfileCoreHeightNot: float, ?columnProfileCoreHeightLessThan: float, ?columnProfileCoreHeightGreaterThan: float, ?columnProfileCoreHeightLessOrEqual: float, ?columnProfileCoreHeightGreaterOrEqual: float, ?columnCoreHeightDiameterRatio: float, ?columnCoreHeightDiameterRatioNot: float, ?columnCoreHeightDiameterRatioLessThan: float, ?columnCoreHeightDiameterRatioGreaterThan: float, ?columnCoreHeightDiameterRatioLessOrEqual: float, ?columnCoreHeightDiameterRatioGreaterOrEqual: float, ?columnBottomCrossSectionWidthCut: float, ?columnBottomCrossSectionWidthCutNot: float, ?columnBottomCrossSectionWidthCutLessThan: float, ?columnBottomCrossSectionWidthCutGreaterThan: float, ?columnBottomCrossSectionWidthCutLessOrEqual: float, ?columnBottomCrossSectionWidthCutGreaterOrEqual: float, ?columnBottomCrossSectionWidthPerpendicular: float, ?columnBottomCrossSectionWidthPerpendicularNot: float, ?columnBottomCrossSectionWidthPerpendicularLessThan: float, ?columnBottomCrossSectionWidthPerpendicularGreaterThan: float, ?columnBottomCrossSectionWidthPerpendicularLessOrEqual: float, ?columnBottomCrossSectionWidthPerpendicularGreaterOrEqual: float, ?columnTopCrossSectionWidthCut: float, ?columnTopCrossSectionWidthCutNot: float, ?columnTopCrossSectionWidthCutLessThan: float, ?columnTopCrossSectionWidthCutGreaterThan: float, ?columnTopCrossSectionWidthCutLessOrEqual: float, ?columnTopCrossSectionWidthCutGreaterOrEqual: float, ?columnTopCrossSectionWidthPerpendicular: float, ?columnTopCrossSectionWidthPerpendicularNot: float, ?columnTopCrossSectionWidthPerpendicularLessThan: float, ?columnTopCrossSectionWidthPerpendicularGreaterThan: float, ?columnTopCrossSectionWidthPerpendicularLessOrEqual: float, ?columnTopCrossSectionWidthPerpendicularGreaterOrEqual: float, ?columnCoreWidth: float, ?columnCoreWidthNot: float, ?columnCoreWidthLessThan: float, ?columnCoreWidthGreaterThan: float, ?columnCoreWidthLessOrEqual: float, ?columnCoreWidthGreaterOrEqual: float, ?columnProfileCoreWidth: float, ?columnProfileCoreWidthNot: float, ?columnProfileCoreWidthLessThan: float, ?columnProfileCoreWidthGreaterThan: float, ?columnProfileCoreWidthLessOrEqual: float, ?columnProfileCoreWidthGreaterOrEqual: float, ?columnCoveringHatch: string, ?columnCoveringHatchNot: string, ?columnCoatingHatch: string, ?columnCoatingHatchNot: string, ?columnCoreForegroundPen: int, ?columnCoreForegroundPenNot: int, ?columnCoatingForegroundPen: int, ?columnCoatingForegroundPenNot: int, ?columnCoveringHatchForegroundPen: int, ?columnCoveringHatchForegroundPenNot: int, ?columnCoveringHatchBackgroundPen: int, ?columnCoveringHatchBackgroundPenNot: int, ?columnCoatingBackgroundPen: int, ?columnCoatingBackgroundPenNot: int, ?columnCoreBackgroundPen: int, ?columnCoreBackgroundPenNot: int, ?columnHiddenLinePen: int, ?columnHiddenLinePenNot: int, ?columnHiddenLineType: string, ?columnHiddenLineTypeNot: string, ?columnCoreSurface: string, ?columnCoreSurfaceNot: string, ?columnCoatingSurface: string, ?columnCoatingSurfaceNot: string, ?columnExtrusionSurface: string, ?columnExtrusionSurfaceNot: string, ?beamAxisPen: int, ?beamAxisPenNot: int, ?beamAxisLineType: string, ?beamAxisLineTypeNot: string, ?beamEndSurface: string, ?beamEndSurfaceNot: string, ?beamRightSurface: string, ?beamRightSurfaceNot: string, ?beamLeftSurface: string, ?beamLeftSurfaceNot: string, ?beamBottomSurface: string, ?beamBottomSurfaceNot: string, ?beamTopSurface: string, ?beamTopSurfaceNot: string, ?slabReferencePlaneLocation: "Top"|"CoreTop"|"CoreBottom"|"Bottom", ?slabReferencePlaneLocationNot: "Top"|"CoreTop"|"CoreBottom"|"Bottom", ?slabEdgeAngle: "Vertical"|"Custom", ?slabEdgeAngleNot: "Vertical"|"Custom", ?slabDefaultEdgeAngle: float, ?slabDefaultEdgeAngleNot: float, ?slabDefaultEdgeAngleLessThan: float, ?slabDefaultEdgeAngleGreaterThan: float, ?slabDefaultEdgeAngleLessOrEqual: float, ?slabDefaultEdgeAngleGreaterOrEqual: float, ?slabCutLinePen: int, ?slabCutLinePenNot: int, ?slabConstructionMaterialFill: string, ?slabConstructionMaterialFillNot: string, ?roofCutBodyType: "ContoursDown"|"ReferenceLineDown", ?roofCutBodyTypeNot: "ContoursDown"|"ReferenceLineDown", ?roofLevelNumber: int, ?roofLevelNumberNot: int, ?roofLevelNumberLessThan: int, ?roofLevelNumberGreaterThan: int, ?roofLevelNumberLessOrEqual: int, ?roofLevelNumberGreaterOrEqual: int, ?roofEaveOverhangType: "Offset"|"Manual", ?roofEdgeAngle: "Vertical"|"Perpendicular"|"Custom", ?roofEdgeAngleNot: "Vertical"|"Perpendicular"|"Custom", ?roofEaveOverhang: float, ?roofEaveOverhangNot: float, ?roofEaveOverhangLessThan: float, ?roofEaveOverhangGreaterThan: float, ?roofEaveOverhangLessOrEqual: float, ?roofEaveOverhangGreaterOrEqual: float, ?roofGeometryType: "SinglePanel"|"MultiplePanels", ?roofGeometryTypeNot: "SinglePanel"|"MultiplePanels", ?roofPitch: float, ?roofPitchNot: float, ?roofPitchLessThan: float, ?roofPitchGreaterThan: float, ?roofPitchLessOrEqual: float, ?roofPitchGreaterOrEqual: float, ?shellCutBodyType: "Editable"|"ExtrudeUp"|"ExtrudeDown", ?shellTiltAngle: float, ?shellTiltAngleNot: float, ?shellTiltAngleLessThan: float, ?shellTiltAngleGreaterThan: float, ?shellTiltAngleLessOrEqual: float, ?shellTiltAngleGreaterOrEqual: float, ?shellGeometryType: "Extrude"|"Revolved"|"Ruled", ?hatchFill: string, ?hatchFillNot: string, ?lineAttribute: string, ?lineAttributeNot: string, ?fontIs: string, ?fontContains: string, ?fontNotContains: string, ?penReplacement: "None"|"ForegroundOnly"|"BackgroundOnly"|"Both", ?penReplacementNot: "None"|"ForegroundOnly"|"BackgroundOnly"|"Both", ?linePenContains: int, ?linePenNotContains: int, ?textPenIs: int, ?textPenContains: int, ?textPenNotContains: int, ?hatchContourPen: int, ?hatchContourPenNot: int, ?openingEndSurface: string, ?openingEndSurfaceNot: string, ?openingExtrusionSurface: string, ?openingExtrusionSurfaceNot: string, ?curtainWallFrameCutLine: string, ?curtainWallFrameCutLineNot: string, ?curtainWallPanelCutLine: string, ?curtainWallPanelCutLineNot: string, ?curtainWallFrameCutLinePen: int, ?curtainWallFrameCutLinePenNot: int, ?curtainWallPanelCutLinePen: int, ?curtainWallPanelCutLinePenNot: int, ?constructionMaterial: string, ?constructionMaterialNot: string, ?surface: string, ?surfaceNot: string, ?constructionMaterialIdIs: string, ?constructionMaterialIdIsNot: string, ?constructionMaterialIdContains: string, ?constructionMaterialIdNotContains: string, ?constructionMaterialIdStartsWith: string, ?constructionMaterialIdEndsWith: string, ?constructionMaterialNameIs: string, ?constructionMaterialNameIsNot: string, ?constructionMaterialNameContains: string, ?constructionMaterialNameNotContains: string, ?constructionMaterialNameStartsWith: string, ?constructionMaterialNameEndsWith: string, ?surfaceNameIs: string, ?surfaceNameIsNot: string, ?surfaceNameContains: string, ?surfaceNameNotContains: string, ?surfaceNameStartsWith: string, ?surfaceNameEndsWith: string, ?renovationFilterIs: string, ?renovationFilterIsNot: string, ?structuralFunction: "LoadBearing"|"NonLoadBearing"|"Undefined", ?structuralFunctionNot: "LoadBearing"|"NonLoadBearing"|"Undefined", ?position: "Exterior"|"Interior"|"Undefined", ?positionNot: "Exterior"|"Interior"|"Undefined", ?variantStateIs: string, ?variantStateIsNot: string, ?variantSetIs: string, ?variantSetIsNot: string, ?elementIdIs: string, ?elementIdIsNot: string, ?elementIdLessThan: string, ?elementIdGreaterThan: string, ?elementIdLessOrEqual: string, ?elementIdGreaterOrEqual: string, ?elementIdContains: string, ?elementIdNotContains: string, ?elementIdStartsWith: string, ?elementIdEndsWith: string, ?uniqueIdIs: string, ?uniqueIdIsNot: string, ?uniqueIdContains: string, ?uniqueIdNotContains: string, ?uniqueIdStartsWith: string, ?uniqueIdEndsWith: string, ?linkMainIdIs: string, ?linkMainIdIsNot: string, ?linkMainIdLessThan: string, ?linkMainIdGreaterThan: string, ?linkMainIdLessOrEqual: string, ?linkMainIdGreaterOrEqual: string, ?linkMainIdContains: string, ?linkMainIdNotContains: string, ?linkMainIdStartsWith: string, ?linkMainIdEndsWith: string, ?linkedElementIdIs: string, ?linkedElementIdIsNot: string, ?linkedElementIdLessThan: string, ?linkedElementIdGreaterThan: string, ?linkedElementIdLessOrEqual: string, ?linkedElementIdGreaterOrEqual: string, ?linkedElementIdContains: string, ?linkedElementIdNotContains: string, ?linkedElementIdStartsWith: string, ?linkedElementIdEndsWith: string, ?nameIs: string, ?nameIsNot: string, ?nameContains: string, ?nameNotContains: string, ?nameStartsWith: string, ?nameEndsWith: string, ?hasLinkSource: bool, ?hasLinkSourceNot: bool, ?missingVariant: bool, ?profileStretchHeight: float, ?profileStretchHeightNot: float, ?profileStretchHeightLessThan: float, ?profileStretchHeightGreaterThan: float, ?profileStretchHeightLessOrEqual: float, ?profileStretchHeightGreaterOrEqual: float, ?profileStretchWidth: float, ?profileStretchWidthNot: float, ?profileStretchWidthLessThan: float, ?profileStretchWidthGreaterThan: float, ?profileStretchWidthLessOrEqual: float, ?profileStretchWidthGreaterOrEqual: float, ?profileNominalHeight: float, ?profileNominalHeightNot: float, ?profileNominalHeightLessThan: float, ?profileNominalHeightGreaterThan: float, ?profileNominalHeightLessOrEqual: float, ?profileNominalHeightGreaterOrEqual: float, ?profileTotalHeight: float, ?profileTotalHeightNot: float, ?profileTotalHeightLessThan: float, ?profileTotalHeightGreaterThan: float, ?profileTotalHeightLessOrEqual: float, ?profileTotalHeightGreaterOrEqual: float, ?profileTotalWidth: float, ?profileTotalWidthNot: float, ?profileTotalWidthLessThan: float, ?profileTotalWidthGreaterThan: float, ?profileTotalWidthLessOrEqual: float, ?profileTotalWidthGreaterOrEqual: float, ?profileNominalWidth: float, ?profileNominalWidthNot: float, ?profileNominalWidthLessThan: float, ?profileNominalWidthGreaterThan: float, ?profileNominalWidthLessOrEqual: float, ?profileNominalWidthGreaterOrEqual: float, ?profileParameter: {name: string, ?equals: float, ?notEquals: float, ?lessThan: float, ?greaterThan: float, ?lessOrEqual: float, ?greaterOrEqual: float}, ?customPropertyBool: {name: string, group: string, ?equals: bool, ?hasDefaultValue: bool, ?hasCustomValue: bool, ?isAvailable: bool, ?isNotAvailable: bool, ?isUndefined: bool, ?isNotUndefined: bool}, ?customPropertyString: {name: string, group: string, ?equals: string, ?notEquals: string, ?contains: string, ?notContains: string, ?startsWith: string, ?endsWith: string, ?hasDefaultValue: bool, ?hasCustomValue: bool, ?isAvailable: bool, ?isNotAvailable: bool, ?isUndefined: bool, ?isNotUndefined: bool}, ?customPropertyNumber: {name: string, group: string, ?equals: float, ?notEquals: float, ?lessThan: float, ?greaterThan: float, ?lessOrEqual: float, ?greaterOrEqual: float, ?hasDefaultValue: bool, ?hasCustomValue: bool, ?isAvailable: bool, ?isNotAvailable: bool, ?isUndefined: bool, ?isNotUndefined: bool}, ?customPropertyInteger: {name: string, group: string, ?equals: int, ?notEquals: int, ?lessThan: int, ?greaterThan: int, ?lessOrEqual: int, ?greaterOrEqual: int, ?hasDefaultValue: bool, ?hasCustomValue: bool, ?isAvailable: bool, ?isNotAvailable: bool, ?isUndefined: bool, ?isNotUndefined: bool}}
+- **GraphicOverrideCriterion**: {?and: [GraphicOverrideCriterion], ?or: [GraphicOverrideCriterion], ?criterionXML: string, ?elementType: GraphicOverrideElementType, ?elementTypeNot: GraphicOverrideElementType, ?libraryPartSubtype: {mainGuid: string, revGuid: string}, ?classification: string, ?classificationNot: string, ?classificationSystem: string, ?all3DTypes: bool, ?all2DTypes: bool, ?missingAttributes: bool, ?missingLibraryPart: bool, ?layer: string, ?layerNot: string, ?layerLocked: bool, ?layerVisible: bool, ?layerCombination: string, ?layerCombinationNot: string, ?layerNameIs: string, ?layerNameIsNot: string, ?layerNameContains: string, ?layerNameNotContains: string, ?layerNameStartsWith: string, ?layerNameEndsWith: string, ?compositeStructure: string, ?compositeStructureNot: string, ?zoneCategory: string, ?zoneCategoryNot: string, ?complexProfile: string, ?complexProfileNot: string, ?compositeStructureNameIs: string, ?compositeStructureNameIsNot: string, ?compositeStructureNameContains: string, ?compositeStructureNameNotContains: string, ?compositeStructureNameStartsWith: string, ?compositeStructureNameEndsWith: string, ?complexProfileNameIs: string, ?complexProfileNameIsNot: string, ?complexProfileNameContains: string, ?complexProfileNameNotContains: string, ?complexProfileNameStartsWith: string, ?complexProfileNameEndsWith: string, ?roofConnected: bool, ?structureType: GraphicOverrideStructureType, ?seaLevelAltitude: float, ?seaLevelAltitudeNot: float, ?seaLevelAltitudeLessThan: float, ?seaLevelAltitudeGreaterThan: float, ?seaLevelAltitudeLessOrEqual: float, ?seaLevelAltitudeGreaterOrEqual: float, ?projectZeroAltitude: float, ?projectZeroAltitudeNot: float, ?projectZeroAltitudeLessThan: float, ?projectZeroAltitudeGreaterThan: float, ?projectZeroAltitudeLessOrEqual: float, ?projectZeroAltitudeGreaterOrEqual: float, ?groundFloorAltitude: float, ?groundFloorAltitudeNot: float, ?groundFloorAltitudeLessThan: float, ?groundFloorAltitudeGreaterThan: float, ?groundFloorAltitudeLessOrEqual: float, ?groundFloorAltitudeGreaterOrEqual: float, ?roofAltitude: float, ?roofAltitudeNot: float, ?roofAltitudeLessThan: float, ?roofAltitudeGreaterThan: float, ?roofAltitudeLessOrEqual: float, ?roofAltitudeGreaterOrEqual: float, ?floorIndex: int, ?sillHeight: float, ?sillHeightNot: float, ?sillHeightLessThan: float, ?sillHeightGreaterThan: float, ?sillHeightLessOrEqual: float, ?sillHeightGreaterOrEqual: float, ?lintelHeight: float, ?lintelHeightNot: float, ?lintelHeightLessThan: float, ?lintelHeightGreaterThan: float, ?lintelHeightLessOrEqual: float, ?lintelHeightGreaterOrEqual: float, ?screedThickness: float, ?screedThicknessNot: float, ?screedThicknessLessThan: float, ?screedThicknessGreaterThan: float, ?screedThicknessLessOrEqual: float, ?screedThicknessGreaterOrEqual: float, ?linkedUpperStoryAbsolute: int, ?linkedUpperStoryRelative: int, ?mepDiameter: float, ?mepDiameterNot: float, ?mepDiameterLessThan: float, ?mepDiameterGreaterThan: float, ?mepDiameterLessOrEqual: float, ?mepDiameterGreaterOrEqual: float, ?mepDiameter2: float, ?mepDiameter2Not: float, ?mepDiameter2LessThan: float, ?mepDiameter2GreaterThan: float, ?mepDiameter2LessOrEqual: float, ?mepDiameter2GreaterOrEqual: float, ?mepDN: int, ?mepDNNot: int, ?mepDNLessThan: int, ?mepDNGreaterThan: int, ?mepDNLessOrEqual: int, ?mepDNGreaterOrEqual: int, ?mepDN2: int, ?mepDN2Not: int, ?mepDN2LessThan: int, ?mepDN2GreaterThan: int, ?mepDN2LessOrEqual: int, ?mepDN2GreaterOrEqual: int, ?mepHeight: float, ?mepHeightNot: float, ?mepHeightLessThan: float, ?mepHeightGreaterThan: float, ?mepHeightLessOrEqual: float, ?mepHeightGreaterOrEqual: float, ?mepHeight2: float, ?mepHeight2Not: float, ?mepHeight2LessThan: float, ?mepHeight2GreaterThan: float, ?mepHeight2LessOrEqual: float, ?mepHeight2GreaterOrEqual: float, ?mepWidth: float, ?mepWidthNot: float, ?mepWidthLessThan: float, ?mepWidthGreaterThan: float, ?mepWidthLessOrEqual: float, ?mepWidthGreaterOrEqual: float, ?mepWidth2: float, ?mepWidth2Not: float, ?mepWidth2LessThan: float, ?mepWidth2GreaterThan: float, ?mepWidth2LessOrEqual: float, ?mepWidth2GreaterOrEqual: float, ?mepAngle: float, ?mepAngleNot: float, ?mepAngleLessThan: float, ?mepAngleGreaterThan: float, ?mepAngleLessOrEqual: float, ?mepAngleGreaterOrEqual: float, ?mepCustomAngle: float, ?mepCustomAngleNot: float, ?mepCustomAngleLessThan: float, ?mepCustomAngleGreaterThan: float, ?mepCustomAngleLessOrEqual: float, ?mepCustomAngleGreaterOrEqual: float, ?mepInsulationThickness: float, ?mepInsulationThicknessNot: float, ?mepInsulationThicknessLessThan: float, ?mepInsulationThicknessGreaterThan: float, ?mepInsulationThicknessLessOrEqual: float, ?mepInsulationThicknessGreaterOrEqual: float, ?mepLength: float, ?mepLengthNot: float, ?mepLengthLessThan: float, ?mepLengthGreaterThan: float, ?mepLengthLessOrEqual: float, ?mepLengthGreaterOrEqual: float, ?mepDescriptionIs: string, ?mepDescriptionIsNot: string, ?mepDescriptionContains: string, ?mepDescriptionNotContains: string, ?mepDescriptionStartsWith: string, ?mepDescriptionEndsWith: string, ?mepMaterialNameIs: string, ?mepMaterialNameIsNot: string, ?mepMaterialNameContains: string, ?mepMaterialNameNotContains: string, ?mepMaterialNameStartsWith: string, ?mepMaterialNameEndsWith: string, ?wallComplexity: GraphicOverrideWallComplexity, ?wallComplexityNot: GraphicOverrideWallComplexity, ?wallLevelOffset: float, ?wallLevelOffsetNot: float, ?wallLevelOffsetLessThan: float, ?wallLevelOffsetGreaterThan: float, ?wallLevelOffsetLessOrEqual: float, ?wallLevelOffsetGreaterOrEqual: float, ?wallTopOffset: float, ?wallTopOffsetNot: float, ?wallTopOffsetLessThan: float, ?wallTopOffsetGreaterThan: float, ?wallTopOffsetLessOrEqual: float, ?wallTopOffsetGreaterOrEqual: float, ?wallReferenceLinePosition: WallReferenceLineLocation, ?wallReferenceLinePositionNot: WallReferenceLineLocation, ?wallOutsideAngle: float, ?wallOutsideAngleNot: float, ?wallOutsideAngleLessThan: float, ?wallOutsideAngleGreaterThan: float, ?wallOutsideAngleLessOrEqual: float, ?wallOutsideAngleGreaterOrEqual: float, ?wallInsideAngle: float, ?wallInsideAngleNot: float, ?wallInsideAngleLessThan: float, ?wallInsideAngleGreaterThan: float, ?wallInsideAngleLessOrEqual: float, ?wallInsideAngleGreaterOrEqual: float, ?wallThickness: float, ?wallThicknessNot: float, ?wallThicknessLessThan: float, ?wallThicknessGreaterThan: float, ?wallThicknessLessOrEqual: float, ?wallThicknessGreaterOrEqual: float, ?wallHeight: float, ?wallHeightNot: float, ?wallHeightLessThan: float, ?wallHeightGreaterThan: float, ?wallHeightLessOrEqual: float, ?wallHeightGreaterOrEqual: float, ?wallProfileHeight: float, ?wallProfileHeightNot: float, ?wallProfileHeightLessThan: float, ?wallProfileHeightGreaterThan: float, ?wallProfileHeightLessOrEqual: float, ?wallProfileHeightGreaterOrEqual: float, ?wallHeightReversed: bool, ?wallWidth: float, ?wallWidthNot: float, ?wallWidthLessThan: float, ?wallWidthGreaterThan: float, ?wallWidthLessOrEqual: float, ?wallWidthGreaterOrEqual: float, ?wallProfileWidth: float, ?wallProfileWidthNot: float, ?wallProfileWidthLessThan: float, ?wallProfileWidthGreaterThan: float, ?wallProfileWidthLessOrEqual: float, ?wallProfileWidthGreaterOrEqual: float, ?objectLength: float, ?objectLengthNot: float, ?objectLengthLessThan: float, ?objectLengthGreaterThan: float, ?objectLengthLessOrEqual: float, ?objectLengthGreaterOrEqual: float, ?jambThickness1: float, ?jambThickness1Not: float, ?jambThickness1LessThan: float, ?jambThickness1GreaterThan: float, ?jambThickness1LessOrEqual: float, ?jambThickness1GreaterOrEqual: float, ?jambThickness2: float, ?jambThickness2Not: float, ?jambThickness2LessThan: float, ?jambThickness2GreaterThan: float, ?jambThickness2LessOrEqual: float, ?jambThickness2GreaterOrEqual: float, ?curtainWallPanelOffset: float, ?curtainWallPanelOffsetNot: float, ?curtainWallPanelOffsetLessThan: float, ?curtainWallPanelOffsetGreaterThan: float, ?curtainWallPanelOffsetLessOrEqual: float, ?curtainWallPanelOffsetGreaterOrEqual: float, ?stairRiserInclineAngle: float, ?stairRiserInclineAngleNot: float, ?stairRiserInclineAngleLessThan: float, ?stairRiserInclineAngleGreaterThan: float, ?stairRiserInclineAngleLessOrEqual: float, ?stairRiserInclineAngleGreaterOrEqual: float, ?stairMinHeadroom: float, ?stairMinHeadroomNot: float, ?stairMinHeadroomLessThan: float, ?stairMinHeadroomGreaterThan: float, ?stairMinHeadroomLessOrEqual: float, ?stairMinHeadroomGreaterOrEqual: float, ?stairInvalidHeight: bool, ?stairDefaultWidth: float, ?stairDefaultWidthNot: float, ?stairDefaultWidthLessThan: float, ?stairDefaultWidthGreaterThan: float, ?stairDefaultWidthLessOrEqual: float, ?stairDefaultWidthGreaterOrEqual: float, ?stairSlope: float, ?stairSlopeNot: float, ?stairSlopeLessThan: float, ?stairSlopeGreaterThan: float, ?stairSlopeLessOrEqual: float, ?stairSlopeGreaterOrEqual: float, ?stairMaxRiserHeight: float, ?stairMaxRiserHeightNot: float, ?stairMaxRiserHeightLessThan: float, ?stairMaxRiserHeightGreaterThan: float, ?stairMaxRiserHeightLessOrEqual: float, ?stairMaxRiserHeightGreaterOrEqual: float, ?stairMinRiserHeight: float, ?stairMinRiserHeightNot: float, ?stairMinRiserHeightLessThan: float, ?stairMinRiserHeightGreaterThan: float, ?stairMinRiserHeightLessOrEqual: float, ?stairMinRiserHeightGreaterOrEqual: float, ?stairMaxGoing: float, ?stairMaxGoingNot: float, ?stairMaxGoingLessThan: float, ?stairMaxGoingGreaterThan: float, ?stairMaxGoingLessOrEqual: float, ?stairMaxGoingGreaterOrEqual: float, ?stairMinGoing: float, ?stairMinGoingNot: float, ?stairMinGoingLessThan: float, ?stairMinGoingGreaterThan: float, ?stairMinGoingLessOrEqual: float, ?stairMinGoingGreaterOrEqual: float, ?stairRiserCount: int, ?stairRiserCountNot: int, ?stairRiserCountLessThan: int, ?stairRiserCountGreaterThan: int, ?stairRiserCountLessOrEqual: int, ?stairRiserCountGreaterOrEqual: int, ?stairStepCount: int, ?stairStepCountNot: int, ?stairStepCountLessThan: int, ?stairStepCountGreaterThan: int, ?stairStepCountLessOrEqual: int, ?stairStepCountGreaterOrEqual: int, ?stairStepCountPerFlight: int, ?classificationIs: string, ?classificationIsNot: string, ?classificationChildOf: string, ?classificationNotChildOf: string, ?classificationHasValue: bool, ?classificationHasNoValue: bool, ?morphBodyType: "NonSolid"|"Solid", ?morphBodyTypeNot: "NonSolid"|"Solid", ?beamCrossSectionType: "Rectangular"|"Profiled"|"Circular", ?hatchCategory: "Drafting"|"Cover"|"Cut"|"BuildingMaterialCut"|"SurfaceColor"|"SurfaceCover"|"SurfaceTexture", ?openingShape: "Square"|"Rectangle"|"Circle"|"Ellipse"|"Polygonal", ?openingShapeNot: "Square"|"Rectangle"|"Circle"|"Ellipse"|"Polygonal", ?openingLimits: "Infinite"|"BothSides"|"OneSide", ?openingLimitsNot: "Infinite"|"BothSides"|"OneSide", ?openingOrientation: "Vertical"|"Horizontal"|"Aligned"|"Custom", ?openingOrientationNot: "Vertical"|"Horizontal"|"Aligned"|"Custom", ?textAlignment: "Left"|"Center"|"Right"|"Justified", ?textStyle: ["Bold"|"Italic"|"Underline"|"Strikethrough"|"Superscript"|"Subscript"], ?textLineSpacing: int, ?meshEdgePen: int, ?meshSkirtSurface: string, ?meshSkirtSurfaceNot: string, ?dimensionMarkerSize: float, ?dimensionMarkerSizeNot: float, ?dimensionMarkerSizeLessThan: float, ?dimensionMarkerSizeGreaterThan: float, ?dimensionMarkerSizeLessOrEqual: float, ?dimensionMarkerSizeGreaterOrEqual: float, ?dimensionMarkerPen: int, ?dimensionMarkerPenContains: int, ?dimensionPointerPenContains: int, ?dimensionPointerLineTypeContains: string, ?stairRisersPerFlight: int, ?renovationStatus: GraphicOverrideRenovationStatus, ?variantSetNameContains: string, ?variantNameContains: string, ?mepOpenConnection: bool, ?profileParameterList: {name: string, equals: float}, ?wallGeometryType: GraphicOverrideWallGeometryType, ?wallGeometryTypeNot: GraphicOverrideWallGeometryType, ?wallReferenceLineOffset: float, ?wallReferenceLineOffsetNot: float, ?wallReferenceLineOffsetLessThan: float, ?wallReferenceLineOffsetGreaterThan: float, ?wallReferenceLineOffsetLessOrEqual: float, ?wallReferenceLineOffsetGreaterOrEqual: float, ?wallTopLine: string, ?wallTopLineNot: string, ?wallCutLine: string, ?wallCutLineNot: string, ?wallUncutLine: string, ?wallUncutLineNot: string, ?wallHatchForegroundPen: int, ?wallHatchForegroundPenNot: int, ?wallContourPen: int, ?wallContourPenNot: int, ?wallTopLinePen: int, ?wallTopLinePenNot: int, ?wallCutHatchBackgroundPen: int, ?wallCutHatchBackgroundPenNot: int, ?wallHatchBackgroundPen: int, ?wallHatchBackgroundPenNot: int, ?wallUncutLinePen: int, ?wallUncutLinePenNot: int, ?wallOutsideSurface: string, ?wallOutsideSurfaceNot: string, ?wallInsideSurface: string, ?wallInsideSurfaceNot: string, ?wallSideSurface: string, ?wallSideSurfaceNot: string, ?wallParentIdIs: string, ?wallParentIdIsNot: string, ?wallParentIdContains: string, ?wallParentIdNotContains: string, ?wallParentIdStartsWith: string, ?wallParentIdEndsWith: string, ?wallConnectedOpeningIdsIs: string, ?wallConnectedOpeningIdsIsNot: string, ?wallConnectedOpeningIdsContains: string, ?wallConnectedOpeningIdsNotContains: string, ?wallConnectedOpeningIdsStartsWith: string, ?wallConnectedOpeningIdsEndsWith: string, ?libraryPartNameIs: string, ?libraryPartNameIsNot: string, ?libraryPartNameContains: string, ?libraryPartNameNotContains: string, ?libraryPartNameStartsWith: string, ?libraryPartNameEndsWith: string, ?subTypeNameIs: string, ?subTypeNameIsNot: string, ?subTypeNameContains: string, ?subTypeNameNotContains: string, ?subTypeNameStartsWith: string, ?subTypeNameEndsWith: string, ?columnCoatingType: GraphicOverrideColumnCoatingType, ?columnCoatingTypeNot: GraphicOverrideColumnCoatingType, ?columnInclinationAngle: float, ?columnInclinationAngleNot: float, ?columnInclinationAngleLessThan: float, ?columnInclinationAngleGreaterThan: float, ?columnInclinationAngleLessOrEqual: float, ?columnInclinationAngleGreaterOrEqual: float, ?columnCrossSectionType: GraphicOverrideColumnCrossSectionType, ?columnCoreDiameter: float, ?columnCoreDiameterNot: float, ?columnCoreDiameterLessThan: float, ?columnCoreDiameterGreaterThan: float, ?columnCoreDiameterLessOrEqual: float, ?columnCoreDiameterGreaterOrEqual: float, ?columnCoatingThickness: float, ?columnCoatingThicknessNot: float, ?columnCoatingThicknessLessThan: float, ?columnCoatingThicknessGreaterThan: float, ?columnCoatingThicknessLessOrEqual: float, ?columnCoatingThicknessGreaterOrEqual: float, ?columnBottomCrossSectionHeightCut: float, ?columnBottomCrossSectionHeightCutNot: float, ?columnBottomCrossSectionHeightCutLessThan: float, ?columnBottomCrossSectionHeightCutGreaterThan: float, ?columnBottomCrossSectionHeightCutLessOrEqual: float, ?columnBottomCrossSectionHeightCutGreaterOrEqual: float, ?columnBottomCrossSectionHeightPerpendicular: float, ?columnBottomCrossSectionHeightPerpendicularNot: float, ?columnBottomCrossSectionHeightPerpendicularLessThan: float, ?columnBottomCrossSectionHeightPerpendicularGreaterThan: float, ?columnBottomCrossSectionHeightPerpendicularLessOrEqual: float, ?columnBottomCrossSectionHeightPerpendicularGreaterOrEqual: float, ?columnTopCrossSectionHeightCut: float, ?columnTopCrossSectionHeightCutNot: float, ?columnTopCrossSectionHeightCutLessThan: float, ?columnTopCrossSectionHeightCutGreaterThan: float, ?columnTopCrossSectionHeightCutLessOrEqual: float, ?columnTopCrossSectionHeightCutGreaterOrEqual: float, ?columnTopCrossSectionHeightPerpendicular: float, ?columnTopCrossSectionHeightPerpendicularNot: float, ?columnTopCrossSectionHeightPerpendicularLessThan: float, ?columnTopCrossSectionHeightPerpendicularGreaterThan: float, ?columnTopCrossSectionHeightPerpendicularLessOrEqual: float, ?columnTopCrossSectionHeightPerpendicularGreaterOrEqual: float, ?columnProfileCoreHeight: float, ?columnProfileCoreHeightNot: float, ?columnProfileCoreHeightLessThan: float, ?columnProfileCoreHeightGreaterThan: float, ?columnProfileCoreHeightLessOrEqual: float, ?columnProfileCoreHeightGreaterOrEqual: float, ?columnCoreHeightDiameterRatio: float, ?columnCoreHeightDiameterRatioNot: float, ?columnCoreHeightDiameterRatioLessThan: float, ?columnCoreHeightDiameterRatioGreaterThan: float, ?columnCoreHeightDiameterRatioLessOrEqual: float, ?columnCoreHeightDiameterRatioGreaterOrEqual: float, ?columnBottomCrossSectionWidthCut: float, ?columnBottomCrossSectionWidthCutNot: float, ?columnBottomCrossSectionWidthCutLessThan: float, ?columnBottomCrossSectionWidthCutGreaterThan: float, ?columnBottomCrossSectionWidthCutLessOrEqual: float, ?columnBottomCrossSectionWidthCutGreaterOrEqual: float, ?columnBottomCrossSectionWidthPerpendicular: float, ?columnBottomCrossSectionWidthPerpendicularNot: float, ?columnBottomCrossSectionWidthPerpendicularLessThan: float, ?columnBottomCrossSectionWidthPerpendicularGreaterThan: float, ?columnBottomCrossSectionWidthPerpendicularLessOrEqual: float, ?columnBottomCrossSectionWidthPerpendicularGreaterOrEqual: float, ?columnTopCrossSectionWidthCut: float, ?columnTopCrossSectionWidthCutNot: float, ?columnTopCrossSectionWidthCutLessThan: float, ?columnTopCrossSectionWidthCutGreaterThan: float, ?columnTopCrossSectionWidthCutLessOrEqual: float, ?columnTopCrossSectionWidthCutGreaterOrEqual: float, ?columnTopCrossSectionWidthPerpendicular: float, ?columnTopCrossSectionWidthPerpendicularNot: float, ?columnTopCrossSectionWidthPerpendicularLessThan: float, ?columnTopCrossSectionWidthPerpendicularGreaterThan: float, ?columnTopCrossSectionWidthPerpendicularLessOrEqual: float, ?columnTopCrossSectionWidthPerpendicularGreaterOrEqual: float, ?columnCoreWidth: float, ?columnCoreWidthNot: float, ?columnCoreWidthLessThan: float, ?columnCoreWidthGreaterThan: float, ?columnCoreWidthLessOrEqual: float, ?columnCoreWidthGreaterOrEqual: float, ?columnProfileCoreWidth: float, ?columnProfileCoreWidthNot: float, ?columnProfileCoreWidthLessThan: float, ?columnProfileCoreWidthGreaterThan: float, ?columnProfileCoreWidthLessOrEqual: float, ?columnProfileCoreWidthGreaterOrEqual: float, ?columnCoveringHatch: string, ?columnCoveringHatchNot: string, ?columnCoatingHatch: string, ?columnCoatingHatchNot: string, ?columnCoreForegroundPen: int, ?columnCoreForegroundPenNot: int, ?columnCoatingForegroundPen: int, ?columnCoatingForegroundPenNot: int, ?columnCoveringHatchForegroundPen: int, ?columnCoveringHatchForegroundPenNot: int, ?columnCoveringHatchBackgroundPen: int, ?columnCoveringHatchBackgroundPenNot: int, ?columnCoatingBackgroundPen: int, ?columnCoatingBackgroundPenNot: int, ?columnCoreBackgroundPen: int, ?columnCoreBackgroundPenNot: int, ?columnHiddenLinePen: int, ?columnHiddenLinePenNot: int, ?columnHiddenLineType: string, ?columnHiddenLineTypeNot: string, ?columnCoreSurface: string, ?columnCoreSurfaceNot: string, ?columnCoatingSurface: string, ?columnCoatingSurfaceNot: string, ?columnExtrusionSurface: string, ?columnExtrusionSurfaceNot: string, ?beamAxisPen: int, ?beamAxisPenNot: int, ?beamAxisLineType: string, ?beamAxisLineTypeNot: string, ?beamEndSurface: string, ?beamEndSurfaceNot: string, ?beamRightSurface: string, ?beamRightSurfaceNot: string, ?beamLeftSurface: string, ?beamLeftSurfaceNot: string, ?beamBottomSurface: string, ?beamBottomSurfaceNot: string, ?beamTopSurface: string, ?beamTopSurfaceNot: string, ?slabReferencePlaneLocation: SlabReferencePlaneLocation, ?slabReferencePlaneLocationNot: SlabReferencePlaneLocation, ?slabEdgeAngle: GraphicOverrideSlabEdgeAngle, ?slabEdgeAngleNot: GraphicOverrideSlabEdgeAngle, ?slabDefaultEdgeAngle: float, ?slabDefaultEdgeAngleNot: float, ?slabDefaultEdgeAngleLessThan: float, ?slabDefaultEdgeAngleGreaterThan: float, ?slabDefaultEdgeAngleLessOrEqual: float, ?slabDefaultEdgeAngleGreaterOrEqual: float, ?slabCutLinePen: int, ?slabCutLinePenNot: int, ?slabConstructionMaterialFill: string, ?slabConstructionMaterialFillNot: string, ?roofCutBodyType: GraphicOverrideRoofCutBodyType, ?roofCutBodyTypeNot: GraphicOverrideRoofCutBodyType, ?roofLevelNumber: int, ?roofLevelNumberNot: int, ?roofLevelNumberLessThan: int, ?roofLevelNumberGreaterThan: int, ?roofLevelNumberLessOrEqual: int, ?roofLevelNumberGreaterOrEqual: int, ?roofEaveOverhangType: GraphicOverrideRoofEaveOverhangType, ?roofEdgeAngle: GraphicOverrideRoofEdgeAngle, ?roofEdgeAngleNot: GraphicOverrideRoofEdgeAngle, ?roofEaveOverhang: float, ?roofEaveOverhangNot: float, ?roofEaveOverhangLessThan: float, ?roofEaveOverhangGreaterThan: float, ?roofEaveOverhangLessOrEqual: float, ?roofEaveOverhangGreaterOrEqual: float, ?roofGeometryType: GraphicOverrideRoofGeometryType, ?roofGeometryTypeNot: GraphicOverrideRoofGeometryType, ?roofPitch: float, ?roofPitchNot: float, ?roofPitchLessThan: float, ?roofPitchGreaterThan: float, ?roofPitchLessOrEqual: float, ?roofPitchGreaterOrEqual: float, ?shellCutBodyType: GraphicOverrideShellCutBodyType, ?shellTiltAngle: float, ?shellTiltAngleNot: float, ?shellTiltAngleLessThan: float, ?shellTiltAngleGreaterThan: float, ?shellTiltAngleLessOrEqual: float, ?shellTiltAngleGreaterOrEqual: float, ?shellGeometryType: GraphicOverrideShellGeometryType, ?hatchFill: string, ?hatchFillNot: string, ?lineAttribute: string, ?lineAttributeNot: string, ?fontIs: string, ?fontContains: string, ?fontNotContains: string, ?penReplacement: GraphicOverridePenReplacement, ?penReplacementNot: GraphicOverridePenReplacement, ?linePenContains: int, ?linePenNotContains: int, ?textPenIs: int, ?textPenContains: int, ?textPenNotContains: int, ?hatchContourPen: int, ?hatchContourPenNot: int, ?openingEndSurface: string, ?openingEndSurfaceNot: string, ?openingExtrusionSurface: string, ?openingExtrusionSurfaceNot: string, ?curtainWallFrameCutLine: string, ?curtainWallFrameCutLineNot: string, ?curtainWallPanelCutLine: string, ?curtainWallPanelCutLineNot: string, ?curtainWallFrameCutLinePen: int, ?curtainWallFrameCutLinePenNot: int, ?curtainWallPanelCutLinePen: int, ?curtainWallPanelCutLinePenNot: int, ?constructionMaterial: string, ?constructionMaterialNot: string, ?surface: string, ?surfaceNot: string, ?constructionMaterialIdIs: string, ?constructionMaterialIdIsNot: string, ?constructionMaterialIdContains: string, ?constructionMaterialIdNotContains: string, ?constructionMaterialIdStartsWith: string, ?constructionMaterialIdEndsWith: string, ?constructionMaterialNameIs: string, ?constructionMaterialNameIsNot: string, ?constructionMaterialNameContains: string, ?constructionMaterialNameNotContains: string, ?constructionMaterialNameStartsWith: string, ?constructionMaterialNameEndsWith: string, ?surfaceNameIs: string, ?surfaceNameIsNot: string, ?surfaceNameContains: string, ?surfaceNameNotContains: string, ?surfaceNameStartsWith: string, ?surfaceNameEndsWith: string, ?renovationFilterIs: string, ?renovationFilterIsNot: string, ?structuralFunction: GraphicOverrideStructuralFunction, ?structuralFunctionNot: GraphicOverrideStructuralFunction, ?position: GraphicOverridePosition, ?positionNot: GraphicOverridePosition, ?variantStateIs: string, ?variantStateIsNot: string, ?variantSetIs: string, ?variantSetIsNot: string, ?elementIdIs: string, ?elementIdIsNot: string, ?elementIdLessThan: string, ?elementIdGreaterThan: string, ?elementIdLessOrEqual: string, ?elementIdGreaterOrEqual: string, ?elementIdContains: string, ?elementIdNotContains: string, ?elementIdStartsWith: string, ?elementIdEndsWith: string, ?uniqueIdIs: string, ?uniqueIdIsNot: string, ?uniqueIdContains: string, ?uniqueIdNotContains: string, ?uniqueIdStartsWith: string, ?uniqueIdEndsWith: string, ?linkMainIdIs: string, ?linkMainIdIsNot: string, ?linkMainIdLessThan: string, ?linkMainIdGreaterThan: string, ?linkMainIdLessOrEqual: string, ?linkMainIdGreaterOrEqual: string, ?linkMainIdContains: string, ?linkMainIdNotContains: string, ?linkMainIdStartsWith: string, ?linkMainIdEndsWith: string, ?linkedElementIdIs: string, ?linkedElementIdIsNot: string, ?linkedElementIdLessThan: string, ?linkedElementIdGreaterThan: string, ?linkedElementIdLessOrEqual: string, ?linkedElementIdGreaterOrEqual: string, ?linkedElementIdContains: string, ?linkedElementIdNotContains: string, ?linkedElementIdStartsWith: string, ?linkedElementIdEndsWith: string, ?nameIs: string, ?nameIsNot: string, ?nameContains: string, ?nameNotContains: string, ?nameStartsWith: string, ?nameEndsWith: string, ?hasLinkSource: bool, ?hasLinkSourceNot: bool, ?missingVariant: bool, ?profileStretchHeight: float, ?profileStretchHeightNot: float, ?profileStretchHeightLessThan: float, ?profileStretchHeightGreaterThan: float, ?profileStretchHeightLessOrEqual: float, ?profileStretchHeightGreaterOrEqual: float, ?profileStretchWidth: float, ?profileStretchWidthNot: float, ?profileStretchWidthLessThan: float, ?profileStretchWidthGreaterThan: float, ?profileStretchWidthLessOrEqual: float, ?profileStretchWidthGreaterOrEqual: float, ?profileNominalHeight: float, ?profileNominalHeightNot: float, ?profileNominalHeightLessThan: float, ?profileNominalHeightGreaterThan: float, ?profileNominalHeightLessOrEqual: float, ?profileNominalHeightGreaterOrEqual: float, ?profileTotalHeight: float, ?profileTotalHeightNot: float, ?profileTotalHeightLessThan: float, ?profileTotalHeightGreaterThan: float, ?profileTotalHeightLessOrEqual: float, ?profileTotalHeightGreaterOrEqual: float, ?profileTotalWidth: float, ?profileTotalWidthNot: float, ?profileTotalWidthLessThan: float, ?profileTotalWidthGreaterThan: float, ?profileTotalWidthLessOrEqual: float, ?profileTotalWidthGreaterOrEqual: float, ?profileNominalWidth: float, ?profileNominalWidthNot: float, ?profileNominalWidthLessThan: float, ?profileNominalWidthGreaterThan: float, ?profileNominalWidthLessOrEqual: float, ?profileNominalWidthGreaterOrEqual: float, ?profileParameter: GraphicOverrideProfileParameter, ?customPropertyBool: GraphicOverrideCustomPropertyBool, ?customPropertyString: GraphicOverrideCustomPropertyString, ?customPropertyNumber: GraphicOverrideCustomPropertyNumber, ?customPropertyInteger: GraphicOverrideCustomPropertyInteger}
+- **GraphicOverrideCustomPropertyBool**: {name: string, group: string, ?equals: bool, ?hasDefaultValue: bool, ?hasCustomValue: bool, ?isAvailable: bool, ?isNotAvailable: bool, ?isUndefined: bool, ?isNotUndefined: bool}
+- **GraphicOverrideCustomPropertyInteger**: {name: string, group: string, ?equals: int, ?notEquals: int, ?lessThan: int, ?greaterThan: int, ?lessOrEqual: int, ?greaterOrEqual: int, ?hasDefaultValue: bool, ?hasCustomValue: bool, ?isAvailable: bool, ?isNotAvailable: bool, ?isUndefined: bool, ?isNotUndefined: bool}
+- **GraphicOverrideCustomPropertyNumber**: {name: string, group: string, ?equals: float, ?notEquals: float, ?lessThan: float, ?greaterThan: float, ?lessOrEqual: float, ?greaterOrEqual: float, ?hasDefaultValue: bool, ?hasCustomValue: bool, ?isAvailable: bool, ?isNotAvailable: bool, ?isUndefined: bool, ?isNotUndefined: bool}
+- **GraphicOverrideCustomPropertyString**: {name: string, group: string, ?equals: string, ?notEquals: string, ?contains: string, ?notContains: string, ?startsWith: string, ?endsWith: string, ?hasDefaultValue: bool, ?hasCustomValue: bool, ?isAvailable: bool, ?isNotAvailable: bool, ?isUndefined: bool, ?isNotUndefined: bool}
 - **GraphicOverrideElementType**: "Wall"|"Column"|"Beam"|"Slab"|"Roof"|"Shell"|"Stair"|"Railing"|"CurtainWall"|"Opening"|"Mesh"|"Morph"|"Dimension"|"LevelDimension"|"RadialDimension"|"AngleDimension"|"Text"|"ChangeMarker"|"Hatch"|"Line"|"Arc"|"PolyLine"|"Spline"|"Hotspot"|"Section"|"Elevation"|"InteriorElevation"|"Detail"|"Worksheet"|"Camera"|"Figure"|"Drawing"|"StructuralLink"|"StructuralSupport"|"LinearLoad"|"PointLoad"|"SurfaceLoad"|"DuctRouting"|"CableCarrierRouting"|"PipeRouting"|"Window"|"Door"|"Zone"|"Label"|"Object"|"Lamp"|"GridElement"|"Skylight"|"CornerWindow"|"WallEnd"|"DuctBranch"|"DuctTerminal"|"DuctAccessory"|"DuctFitting"|"DuctFlexibleSegment"|"CableCarrierBranch"|"CableCarrierFitting"|"PipeBranch"|"PipeTerminal"|"PipeAccessory"|"PipeFitting"|"Equipment"|"AllTypes"
 - **GraphicOverrideFillTypes**: {cutFill: bool, coverFill: bool, draftingFill: bool}
+- **GraphicOverridePenReplacement**: "None"|"ForegroundOnly"|"BackgroundOnly"|"Both"
+- **GraphicOverridePosition**: "Exterior"|"Interior"|"Undefined"
+- **GraphicOverrideProfileParameter**: {name: string, ?equals: float, ?notEquals: float, ?lessThan: float, ?greaterThan: float, ?lessOrEqual: float, ?greaterOrEqual: float}
+- **GraphicOverrideRenovationStatus**: "Existing"|"ToBeDemolished"|"New"
+- **GraphicOverrideRoofCutBodyType**: "ContoursDown"|"ReferenceLineDown"
+- **GraphicOverrideRoofEaveOverhangType**: "Offset"|"Manual"
+- **GraphicOverrideRoofEdgeAngle**: "Vertical"|"Perpendicular"|"Custom"
+- **GraphicOverrideRoofGeometryType**: "SinglePanel"|"MultiplePanels"
 - **GraphicOverrideRule**: {graphicOverrideRuleId: GraphicOverrideRuleId, name: string, ?ruleGroupName: string, criterionXML: string, ?criterion: GraphicOverrideCriterion, style: GraphicOverrideStyle}
 - **GraphicOverrideRuleGroupRename**: {name: string, newName: string}
 - **GraphicOverrideRuleId**: {guid: Guid}
@@ -521,11 +692,20 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **GraphicOverrideRuleMove**: {graphicOverrideRuleId: GraphicOverrideRuleId, ruleGroupName: string, ?beforeGraphicOverrideRuleId: GraphicOverrideRuleId}
 - **GraphicOverrideRuleOrError**: GraphicOverrideRule | ErrorItem
 - **GraphicOverrideRuleReference**: {name: string, ?ruleGroupName: string}
+- **GraphicOverrideShellCutBodyType**: "Editable"|"ExtrudeUp"|"ExtrudeDown"
+- **GraphicOverrideShellGeometryType**: "Extrude"|"Revolved"|"Ruled"
+- **GraphicOverrideSlabEdgeAngle**: "Vertical"|"Custom"
+- **GraphicOverrideStructuralFunction**: "LoadBearing"|"NonLoadBearing"|"Undefined"
+- **GraphicOverrideStructureType**: "Basic"|"Composite"|"ComplexProfile"
 - **GraphicOverrideStyle**: {?lineType: AttributeId, ?lineMarkerTextPen: int, ?fillType: AttributeId, ?fillTypeAppliesTo: GraphicOverrideFillTypes, ?fillForegroundPen: int, ?fillForegroundPenAppliesTo: GraphicOverrideFillTypes, ?fillBackgroundPen: int, ?fillBackgroundColor: ColorRGB, ?fillBackgroundPenAppliesTo: GraphicOverrideFillTypes, ?surface: AttributeId, ?surfaceColor: ColorRGB, ?surfaceAppliesTo: GraphicOverrideSurfaceTypes, ?showSkinSeparators: bool, ?overridePenColorAndThickness: bool, ?hiddenContours: GraphicOverrideSurfaceTypes, ?overrideContours: bool}
 - **GraphicOverrideSurfaceTypes**: {cutSurface: bool, uncutSurface: bool}
+- **GraphicOverrideWallComplexity**: "Straight"|"Slanted"|"DoubleSlanted"
+- **GraphicOverrideWallGeometryType**: "Uniform"|"Trapezoid"|"Polygonal"
 - **GroupId**: {guid: Guid}
 - **GroupIdArrayItem**: {groupId: GroupId}
 - **GroupIdOrError**: GroupIdArrayItem | ErrorItem
+- **GroupUserData**: {dataVersion: int, platformSign: int, flags: int, data: string, ?pairs: UserDataPairs}
+- **GroupUserDataResult**: {userData: GroupUserData}
 - **Guid**: string
 - **GuidId**: {guid: Guid}
 - **HatchDetails**: {coordinates: [Coordinate2D], ?arcs: [PolyArc], ?holes: Holes2D, ?contourPenIndex: int, ?contourLineTypeId: AttributeId, ?fillPenIndex: int, ?fillBackgroundPenIndex: int, ?foregroundColor: ColorRGB, ?backgroundColor: ColorRGB, ?fillId: AttributeId, ?buildingMaterialId: AttributeId, ?roomSpecial: int, ?showArea: bool, ?fillOrientation: HatchOrientation, ?fillCategory: HatchFillCategory, zCoordinate: float}
@@ -540,23 +720,39 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **Holes2D**: [Hole2D]
 - **Holes3D**: [Hole3D]
 - **Hotlink**: {location: string, ?hotlinkNodeId: HotlinkNodeId, ?name: string, ?type: HotlinkType, ?instances: Elements, ?children: Hotlinks}
+- **HotlinkDesignOptionFilterMode**: "MainModelOnly"|"FilterByOptions"|"FilterByCombination"
+- **HotlinkDesignOptionFilterModeOrUnknown**: "MainModelOnly"|"FilterByOptions"|"FilterByCombination"|"Unknown"
+- **HotlinkDesignOptionSet**: {name: string, designOptions: [string], ?activeDesignOption: string}
+- **HotlinkDesignOptionSetDetails**: {name: string, options: [string], ?activeOption: string}
+- **HotlinkDesignOptionTable**: {hotlinkNodeId: HotlinkNodeId, filterMode: HotlinkDesignOptionFilterModeOrUnknown, designOptionCombinations: [string], ?activeDesignOptionCombination: string, designOptionSets: [HotlinkDesignOptionSet]}
+- **HotlinkDesignOptionTableDetails**: {nodeGuid: GuidId, filterMode: HotlinkDesignOptionFilterMode, sets: [HotlinkDesignOptionSetDetails], combinations: [string], ?activeCombination: string}
+- **HotlinkDesignOptionTableUpdate**: {elementId: ElementId, ?filterMode: HotlinkDesignOptionFilterMode, ?activeDesignOptionCombination: string, ?activeDesignOptions: [{setName: string, designOptionName: string}]}
+- **HotlinkDesignOptionsByElement**: {elementId: ElementId}
+- **HotlinkDesignOptionsByNode**: {hotlinkNodeId: HotlinkNodeId}
 - **HotlinkDetails**: {hotlinkType: HotlinkType, hotlinkNodeId: HotlinkNodeId, origin: Coordinate3D, rotationAngle: float, mirrored: bool, ?floorDifference: int, ?skipNested: bool, ?suspendFixAngle: bool, ?ignoreTopFloorLinks: bool, ?relinkWallOpenings: bool, ?adjustLevelDiffs: bool}
 - **HotlinkInstanceChange**: {elementId: ElementId, ?origin: HotlinkOrigin, ?rotationAngle: float, ?mirrored: bool, ?floorDifference: int, ?skipNested: bool, ?suspendFixAngle: bool, ?ignoreTopFloorLinks: bool, ?relinkWallOpenings: bool, ?adjustLevelDiffs: bool, ?layerIndex: int}
 - **HotlinkInstanceCreation**: {hotlinkNodeId: HotlinkNodeId, origin: HotlinkOrigin, ?rotationAngle: float, ?mirrored: bool, ?floorIndex: int, ?floorDifference: int, ?layerIndex: int, ?skipNested: bool, ?suspendFixAngle: bool, ?ignoreTopFloorLinks: bool, ?relinkWallOpenings: bool, ?adjustLevelDiffs: bool}
+- **HotlinkNodeChange**: {hotlinkNodeId: HotlinkNodeId, sourceLocation: string}
 - **HotlinkNodeCreated**: {hotlinkNodeId: HotlinkNodeId, existing: bool}
 - **HotlinkNodeCreatedOrError**: HotlinkNodeCreated | ErrorItem
 - **HotlinkNodeId**: {guid: Guid}
+- **HotlinkNodeReference**: {hotlinkNodeId: HotlinkNodeId}
 - **HotlinkOrigin**: {x: float, y: float, ?z: float}
 - **HotlinkOwnersOfElement**: {isInHotlink: bool, ?hotlinkElementId: ElementId, ?hotlinkInstanceId: ElementId}
 - **HotlinkOwnersOfElementOrError**: HotlinkOwnersOfElement | ErrorItem
 - **HotlinkProxyElement**: {proxyElementId: ElementId, sourceElementId: ElementId}
 - **HotlinkProxyElementTable**: {proxyElements: [HotlinkProxyElement]}
 - **HotlinkSourceReference**: {location: string}
-- **HotlinkSourceStatusResult**: {status: "AuthCanceld"|"SourceMissing"|"SourceAvailable"|"SourceNotAccessible"|"SourceIncompatible"|"SourceOffline"}
+- **HotlinkSourceStatus**: "AuthCanceld"|"SourceMissing"|"SourceAvailable"|"SourceNotAccessible"|"SourceIncompatible"|"SourceOffline"
+- **HotlinkSourceStatusResult**: {status: HotlinkSourceStatus}
 - **HotlinkType**: "Module"|"XRef"
 - **Hotlinks**: [Hotlink]
 - **HotspotDetails**: {position: Coordinate2D, height: float, ?penIndex: int}
 - **HotspotSettings**: {?position: Coordinate2D, ?height: float, ?penIndex: int}
+- **IFCClassificationReferenceSource**: "preview"|"local"
+- **IFCClassificationSource**: {name: string, ?source: string, ?edition: string, ?editionDate: string, ?description: string, ?location: string}
+- **IFCClassificationSourceData**: {name: string, ?edition: string, ?editionDate: string, ?description: string, ?location: string}
+- **IFCClassificationSourceReference**: {name: string}
 - **IFCElementsToExport**: "EntireProject"|"VisibleElementsOnAllStories"|"AllElementsOnCurrentStory"|"VisibleElementsOnCurrentStory"|"SelectedElementsOnly"
 - **IFCExportTranslator**: {name: string, preview: bool}
 - **IFCObject**: {hashValue: int, ?elementId: ElementId, ?ifcType: string, ?globalId: string}
@@ -565,12 +761,19 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **IFCPropertySource**: "preview"|"local"
 - **IFCPropertyType**: "SingleValue"|"ListValue"|"BoundedValue"|"EnumeratedValue"|"TableValue"
 - **IFCSpatialStructureOfElement**: {elementId: ElementId, storyIndex: int}
-- **InputConstraint**: {type: "X"|"Y"|"Z"|"Angle"|"Distance", value: float, ?fromLastPoint: bool}
+- **ImportedAttribute**: {name: string, sourceIndex: int, result: "created"|"overwritten"|"skipped"|"failed", ?attributeId: AttributeId, ?references: [ImportedAttributeReference], ?error: Error}
+- **ImportedAttributeReference**: {attributeType: ImportedAttributeReferenceType, sourceIndex: int, ?sourceName: string, mappedBy: "name"|"index"|"none", ?attributeId: AttributeId}
+- **ImportedAttributeReferenceType**: "Line"|"Fill"|"BuildingMaterial"|"Surface"|"Layer"
+- **ImportedAttributesByType**: {attributesByType: [AttributeImportTypeResult | ErrorItem]}
+- **InputConstraint**: {type: InputConstraintType, value: float, ?fromLastPoint: bool}
+- **InputConstraintType**: "X"|"Y"|"Z"|"Angle"|"Distance"
 - **InteriorElevationData**: {nodeCoordinates: [Coordinate2D], ?depth: float, ?name: string, ?id: string, ?floorIndex: int}
-- **InteriorElevationDetails**: {?showOnStories: "All"|"OneStory"|"InRange"|"PartRange", ?storyToShowOn: int, useCommonMarker: bool, ?commonMarkerGuid: Guid, ?commonMarkerPenIndex: int, ?commonMarkerFontIndex: int, ?commonMarkerSize: float, ?commonMarkerTextSize: float, segments: [InteriorElevationSegmentDetails]}
+- **InteriorElevationDetails**: {?showOnStories: InteriorElevationStoryVisibility, ?storyToShowOn: int, useCommonMarker: bool, ?commonMarkerGuid: Guid, ?commonMarkerPenIndex: int, ?commonMarkerFontIndex: int, ?commonMarkerSize: float, ?commonMarkerTextSize: float, segments: [InteriorElevationSegmentDetails]}
 - **InteriorElevationSegmentDetails**: {name: string, idStr: string, mainCoordinates: [Coordinate2D], depthCoordinates: [Coordinate2D], ?startCoordinate: Coordinate2D, ?endCoordinate: Coordinate2D, ?depth: float, ?viewDirection: Coordinate2D, settings: SectionElevationDetails}
 - **InteriorElevationSegmentSettableDetails**: {segmentIndex: int, ?name: string, ?id: string, ?settings: SectionElevationSettableDetails}
-- **InteriorElevationSettableDetails**: {?showOnStories: "All"|"OneStory"|"InRange"|"PartRange", ?storyToShowOn: int, ?useCommonMarker: bool, ?commonMarkerPenIndex: int, ?commonMarkerFontIndex: int, ?commonMarkerSize: float, ?commonMarkerTextSize: float, ?segments: [InteriorElevationSegmentSettableDetails]}
+- **InteriorElevationSettableDetails**: {?showOnStories: InteriorElevationStoryVisibility, ?storyToShowOn: int, ?useCommonMarker: bool, ?commonMarkerPenIndex: int, ?commonMarkerFontIndex: int, ?commonMarkerSize: float, ?commonMarkerTextSize: float, ?segments: [InteriorElevationSegmentSettableDetails]}
+- **InteriorElevationStoryVisibility**: "All"|"OneStory"|"InRange"|"PartRange"
+- **InteriorElevationWithDetails**: {elementId: ElementId, details: InteriorElevationSettableDetails}
 - **IssueCommentStatus**: "Error"|"Warning"|"Info"|"Unknown"
 - **IssueElementType**: "Creation"|"Highlight"|"Deletion"|"Modification"
 - **IssueId**: {guid: Guid}
@@ -610,10 +813,13 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **LayoutCustomDataToSet**: {?customSchemeKey: string, ?customSchemeName: string, customSchemeValue: string}
 - **LayoutInfo**: {id: string, databaseId: DatabaseId, name: string, masterLayoutName: string, width: float, height: float, subsetId: string, subsetName: string, ownerUser: string, ?customSchemeData: RevisionCustomSchemeData}
 - **LayoutInsertionPosition**: "first"|"last"
-- **LayoutSubsetSettings**: {name: string, ownPrefix: string, customNumber: string, numberingStyle: "Undefined"|"abc"|"ABC"|"1"|"01"|"001"|"0001"|"noID", startAt: int, continueNumbering: bool, useUpperPrefix: bool, includeToIDSequence: bool, customNumbering: bool, addOwnPrefix: bool}
-- **LayoutSubsetSettingsData**: {?name: string, ?ownPrefix: string, ?customNumber: string, ?numberingStyle: "Undefined"|"abc"|"ABC"|"1"|"01"|"001"|"0001"|"noID", ?startAt: int, ?continueNumbering: bool, ?useUpperPrefix: bool, ?includeToIDSequence: bool, ?customNumbering: bool, ?addOwnPrefix: bool}
+- **LayoutSubsetSettings**: {name: string, ownPrefix: string, customNumber: string, numberingStyle: NumberingStyle, startAt: int, continueNumbering: bool, useUpperPrefix: bool, includeToIDSequence: bool, customNumbering: bool, addOwnPrefix: bool}
+- **LayoutSubsetSettingsChange**: {navigatorItemId: NavigatorItemId, settings: LayoutSubsetSettingsData}
+- **LayoutSubsetSettingsData**: {?name: string, ?ownPrefix: string, ?customNumber: string, ?numberingStyle: NumberingStyle, ?startAt: int, ?continueNumbering: bool, ?useUpperPrefix: bool, ?includeToIDSequence: bool, ?customNumbering: bool, ?addOwnPrefix: bool}
+- **LengthDimensionFormat**: {unit: LengthType, decimals: int, roundInch: int, accuracy: AccuracyType, showZeroWhole: bool, showZeroInch: bool, hideZeroDecimals: bool}
+- **LengthDimensionFormatUpdate**: {?unit: LengthType, ?decimals: int, ?roundInch: int, ?accuracy: AccuracyType, ?showZeroWhole: bool, ?showZeroInch: bool, ?hideZeroDecimals: bool}
 - **LengthType**: "Meter"|"Decimeter"|"Centimeter"|"Millimeter"|"FootFracInch"|"FootDecInch"|"DecFoot"|"FracInch"|"DecInch"
-- **LevelDimensionDetails**: {position: Coordinate2D, level: float, staticLevel: bool, ?ownerElementId: ElementId, ?ownerElementType: ElementType, dimForm: int, needPlus: bool, pen: int, textHeight: float, textPen: int, markerSize: float, angle: float, origin: DimensionOrigin, fontIndex: int, ?fontName: string, bold: bool, italic: bool, underline: bool, ?hideWithBaseElem: bool, textContent: "Measured"|"Custom", ?customText: string, secondTextContent: "Measured"|"Custom", ?secondCustomText: string}
+- **LevelDimensionDetails**: {position: Coordinate2D, level: float, staticLevel: bool, ?ownerElementId: ElementId, ?ownerElementType: ElementType, dimForm: int, needPlus: bool, pen: int, textHeight: float, textPen: int, markerSize: float, angle: float, origin: DimensionOrigin, fontIndex: int, ?fontName: string, bold: bool, italic: bool, underline: bool, ?hideWithBaseElem: bool, textContent: "Measured"|"Custom", ?customText: string, secondTextContent: "Measured"|"Custom", ?secondCustomText: string, textBox: DimensionNote, secondTextBox: DimensionNote}
 - **LibPartBasedElementDetails**: {libPart: LibPartDetails, ?ownerElementId: ElementId, ?ownerElementType: ElementType}
 - **LibPartDetails**: {name: string, parentUnID: LibPartUnId, ownUnID: LibPartUnId}
 - **LibPartUnId**: {guid: Guid}
@@ -621,39 +827,67 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **LibraryFileAddition**: {inputPath: string, outputPath: string, ?type: LibraryPartType}
 - **LibraryFileAdditions**: [LibraryFileAddition]
 - **LibraryLocation**: {path: string}
-- **LibraryOfLibraryPart**: {?library: {?displayName: string, ?path: string, ?isEmbedded: bool, ?isBuiltIn: bool, ?isPackage: bool, ?isLocal: bool, ?isMissing: bool}, ?libraryTreePath: [string], ?error: {?code: int, ?message: string}}
-- **LibraryPackage**: {?packageId: string, ?mainVersion: int, ?subVersion: int, ?minArchicadVersion: int, ?minArchicadBuildNumber: int, ?dependencies: [{name: string, packageId: string, version: int}]}
+- **LibraryLookupError**: {?code: int, ?message: string}
+- **LibraryOfLibraryPart**: {?library: LibraryPartLocation, ?libraryTreePath: [string], ?error: LibraryLookupError}
+- **LibraryPackage**: {?packageId: string, ?mainVersion: int, ?subVersion: int, ?minArchicadVersion: int, ?minArchicadBuildNumber: int, ?dependencies: [LibraryPackageDependency]}
+- **LibraryPackageDependency**: {name: string, packageId: string, version: int}
+- **LibraryPart2DPrimitive**: {type: LibraryPart2DPrimitiveType, ?begCoordinate: Coordinate2D, ?endCoordinate: Coordinate2D, ?origin: Coordinate2D, ?radius: float, ?begAngle: float, ?endAngle: float, ?isWhole: bool, ?isFill: bool, ?coordinates: [Coordinate2D], ?holes: [{coordinates: [Coordinate2D]}]}
+- **LibraryPart2DPrimitiveType**: "Line"|"Arc"|"Polygon"
+- **LibraryPartByGuid**: {guid: string}
 - **LibraryPartByIndex**: {index: int}
+- **LibraryPartByName**: {name: string}
 - **LibraryPartCopyData**: {?libraryPartName: string, ?elementId: ElementId, newName: string, ?targetFolder: string, ?keepMainGuid: bool}
 - **LibraryPartCreationDetails**: {name: string, unId: string, guid: string, index: int, path: string}
-- **LibraryPartData**: {name: string, ?parentId: string, ?parentName: string, ?type: LibraryPartType, ?path: string, ?a: float, ?b: float, ?masterScript: string, ?script2D: string, ?script3D: string, ?parameterScript: string, ?uiScript: string, ?propertiesScript: string, ?parameters: [{name: string, type: "Integer"|"Length"|"Angle"|"RealNumber"|"LightSwitch"|"RGBColor"|"Intensity"|"LineType"|"Material"|"FillPattern"|"PenColor"|"String"|"Boolean"|"Separator"|"Title"|"BuildingMaterial"|"Profile", ?value: float | string | bool, ?description: string, ?isHidden: bool}]}
-- **LibraryPartDetails**: {?name: string, ?path: string, ?index: int, ?libraryTreePath: {parts: [string], lastPart: string, isRoot: bool, ?parentParts: [string], ?teamworkId: string}, ?library: {?name: string, ?localizedName: string, ?path: string, ?isServer: bool, ?twServerPath: string, ?twServerUrl: string}, ?gsmObject: {?guid: string, ?isSubType: bool, ?subTypeGuid: string, ?isInSubTypeOf: bool, ?isUIDefault: bool, ?license: string, ?licenseVersion: string, contents: {interfaceScript: bool, forwardMigrationScript: bool, backwardMigrationScript: bool, 2dVectorImage: bool, previewPicture: bool, gdlPictures: bool, ?darkPreviewPicture: bool, ?darkGdlPictures: bool}, ?scripts: {?interface: string, ?forwardMigration: string, ?backwardMigration: string}}}
+- **LibraryPartData**: {name: string, ?parentId: string, ?parentName: string, ?type: LibraryPartType, ?path: string, ?a: float, ?b: float, ?masterScript: string, ?script2D: string, ?script3D: string, ?parameterScript: string, ?uiScript: string, ?propertiesScript: string, ?parameters: [LibraryPartParameterData]}
+- **LibraryPartDetails**: {?name: string, ?path: string, ?index: int, ?libraryTreePath: {parts: [string], lastPart: string, isRoot: bool, ?parentParts: [string], ?teamworkId: string}, ?library: LibraryPartLibraryDetails, ?gsmObject: {?guid: string, ?isSubType: bool, ?subTypeGuid: string, ?isInSubTypeOf: bool, ?isUIDefault: bool, ?license: string, ?licenseVersion: string, contents: {interfaceScript: bool, forwardMigrationScript: bool, backwardMigrationScript: bool, 2dVectorImage: bool, previewPicture: bool, gdlPictures: bool, ?darkPreviewPicture: bool, ?darkGdlPictures: bool}, ?scripts: LibraryPartObjectScriptAvailability}}
 - **LibraryPartDoorWindowDetails**: {mirThick: float, wallInset: float, leftFram: float, righFram: float, topFram: float, botFram: float, orientation: int, contours3D: bool}
 - **LibraryPartFileInfo**: {path: string, ?unID: string, ?subTypeUnID: string, scripts: object, ?parameters: LibraryPartParameterValueList}
+- **LibraryPartGDLParameterQuery**: {libraryPartName: string}
+- **LibraryPartGDLParameters**: {?libPart: LibPartDetails, parameters: [LibraryPartStoredGDLParameter]}
 - **LibraryPartIdentifier**: any | any | any
 - **LibraryPartIdentity**: {path: string, unId: string, ?mainGuid: Guid, ?revisionGuid: Guid, ?refGuid: Guid, ?lockStatus: "Free"|"Editable"|"Locked"|"NotAvailable"|"NotExist", isServerLibraryPart: bool}
 - **LibraryPartIndexAndPassword**: {index: int, ?password: string}
 - **LibraryPartIndexOrPath**: any | any
 - **LibraryPartKind**: "All"|"Object"|"Image"|"Text"
+- **LibraryPartLibraryDetails**: {?name: string, ?localizedName: string, ?path: string, ?isServer: bool, ?twServerPath: string, ?twServerUrl: string}
+- **LibraryPartLocation**: {?displayName: string, ?path: string, ?isEmbedded: bool, ?isBuiltIn: bool, ?isPackage: bool, ?isLocal: bool, ?isMissing: bool}
 - **LibraryPartMetadata**: {?author: string, ?keywords: string, ?license: string, ?licenseVersion: string, ?password: string, ?placeable: bool, ?uiDefault: bool, ?isSubtype: bool, ?hierarchicalPagesUsed: bool}
 - **LibraryPartMetadataDetails**: {description: string, keywords: string, author: string, isPlaceable: bool, isPasswordProtected: bool, isHierarchicalPagesUsed: bool}
 - **LibraryPartMetadataUpdate**: {name: string, metadata: LibraryPartMetadata}
 - **LibraryPartName**: {name: string}
+- **LibraryPartNameIndexOrGuid**: LibraryPartByName | LibraryPartByIndex | LibraryPartByGuid
 - **LibraryPartNameOrGuid**: {?name: string, ?guid: string}
 - **LibraryPartNameOrIndex**: any | any
 - **LibraryPartObjectDetails**: {fixSize: bool, autoHotspot: bool}
+- **LibraryPartObjectScriptAvailability**: {?interface: string, ?forwardMigration: string, ?backwardMigration: string}
 - **LibraryPartOriginalLocation**: {path: string}
-- **LibraryPartParameterValueList**: [{name: string, type: "Integer"|"Length"|"Angle"|"RealNumber"|"LightSwitch"|"RGBColor"|"Intensity"|"LineType"|"Material"|"FillPattern"|"PenColor"|"String"|"Boolean"|"BuildingMaterial"|"Profile", ?dimension1: int, ?dimension2: int, value: any, ?description: string}]
+- **LibraryPartParameterData**: {name: string, type: LibraryPartParameterType, ?value: float | string | bool, ?description: string, ?isHidden: bool}
+- **LibraryPartParameterType**: "Integer"|"Length"|"Angle"|"RealNumber"|"LightSwitch"|"RGBColor"|"Intensity"|"LineType"|"Material"|"FillPattern"|"PenColor"|"String"|"Boolean"|"Separator"|"Title"|"BuildingMaterial"|"Profile"
+- **LibraryPartParameterValue**: {name: string, type: LibraryPartParameterValueType, ?dimension1: int, ?dimension2: int, value: any, ?description: string}
+- **LibraryPartParameterValueList**: [LibraryPartParameterValue]
+- **LibraryPartParameterValueType**: "Integer"|"Length"|"Angle"|"RealNumber"|"LightSwitch"|"RGBColor"|"Intensity"|"LineType"|"Material"|"FillPattern"|"PenColor"|"String"|"Boolean"|"BuildingMaterial"|"Profile"
 - **LibraryPartParameterValues**: {name: string, parameters: LibraryPartParameterValueList}
+- **LibraryPartParameterValuesByName**: {name: string}
+- **LibraryPartPickerElementType**: "Object"|"Lamp"|"Window"|"Door"
 - **LibraryPartReadableScriptType**: "master"|"parameter"|"2d"|"3d"|"properties"
+- **LibraryPartSaveLocationType**: "Object"|"Door"|"Window"
 - **LibraryPartScript**: {present: bool, ?script: string}
+- **LibraryPartScriptQueryByElement**: {elementId: ElementId}
+- **LibraryPartScriptQueryByName**: {libraryPartName: string}
 - **LibraryPartScriptType**: "master"|"parameter"|"2d"|"3d"|"properties"|"interface"|"forwardMigration"|"backwardMigration"
 - **LibraryPartScripts**: {?master: string, ?parameter: string, ?2d: string, ?3d: string, ?properties: string, ?interface: string, ?forwardMigration: string, ?backwardMigration: string}
 - **LibraryPartScriptsDetails**: {libraryPartName: string, ?unID: string, scripts: object}
 - **LibraryPartScriptsUpdate**: any | any
 - **LibraryPartSearchResult**: {index: int, name: string, ?fileName: string, unId: string, ?parentUnId: string, ?typeId: LibraryPartType}
-- **LibraryPartSections**: {index: int, sections: [{sectionType: string, subIdent: int, ?size: int, ?isText: bool}]}
+- **LibraryPartSection**: {sectionType: string, subIdent: int, ?size: int, ?isText: bool}
+- **LibraryPartSectionUpdate**: {type: LibraryPartSectionUpdateType, ?subIdent: int, text: string}
+- **LibraryPartSectionUpdateType**: "MasterScript"|"2DScript"|"3DScript"|"ParameterScript"|"UIScript"|"Comment"|"Keywords"|"Copyright"
+- **LibraryPartSections**: {index: int, sections: [LibraryPartSection]}
+- **LibraryPartStoredGDLParameter**: {name: string, displayName: string, index: int, type: string, ?dimension1: int, ?dimension2: int, ?value: any, ?valueDescription: string, ?itemDescriptions: [string], flags: ["Hidden"|"HiddenFromScript"|"Disabled"|"Child"|"Unique"|"Fixed"|"BoldName"|"Open"]}
+- **LibraryPartSubtypeCheck**: {unId: string, isSubtypeOf: bool}
+- **LibraryPartTransformation**: {location: Coordinate2D, angle: float, xRatio: float, yRatio: float}
 - **LibraryPartType**: "Spec"|"Window"|"Door"|"Object"|"Lamp"|"Room"|"Property"|"PlanSign"|"Label"|"Macro"|"Pict"|"Picture"|"ListScheme"|"Skylight"|"OpeningSymbol"|"Unknown"
+- **LibraryPartTypeDetails**: {index: int, name: string, fileName: string, unId: string, parentUnId: string, typeId: LibraryPartType, isPlaceable: bool, isTemplate: bool, ?objectDetails: LibraryPartObjectDetails, ?doorWindowDetails: LibraryPartDoorWindowDetails, ?creatorElementType: ElementType, ?creatorVariation: string}
 - **LibraryToRemove**: any | any
 - **LineArrowhead**: {?visible: bool, ?type: "EmptyCircle"|"CrossCircle"|"FullCircle"|"SlashLine15"|"OpenArrow15"|"ClosedArrow15"|"FullArrow15"|"SlashLine30"|"OpenArrow30"|"ClosedArrow30"|"FullArrow30"|"SlashLine45"|"OpenArrow45"|"ClosedArrow45"|"FullArrow45"|"SlashLine60"|"OpenArrow60"|"ClosedArrow60"|"FullArrow60"|"SlashLine90"|"PepitaCircle"|"BandArrow"|"HalfArrowCcw15"|"HalfArrowCw15"|"HalfArrowCcw30"|"HalfArrowCw30"|"HalfArrowCcw45"|"HalfArrowCw45"|"HalfArrowCcw60"|"HalfArrowCw60"|"SlashLine75", ?size: float, ?pen: int}
 - **LineAttribute**: {attributeId: AttributeId, index: int, name: string, ?scaleWithPlan: bool, ?defineScale: float, ?lineType: "Solid"|"Dashed"|"Symbol", ?period: float, ?height: float, ?dashItems: [LineDashItem], ?lineItems: [LineSymbolItem]}
@@ -666,8 +900,16 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **LineSymbolItemData**: {itemType: string, ?centerOffset: float, ?length: float, ?begPos: Coordinate2D, ?endPos: Coordinate2D, ?radius: float, ?beginAngle: float, ?endAngle: float}
 - **LinkToSettings**: {?homeStoryDifference: int, ?newCreationMode: bool}
 - **LinkedArrowAttributes**: bool
-- **MEPAngleSet**: {name: string, ?isEditable: bool, angles: [float], ?angleDetails: [{angle: float, ?isDefined: bool}]}
-- **MEPBranchPreferenceTable**: {guid: string, name: string, ?isEditable: bool, rows: [{?index: MEPPreferenceRowIndex, mainAxisReferenceId: int, branchAxisReferenceId: int, ?branchAxisAngle: float, mainAxisDiameter: float, branchAxisDiameter: float, length: float, branchOffset: float, connectionLength: float, ?description: string, ?isValid: bool}]}
+- **LinkedPropertyObjectsByElement**: {elementId: ElementId, ?linkByCriteria: bool, ?individualLibraryPartIndex: int}
+- **LinkedPropertyObjectsByToolDefault**: {elementType: ElementType, ?linkByCriteria: bool, ?individualLibraryPartIndex: int}
+- **LockableObjectSetStatus**: "Free"|"Editable"|"Locked"|"NotAvailable"|"NotExist"
+- **LowCeilingAreaReduction**: {activeHeightLimits: int, heightLimits: [ZoneHeightLimit], reductionPercentAboveHeightLimits: float}
+- **LowCeilingAreaReductionUpdate**: {?activeHeightLimits: int, ?heightLimits: [ZoneHeightLimitUpdate], ?reductionPercentAboveHeightLimits: float}
+- **MEPAddedPreferenceTableId**: {guid: string}
+- **MEPAngleDetails**: {angle: float, ?isDefined: bool}
+- **MEPAngleSet**: {name: string, ?isEditable: bool, angles: [float], ?angleDetails: [MEPAngleDetails]}
+- **MEPBranchPreferenceTable**: {guid: string, name: string, ?isEditable: bool, rows: [MEPBranchPreferenceTableRow]}
+- **MEPBranchPreferenceTableRow**: {?index: MEPPreferenceRowIndex, mainAxisReferenceId: int, branchAxisReferenceId: int, ?branchAxisAngle: float, mainAxisDiameter: float, branchAxisDiameter: float, length: float, branchOffset: float, connectionLength: float, ?description: string, ?isValid: bool}
 - **MEPComponentType**: "Terminal"|"Accessory"|"Equipment"|"Fitting"
 - **MEPConnectionData**: {routingElementId: ElementId, connectToId: ElementId}
 - **MEPConnectionResult**: {?deletedRoutingElementId: ElementId, ?splitRoutingElementId: ElementId, ?createdBranchId: ElementId}
@@ -681,11 +923,14 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **MEPDomain**: "Ventilation"|"Piping"|"CableCarrier"
 - **MEPDomainOrUnknown**: "Ventilation"|"Piping"|"CableCarrier"|"Unknown"
 - **MEPDomainToolDefaults**: {domain: MEPDomain, ?routingElement: {mepSystemId: AttributeId, ?branchPreferenceTableId: Guid, ?cutPlanePosition: MEPCutPlanePosition, ?floorPlanDisplayOption: MEPFloorPlanDisplayOption, ?showProjection: MEPShowProjection, ?onStoryVisibility: MEPOnStoryVisibility, routingSegment: {?crossSectionShape: MEPCrossSectionShape, ?crossSectionWidth: float, ?crossSectionHeight: float, ?crossSectionReferenceId: int, ?preferenceTableId: Guid, ?anchor: string, ?referenceLineOffsetX: float, ?referenceLineOffsetY: float, ?wallThickness: float, ?flangeSize: float, ?connectionStyle: MEPConnectionStyle}, routingNode: {?preferredTransitionPlacement: MEPPreferredTransitionPlacement, ?elbow: {?factorRadius: float, ?preferenceTableId: Guid}, ?transition: {?angle: float, ?offsetY: float, ?offsetZ: float, ?preferenceTableId: Guid}}}, ?rigidSegment: {?shape: MEPCrossSectionShape, ?width: float, ?height: float, ?insulationThickness: float}, ?branch: MEPElementDefaultDetails, ?flexibleSegment: {shape: MEPCrossSectionShape, width: float, height: float}, ?terminal: MEPElementDefaultDetails, ?accessory: MEPElementDefaultDetails, ?fitting: MEPElementDefaultDetails}
+- **MEPElbowDefaults**: {?preferenceTableId: Guid, ?factorRadius: float}
 - **MEPElbowParameters**: {?factorRadius: float, ?preferenceTableId: Guid}
-- **MEPElbowPreferenceTable**: {guid: string, name: string, ?isEditable: bool, rows: [{?index: MEPPreferenceRowIndex, referenceId: int, ?angle: float, diameter: float, radius: float, ?description: string, ?isValid: bool}]}
+- **MEPElbowPreferenceTable**: {guid: string, name: string, ?isEditable: bool, rows: [MEPElbowPreferenceTableRow]}
+- **MEPElbowPreferenceTableRow**: {?index: MEPPreferenceRowIndex, referenceId: int, ?angle: float, diameter: float, radius: float, ?description: string, ?isValid: bool}
 - **MEPElement**: {elementId: ElementId, type: MEPElementType, domain: string, ?localizedTypeName: string}
-- **MEPElementData**: {type: MEPComponentType, ?domain: MEPDomain, position: Coordinate3D, ?libraryPartId: LibPartUnId, ?xSize: float, ?ySize: float, ?mepSystemId: AttributeId, ?ports: [MEPPortCreationData], ?orientationDirection: Coordinate3D, ?orientationRotation: Coordinate3D, ?floorIndex: int, ?defaults: {?insulationThickness: float, ?removeInsulation: bool}}
+- **MEPElementData**: {type: MEPComponentType, ?domain: MEPDomain, position: Coordinate3D, ?libraryPartId: LibPartUnId, ?xSize: float, ?ySize: float, ?mepSystemId: AttributeId, ?ports: [MEPPortCreationData], ?orientationDirection: Coordinate3D, ?orientationRotation: Coordinate3D, ?floorIndex: int, ?defaults: MEPElementDefaults}
 - **MEPElementDefaultDetails**: {libraryPartId: LibPartUnId, ?insulationThickness: float, ports: [MEPPortDefaultDetails]}
+- **MEPElementDefaults**: {?insulationThickness: float, ?removeInsulation: bool}
 - **MEPElementDetails**: {elementId: ElementId, type: MEPElementType, domain: string, ?insulationThickness: float, ?routingSegmentId: ElementId, ?routingNodeId: ElementId, ?controlPoints: [Coordinate3D], ?polyline: MEPFlexibleSegmentPolyline, ?factorRadius: float, ?preferenceTableId: Guid, ?branchAngle: float, ?branchLength: float, ?offsetY: float, ?offsetZ: float, ?widerPortId: Guid, ?narrowerPortId: Guid, ?isControlledByPreference: bool, ?width: float, ?height: float, ?anchorPoint: Coordinate3D, ?orientation: MEPOrientation, ?libraryPartId: LibPartUnId, ?xSize: float, ?ySize: float}
 - **MEPElementModificationData**: {elementId: ElementId, ?anchorPoint: Coordinate3D, ?orientation: MEPOrientation, ?libraryPartId: LibPartUnId, ?controlPoints: [Coordinate3D], ?polyline: MEPFlexibleSegmentPolyline, ?width: float, ?height: float, ?xSize: float, ?ySize: float}
 - **MEPElementPorts**: {ports: [MEPPortDetails]}
@@ -693,9 +938,12 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **MEPElementPortsOrErrors**: [MEPElementPortsOrError]
 - **MEPElementType**: "RoutingElement"|"RigidSegment"|"Elbow"|"Transition"|"Branch"|"Terminal"|"Accessory"|"Equipment"|"Fitting"|"FlexibleSegment"|"TakeOff"|"ElectricalPanel"|"ElectricalDevice"|"ElectricalCircuit"
 - **MEPFlexibleSegmentCreationData**: {domain: MEPDomain, ?controlPoints: [Coordinate3D], ?startOrientation: MEPOrientation, ?endOrientation: MEPOrientation, ?polyline: MEPFlexibleSegmentPolyline, ?startDirection: Coordinate3D, ?endDirection: Coordinate3D}
-- **MEPFlexibleSegmentPolyline**: [{type: "Line"|"Spline", ?begin: Coordinate3D, ?end: Coordinate3D, ?controlPoints: [Coordinate3D]}]
+- **MEPFlexibleSegmentPolyline**: [MEPFlexibleSegmentPolylinePart]
+- **MEPFlexibleSegmentPolylinePart**: {type: MEPFlexibleSegmentPolylinePartType, ?begin: Coordinate3D, ?end: Coordinate3D, ?controlPoints: [Coordinate3D]}
+- **MEPFlexibleSegmentPolylinePartType**: "Line"|"Spline"
 - **MEPFloorPlanDisplayOption**: "Projected"|"ProjectedWithOverhead"|"Symbolic"|"ByMVO"
 - **MEPFlowDirection**: "FlowNotDefined"|"FlowIn"|"FlowOut"
+- **MEPNewValuePreferenceRow**: {value: float, ?description: string}
 - **MEPOnStoryVisibility**: "AllRelevantStories"|"HomeStoryOnly"
 - **MEPOrientation**: {direction: Coordinate3D, rotation: Coordinate3D}
 - **MEPPhysicalSystemData**: {systemGroupId: MEPSystemGroupId, name: string, ?rootElementId: ElementId, ?mepSystemId: AttributeId}
@@ -703,7 +951,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **MEPPhysicalSystemDetailsOrError**: MEPPhysicalSystemDetails | ErrorItem
 - **MEPPhysicalSystemId**: {guid: Guid}
 - **MEPPhysicalSystemIdArrayItem**: {physicalSystemId: MEPPhysicalSystemId}
-- **MEPPhysicalSystemIdOrError**: {physicalSystemId: MEPPhysicalSystemId} | ErrorItem
+- **MEPPhysicalSystemIdOrError**: MEPPhysicalSystemIdArrayItem | ErrorItem
 - **MEPPhysicalSystemModificationData**: {physicalSystemId: MEPPhysicalSystemId, ?name: string, ?rootElementId: ElementId, ?mepSystemId: AttributeId}
 - **MEPPhysicalSystemsOfElement**: {physicalSystemIds: [MEPPhysicalSystemId]}
 - **MEPPortConnectability**: {isConnectable: bool}
@@ -718,34 +966,47 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **MEPPreferenceRowChange**: {index: MEPPreferenceRowIndex, ?delete: bool, ?diameter: float, ?wallThickness: float, ?value: float, ?radius: float, ?mainAxisDiameter: float, ?branchAxisDiameter: float, ?length: float, ?branchOffset: float, ?connectionLength: float, ?beginDiameter: float, ?endDiameter: float, ?angle: float, ?description: string, ?referenceId: int, ?mainAxisReferenceId: int, ?branchAxisReferenceId: int, ?beginReferenceId: int, ?endReferenceId: int, ?branchAxisAngle: float, ?isValid: bool}
 - **MEPPreferenceRowDetails**: {key: MEPPreferenceRowKey, valid: bool, values: MEPPreferenceRowValues}
 - **MEPPreferenceRowIndex**: int
-- **MEPPreferenceRowKey**: {?shape: "Circular"|"Rectangular", ?index: int, ?referenceId: int, ?angle: float, ?mainAxisReferenceId: int, ?branchAxisReferenceId: int, ?branchAxisAngle: float, ?beginReferenceId: int, ?endReferenceId: int}
+- **MEPPreferenceRowKey**: {?shape: MEPPreferenceRowShape, ?index: int, ?referenceId: int, ?angle: float, ?mainAxisReferenceId: int, ?branchAxisReferenceId: int, ?branchAxisAngle: float, ?beginReferenceId: int, ?endReferenceId: int}
+- **MEPPreferenceRowShape**: "Circular"|"Rectangular"
 - **MEPPreferenceRowUpdate**: {key: MEPPreferenceRowKey, values: MEPPreferenceRowValues}
 - **MEPPreferenceRowUpdateResult**: {success: true, ?index: int}
 - **MEPPreferenceRowValues**: {?value: float, ?diameter: float, ?wallThickness: float, ?radius: float, ?mainAxisDiameter: float, ?branchAxisDiameter: float, ?length: float, ?branchOffset: float, ?connectionLength: float, ?beginDiameter: float, ?endDiameter: float, ?angle: float, ?description: string}
 - **MEPPreferenceTable**: {guid: string, ?name: string, ?isEditable: bool, ?useIndividualSegmentLengths: bool, ?minimumSegmentationLength: float, ?maximumSegmentationLength: float, rows: [MEPPreferenceRow]}
 - **MEPPreferenceTableAddition**: {type: MEPPreferenceTableType, name: string}
-- **MEPPreferenceTableChange**: {guid: string, ?name: string, ?isEditable: bool, ?useIndividualSegmentLengths: bool, ?minimumSegmentationLength: float, ?maximumSegmentationLength: float, ?rows: [MEPPreferenceRowChange], ?newRows: [{value: float, ?description: string}]}
-- **MEPPreferenceTableContainer**: {domain: MEPPreferenceTableDomain, exists: bool, tables: [{tableId: MEPPreferenceTableId, name: string, exists: bool, sizes: {?Circular: int, ?Rectangular: int}}]}
+- **MEPPreferenceTableChange**: {guid: string, ?name: string, ?isEditable: bool, ?useIndividualSegmentLengths: bool, ?minimumSegmentationLength: float, ?maximumSegmentationLength: float, ?rows: [MEPPreferenceRowChange], ?newRows: [MEPNewValuePreferenceRow]}
+- **MEPPreferenceTableContainer**: {domain: MEPPreferenceTableDomain, exists: bool, tables: [MEPPreferenceTableContainerDetails]}
+- **MEPPreferenceTableContainerDetails**: {tableId: MEPPreferenceTableId, name: string, exists: bool, sizes: MEPPreferenceTableSizes}
 - **MEPPreferenceTableCreationResult**: {success: true, tableId: MEPPreferenceTableId}
 - **MEPPreferenceTableDomain**: "Piping"|"Ventilation"|"CableCarrier"
 - **MEPPreferenceTableId**: {guid: Guid}
+- **MEPPreferenceTableSizes**: {?Circular: int, ?Rectangular: int}
 - **MEPPreferenceTableType**: "Segment"|"Elbow"|"Branch"|"Transition"
 - **MEPPreferredTransitionPlacement**: "SmallToLarge"|"LargeToSmall"
-- **MEPReferenceSet**: {name: string, ?isEditable: bool, referenceIds: [int], ?referenceIdDetails: [{referenceId: int, ?isDefined: bool}]}
+- **MEPReferenceId**: int
+- **MEPReferenceIdDetails**: {referenceId: int, ?isDefined: bool}
+- **MEPReferenceSet**: {name: string, ?isEditable: bool, referenceIds: [int], ?referenceIdDetails: [MEPReferenceIdDetails]}
 - **MEPRigidSegmentParameters**: {?width: float, ?height: float, ?shape: MEPCrossSectionShape}
+- **MEPRoutePart**: {elementId: ElementId, ?beginPosition: Coordinate3D, ?endPosition: Coordinate3D}
+- **MEPRouteParts**: [MEPRoutePart]
 - **MEPRoutingAnchor**: "TopLeft"|"TopCenter"|"TopRight"|"MiddleLeft"|"Center"|"MiddleRight"|"BottomLeft"|"BottomCenter"|"BottomRight"
-- **MEPRoutingElementData**: {domain: MEPDomain, nodeCoordinates: [Coordinate3D], ?crossSectionWidth: float, ?crossSectionHeight: float, ?crossSectionShape: MEPCrossSectionShape, ?crossSectionReferenceId: int, ?preferenceTableId: Guid, ?mepSystemId: AttributeId, ?layerIndex: int, ?floorIndex: int, ?defaults: {?routingNode: {?elbow: {?preferenceTableId: Guid, ?factorRadius: float}, ?transition: {?preferenceTableId: Guid}}}}
+- **MEPRoutingElementData**: {domain: MEPDomain, nodeCoordinates: [Coordinate3D], ?crossSectionWidth: float, ?crossSectionHeight: float, ?crossSectionShape: MEPCrossSectionShape, ?crossSectionReferenceId: int, ?preferenceTableId: Guid, ?mepSystemId: AttributeId, ?layerIndex: int, ?floorIndex: int, ?defaults: MEPRoutingElementDefaults}
+- **MEPRoutingElementDefaults**: {?routingNode: MEPRoutingNodeDefaults}
 - **MEPRoutingElementDetails**: {domain: MEPDomainOrUnknown, mepSystemId: AttributeId, ?floorIndex: int, ?offsetFromHomeStory: float, ?branchPreferenceTableId: Guid, ?logicallyConnectedPortIdAtRouteBegin: Guid, ?logicallyConnectedPortIdAtRouteEnd: Guid, ?cutPlanePosition: MEPCutPlanePosition, ?floorPlanDisplayOption: MEPFloorPlanDisplayOption, ?showProjection: MEPShowProjection, ?onStoryVisibility: MEPOnStoryVisibility, polyline: [Coordinate3D], segments: [MEPRoutingSegmentDetails], nodes: [MEPRoutingNodeDetails], ?nodePositions: [Coordinate3D]}
 - **MEPRoutingElementDetailsOrError**: MEPRoutingElementDetails | ErrorItem
 - **MEPRoutingElementDetailsOrErrors**: [MEPRoutingElementDetailsOrError]
-- **MEPRoutingElementModificationData**: {elementId: ElementId, ?mepSystemId: AttributeId, ?crossSectionWidth: float, ?crossSectionHeight: float, ?crossSectionShape: MEPCrossSectionShape, ?crossSectionReferenceId: int, ?preferenceTableId: Guid, ?branchPreferenceTableId: Guid, ?anchor: MEPRoutingAnchor, ?referenceLineOffsetX: float, ?referenceLineOffsetY: float, ?wallThickness: float, ?flangeSize: float, ?insulationThickness: float, ?connectionStyle: MEPConnectionStyle, ?preferredTransitionPlacement: MEPPreferredTransitionPlacement, ?cutPlanePosition: MEPCutPlanePosition, ?floorPlanDisplayOption: MEPFloorPlanDisplayOption, ?showProjection: MEPShowProjection, ?onStoryVisibility: MEPOnStoryVisibility, ?nodePositions: [Coordinate3D]}
-- **MEPRoutingNodeDetails**: {elementId: ElementId, ?routingElementId: ElementId, position: Coordinate3D, ?incomingSegmentId: ElementId, ?outgoingSegmentId: ElementId, ?preferredTransitionPlacement: MEPPreferredTransitionPlacement, ?elbows: Elements, ?transitions: Elements}
-- **MEPRoutingNodeParameters**: {?preferredTransitionPlacement: "SmallToLarge"|"LargeToSmall", ?elbow: MEPElbowParameters, ?transition: MEPTransitionParameters}
-- **MEPRoutingNodeParametersUpdate**: {?elbow: {?factorRadius: float, ?preferenceTableId: Guid}, ?transition: {?preferenceTableId: Guid}}
-- **MEPRoutingParameters**: {elementId: ElementId, type: "RoutingElement"|"RoutingNode"|"RoutingSegment", ?routingNodeParameters: MEPRoutingNodeParameters, ?routingSegmentParameters: MEPRoutingSegmentParameters, ?elbowParameters: MEPElbowParameters, ?transitionParameters: MEPTransitionParameters, ?rigidSegmentParameters: MEPRigidSegmentParameters}
+- **MEPRoutingElementModificationData**: {elementId: ElementId, ?mepSystemId: AttributeId, ?crossSectionWidth: float, ?crossSectionHeight: float, ?crossSectionShape: MEPCrossSectionShape, ?crossSectionReferenceId: int, ?preferenceTableId: Guid, ?branchPreferenceTableId: Guid, ?anchor: MEPRoutingAnchor, ?referenceLineOffsetX: float, ?referenceLineOffsetY: float, ?wallThickness: float, ?flangeSize: float, ?insulationThickness: float, ?connectionStyle: MEPConnectionStyle, ?preferredTransitionPlacement: MEPPreferredTransitionPlacement, ?cutPlanePosition: MEPCutPlanePosition, ?floorPlanDisplayOption: MEPFloorPlanDisplayOption, ?showProjection: MEPShowProjection, ?onStoryVisibility: MEPOnStoryVisibility, ?nodePositions: [Coordinate3D], ?floorIndex: int}
+- **MEPRoutingElementRebuildData**: {routingElementId: ElementId, ?nodeCoordinates: [Coordinate3D], ?removeCollinearNodes: bool, ?resetCustomSegments: bool}
+- **MEPRoutingNodeDefaults**: {?elbow: MEPElbowDefaults, ?transition: MEPTransitionDefaults}
+- **MEPRoutingNodeDetails**: {elementId: ElementId, ?routingElementId: ElementId, position: Coordinate3D, ?incomingSegmentId: ElementId, ?outgoingSegmentId: ElementId, ?preferredTransitionPlacement: MEPPreferredTransitionPlacement, ?elbows: MEPRouteParts, ?transitions: MEPRouteParts}
+- **MEPRoutingNodeParameters**: {?preferredTransitionPlacement: MEPPreferredTransitionPlacement, ?elbow: MEPElbowParameters, ?transition: MEPTransitionParameters}
+- **MEPRoutingNodeParametersUpdate**: {?elbow: MEPElbowParameters, ?transition: MEPTransitionDefaults}
+- **MEPRoutingParameterElementType**: "RoutingElement"|"RoutingNode"|"RoutingSegment"
+- **MEPRoutingParameters**: {elementId: ElementId, type: MEPRoutingParameterElementType, ?routingNodeParameters: MEPRoutingNodeParameters, ?routingSegmentParameters: MEPRoutingSegmentParameters, ?elbowParameters: MEPElbowParameters, ?transitionParameters: MEPTransitionParameters, ?rigidSegmentParameters: MEPRigidSegmentParameters}
+- **MEPRoutingRebuildGuidKind**: "Segment"|"RigidSegment"|"Node"|"Elbow"|"Transition"
+- **MEPRoutingRebuildGuidMapItem**: {kind: MEPRoutingRebuildGuidKind, ?oldGuid: Guid, ?newGuid: Guid}
 - **MEPRoutingSegmentDefaults**: {?crossSectionShape: MEPCrossSectionShape, ?crossSectionWidth: float, ?crossSectionHeight: float, ?crossSectionReferenceId: int, ?preferenceTableId: Guid}
-- **MEPRoutingSegmentDetails**: {elementId: ElementId, ?routingElementId: ElementId, crossSectionWidth: float, crossSectionHeight: float, crossSectionShape: string, ?crossSectionReferenceId: int, ?preferenceTableId: Guid, ?beginNodeId: ElementId, ?endNodeId: ElementId, ?anchor: MEPRoutingAnchor, ?referenceLineOffsetX: float, ?referenceLineOffsetY: float, ?wallThickness: float, ?flangeSize: float, ?insulationThickness: float, ?connectionStyle: MEPConnectionStyle, ?rigidSegments: Elements}
-- **MEPRoutingSegmentParameters**: {?crossSectionShape: MEPCrossSectionShape, ?crossSectionWidth: float, ?crossSectionHeight: float, ?crossSectionReferenceId: int, ?preferenceTableId: Guid, ?anchor: string, ?referenceLineOffsetX: float, ?referenceLineOffsetY: float, ?wallThickness: float, ?flangeSize: float, ?connectionStyle: "SimpleBody"|"Flanged"|"Welded"}
+- **MEPRoutingSegmentDetails**: {elementId: ElementId, ?routingElementId: ElementId, crossSectionWidth: float, crossSectionHeight: float, crossSectionShape: string, ?crossSectionReferenceId: int, ?preferenceTableId: Guid, ?beginNodeId: ElementId, ?endNodeId: ElementId, ?anchor: MEPRoutingAnchor, ?referenceLineOffsetX: float, ?referenceLineOffsetY: float, ?wallThickness: float, ?flangeSize: float, ?insulationThickness: float, ?connectionStyle: MEPConnectionStyle, ?rigidSegments: MEPRouteParts}
+- **MEPRoutingSegmentParameters**: {?crossSectionShape: MEPCrossSectionShape, ?crossSectionWidth: float, ?crossSectionHeight: float, ?crossSectionReferenceId: int, ?preferenceTableId: Guid, ?anchor: string, ?referenceLineOffsetX: float, ?referenceLineOffsetY: float, ?wallThickness: float, ?flangeSize: float, ?connectionStyle: MEPConnectionStyle}
 - **MEPShowProjection**: "ToFloorPlanRange"|"ToAbsoluteDisplayLimit"|"EntireElement"
 - **MEPSystemAttribute**: {attributeId: AttributeId, index: int, name: string, ?domain: [MEPDomain], ?contourPen: int, ?fillPen: int, ?fillBackgroundPen: int, ?centerLinePen: int, ?fillId: AttributeIdArrayItem, ?centerLineTypeId: AttributeIdArrayItem, ?materialId: AttributeIdArrayItem, ?insulationMaterialId: AttributeIdArrayItem}
 - **MEPSystemAttributeField**: "domain"|"contourPen"|"fillPen"|"fillBackgroundPen"|"centerLinePen"|"fillId"|"centerLineTypeId"|"materialId"|"insulationMaterialId"
@@ -754,14 +1015,18 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **MEPSystemGroupDetails**: {systemGroupId: MEPSystemGroupId, name: string, ?isEditable: bool, physicalSystems: [MEPPhysicalSystemDetailsOrError]}
 - **MEPSystemGroupDetailsOrError**: MEPSystemGroupDetails | ErrorItem
 - **MEPSystemGroupId**: {guid: Guid}
-- **MEPSystemGroupIdOrError**: {systemGroupId: MEPSystemGroupId} | ErrorItem
+- **MEPSystemGroupIdArrayItem**: {systemGroupId: MEPSystemGroupId}
+- **MEPSystemGroupIdOrError**: MEPSystemGroupIdArrayItem | ErrorItem
 - **MEPSystemGroupModificationData**: {systemGroupId: MEPSystemGroupId, name: string}
 - **MEPTakeOffCreationData**: {?domain: MEPDomain, segmentId: ElementId, distanceFromBeginning: float, ?rotationAroundMainAxis: float, ?length: float, ?defaults: {?removeInsulation: bool}}
 - **MEPTransitionDefaults**: {?preferenceTableId: Guid}
 - **MEPTransitionParameters**: {?angle: float, ?offsetY: float, ?offsetZ: float, ?preferenceTableId: Guid}
-- **MEPTransitionPreferenceTable**: {guid: string, name: string, ?isEditable: bool, rows: [{?index: MEPPreferenceRowIndex, beginReferenceId: int, endReferenceId: int, beginDiameter: float, endDiameter: float, ?length: float, ?angle: float, ?description: string, ?isValid: bool}]}
-- **MEPValuePreferenceTable**: {guid: string, ?name: string, ?isEditable: bool, ?useIndividualSegmentLengths: bool, ?minimumSegmentationLength: float, ?maximumSegmentationLength: float, rows: [{?index: MEPPreferenceRowIndex, value: float, ?description: string}]}
+- **MEPTransitionPreferenceTable**: {guid: string, name: string, ?isEditable: bool, rows: [MEPTransitionPreferenceTableRow]}
+- **MEPTransitionPreferenceTableRow**: {?index: MEPPreferenceRowIndex, beginReferenceId: int, endReferenceId: int, beginDiameter: float, endDiameter: float, ?length: float, ?angle: float, ?description: string, ?isValid: bool}
+- **MEPValuePreferenceRow**: {?index: MEPPreferenceRowIndex, value: float, ?description: string}
+- **MEPValuePreferenceTable**: {guid: string, ?name: string, ?isEditable: bool, ?useIndividualSegmentLengths: bool, ?minimumSegmentationLength: float, ?maximumSegmentationLength: float, rows: [MEPValuePreferenceRow]}
 - **ManualZoneGeometry**: {polygonCoordinates: [Coordinate2D], ?polygonArcs: [PolyArc], ?holes: Holes2D}
+- **MarqueeType**: "none"|"rectangle"|"rotatedRectangle"|"polygon"
 - **MergedElements**: {mergedElements: Elements}
 - **MergedElementsOrError**: MergedElements | ErrorItem
 - **MeshDetails**: {?floorIndex: int, level: float, skirtType: MeshSkirtType, skirtLevel: float, ?ridges: MeshRidges, ?showLines: bool, ?contourPen: int, ?levelPen: int, ?lineTypeIndex: int, ?buildingMaterialId: AttributeId, ?topMaterial: OverriddenMaterial, ?sideMaterial: OverriddenMaterial, ?bottomMaterial: OverriddenMaterial, ?materialsChained: bool, ?visibility: StoryVisibility, ?fillVisibility: StoryVisibility, ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?sectionContourPen: int, ?floorFill: MeshFloorFill, polygonCoordinates: [Coordinate3D], ?polygonArcs: [PolyArc], ?holes: Holes3D, ?sublines: [MeshSubline]}
@@ -770,16 +1035,22 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **MeshRidges**: "AllSharp"|"AllSmooth"|"UserDefined"
 - **MeshSkirtType**: "SurfaceOnlyWithoutSkirt"|"WithSkirt"|"SolidBodyWithSkirt"
 - **MeshSubline**: {coordinates: [Coordinate3D]}
+- **MissingAttribute**: {source: MissingAttributeSource, ?elementId: ElementId, ?elementType: string, ?overrideRuleId: {guid: Guid}, ?overrideRuleName: string, ?modelViewOptionId: ModelViewOptionId, ?modelViewOptionName: string, ?gdlOptionsName: string, ?ownerAttributeType: "composite"|"buildingMaterial"|"surface"|"mepSystem"|"profile", ?ownerAttributeId: AttributeId, ?ownerAttributeName: string, ?favoriteName: string, ?subElementType: string, ?parentElementId: ElementId, ?parentElementType: string, ?databaseId: DatabaseId, ?databaseType: string, ?storyIndex: int, ?storyName: string, ?databaseName: string, ?databaseReference: string, ?inHotlinkedModule: bool, attributeType: AttributeUsageType, index: int, ?field: string, ?gdlParameter: string}
+- **MissingAttributeSource**: "element"|"toolDefault"|"favorite"|"overrideRule"|"modelViewOption"|"attribute"
 - **MissingLibraryPartName**: {elementId: ElementId, libPartName: string}
-- **Model3DCount**: {componentType: "Body"|"Pgon"|"Pedg"|"Edge"|"Vert"|"Vect"|"Umat"|"Lght", count: int}
+- **Model3DComponentType**: "Body"|"Pgon"|"Pedg"|"Edge"|"Vert"|"Vect"|"Umat"|"Lght"
+- **Model3DCount**: {componentType: Model3DComponentType, count: int}
 - **ModelViewOptionId**: {guid: Guid}
+- **ModuleDataEntry**: {name: string, content: string, ?dataVersion: int}
 - **MorphBody**: {?bodyType: "Solid"|"Surface", ?isClosed: bool, ?edgeDefault: "HardVisible"|"HardHidden"|"SoftHidden", vertices: [Coordinate3D], ?polygons: [MorphPolygon], ?wireEdges: [{vertexIds: [int]}], ?edgeOverrides: [{vertexIds: [int], ?hidden: bool, ?smooth: bool, ?silhouetteOnly: bool}]}
 - **MorphDetails**: {origin: Coordinate3D, ?xAxis: Coordinate3D, ?yAxis: Coordinate3D, ?zAxis: Coordinate3D, ?buildingMaterialId: AttributeId, ?surfaceId: AttributeId, body: MorphBody, ?castShadow: bool, ?receiveShadow: bool, ?isAutoOnStoryVisibility: bool, ?showContour: StoryVisibility, ?showFill: StoryVisibility, ?linkToSettings: LinkToSettings, ?displayOption: DisplayOption, ?viewDepthLimitation: ViewDepthLimitation, ?cutFillPen: int, ?cutFillBackgroundPen: int, ?cutLineType: AttributeId, ?cutLinePen: int, ?uncutLineType: AttributeId, ?uncutLinePen: int, ?overheadLineType: AttributeId, ?overheadLinePen: int, ?useCoverFillType: bool, ?outlineContourDisplay: bool, ?coverFillType: AttributeId, ?coverFillPen: int, ?coverFillBGPen: int, ?use3DHatching: bool, ?coverFillOrientation: CoverFillOrientation, ?useDistortedCoverFill: bool, ?textureProjectionType: TextureProjectionType, ?textureProjectionCoords: [Coordinate3D], ?level: float}
 - **MorphPolygon**: {vertexIds: [int], ?filled: bool, ?holes: [MorphPolygonHole], ?surfaceId: AttributeId}
 - **MorphPolygonHole**: {vertexIds: [int]}
 - **MorphQuantities**: {volume: float, surface: float, floorPlanArea: float, floorPlanPerimeter: float, height: float}
 - **NameKind**: "Story"|"Layer"|"LayerCombination"|"BuildingMaterial"|"Composite"|"Profile"|"Surface"|"Fill"|"Line"|"ZoneCategory"|"ElementType"|"Property"|"Classification"
-- **NameMatch**: {kind: NameKind, name: string, match: "exact"|"normalized"|"words"|"contains"|"similar", score: float, ?storyIndex: int, ?level: float, ?attributeId: AttributeId, ?attributeIndex: int, ?elementType: ElementType, ?propertyId: PropertyId, ?propertyGroupId: PropertyGroupId, ?propertyGroupName: string, ?propertyType: "StaticBuiltIn"|"DynamicBuiltIn"|"Custom", ?propertyCollectionType: "Undefined"|"Single"|"List"|"SingleChoiceEnumeration"|"MultipleChoiceEnumeration", ?propertyValueType: "Undefined"|"Integer"|"Real"|"String"|"Boolean"|"Guid", ?propertyMeasureType: "Undefined"|"Default"|"Length"|"Area"|"Volume"|"Angle", ?propertyIsEditable: bool, ?availability: ClassificationItemIds, ?classificationSystemId: ClassificationSystemId, ?classificationSystemName: string, ?classificationItemId: ClassificationItemId, ?classificationItemCode: string}
+- **NameMatch**: {kind: NameKind, name: string, match: "exact"|"normalized"|"words"|"contains"|"similar", score: float, ?storyIndex: int, ?level: float, ?attributeId: AttributeId, ?attributeIndex: int, ?elementType: ElementType, ?propertyId: PropertyId, ?propertyGroupId: PropertyGroupId, ?propertyGroupName: string, ?propertyType: PropertyType, ?propertyCollectionType: PropertyCollectionType, ?propertyValueType: PropertyValueType, ?propertyMeasureType: PropertyMeasureType, ?propertyIsEditable: bool, ?availability: ClassificationItemIds, ?classificationSystemId: ClassificationSystemId, ?classificationSystemName: string, ?classificationItemId: ClassificationItemId, ?classificationItemCode: string}
+- **NameResolutionStatus**: "found"|"closeMatches"|"notFound"
+- **NameToResolve**: {name: string, ?kind: NameKind}
 - **NavigatorItem**: {navigatorItemId: NavigatorItemId, type: NavigatorItemType, name: string, ?autoTextedName: string, prefix: string, uiId: string, customUiId: bool, customName: bool, isIndependent: bool, ?sourceNavigatorItemId: NavigatorItemId, ?childCount: int, ?children: [NavigatorItemArrayItem]}
 - **NavigatorItemArrayItem**: {navigatorItem: NavigatorItem}
 - **NavigatorItemId**: {guid: Guid}
@@ -814,20 +1085,29 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **NotYetSupportedElementTypeDetails**: {error: string}
 - **NoteAutoTextKeyword**: {keyword: string}
 - **NoteAutotextDetails**: {autotextId: int, elementTypes: [ElementType]}
+- **NotificationBubbleIcon**: "none"|"information"|"warning"|"error"|"other"
+- **NotificationBubbleIconInput**: "none"|"information"|"warning"|"error"
+- **NotificationBubbleLargeIconInput**: "information"|"warning"|"error"
+- **NotificationBubbleOffset**: {h: int, v: int}
+- **NotificationBubbleOffsetInput**: {h: int, v: int}
+- **NotificationBubbleScreenPoint**: {h: int, v: int}
+- **NumberingStyle**: "Undefined"|"abc"|"ABC"|"1"|"01"|"001"|"0001"|"noID"
 - **ObjectDetails**: {libPart: LibPartDetails, ?ownerElementId: ElementId, ?ownerElementType: ElementType, origin: Coordinate3D, dimensions: Coordinate3D, angle: float, ?pen: int, ?lineTypeId: AttributeId, ?surfaceId: AttributeId, ?sectionFillId: AttributeId, ?sectionFillPen: int, ?sectionFillBackgroundPen: int, ?sectionContourPen: int, ?useObjectPens: bool, ?useObjectLineTypes: bool, ?useObjectMaterials: bool, ?useObjectSectionAttributes: bool, ?reflected: bool, ?useFixSize: bool, ?fixPoint: int, ?offset: Coordinate2D, ?useFixedAngle: bool, ?isAutoOnStoryVisibility: bool, ?lightColor: ColorRGB, ?lightIsOn: bool, ?visibility: StoryVisibility, ?linkToSettings: LinkToSettings}
 - **OpeningRelationsOfElement**: {openingRelations: {?fromRoom: ElementId, ?toRoom: ElementId}}
 - **OpeningRevealOffsetData**: {elementId: ElementId, ?coreOffset: float, ?sideOffset: float}
 - **OpeningRevealOffsets**: {coreOffset: float, sideOffset: float}
 - **OverriddenMaterial**: {overridden: bool, ?attributeId: AttributeId}
 - **OverriddenPen**: {overridden: bool, ?penIndex: int}
-- **OverriddenValue**: {overridden: bool, ?attributeId: AttributeId, ?penIndex: int, ?color: {red: float, green: float, blue: float}}
+- **OverriddenValue**: {overridden: bool, ?attributeId: AttributeId, ?penIndex: int, ?color: ColorRGB}
 - **PartialStructureDisplay**: "EntireStructure"|"CoreOnly"|"WithoutFinishes"|"StructureOnly"
 - **PenData**: {index: int, ?color: ColorRGB, ?width: float, ?description: string}
 - **PenTableAttribute**: {attributeId: AttributeId, index: int, name: string, ?isActiveForModel: bool, ?isActiveForLayout: bool, ?pens: [PenTablePen]}
 - **PenTableAttributeField**: "isActiveForModel"|"isActiveForLayout"|"pens"
 - **PenTableAttributeOrError**: PenTableAttribute | ErrorItem
 - **PenTablePen**: {index: int, color: ColorRGB, width: float, description: string}
+- **PenTarget**: "model"|"layout"
 - **PerspectiveProjectionParameters**: {cameraPosition: Coordinate3D, targetPosition: Coordinate3D, distance: float, azimuth: float, viewCone: float, rollAngle: float, isTwoPointPersp: bool, ?sun: ProjectionSunSettings}
+- **PickableAttributeType**: "Layer"|"BuildingMaterial"|"Composite"|"Profile"|"Surface"|"Fill"|"Line"
 - **PictureAnchorPoint**: "TopLeft"|"TopCenter"|"TopRight"|"MiddleLeft"|"Center"|"MiddleRight"|"BottomLeft"|"BottomCenter"|"BottomRight"
 - **PictureDetails**: {name: string, mimeType: string, box: BoundingBox2D, ?position: Coordinate2D, width: float, height: float, pixelWidth: int, pixelHeight: int, angle: float, mirrored: bool, transparent: bool, anchorPoint: PictureAnchorPoint}
 - **PlaceSettingsUpdate**: {?longitude: float, ?latitude: float, ?altitude: float, ?north: float, ?year: int, ?month: int, ?day: int, ?hour: int, ?minute: int, ?second: int, ?sumTime: bool, ?timeZoneInMinutes: int, ?timeZoneOffset: int}
@@ -852,15 +1132,20 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **PrinterInfo**: {name: string, portrait: bool}
 - **PrinterPrintArea**: "currentView"|"entireDrawing"|"marquee"|"unknown"
 - **ProductDomain**: "Architecture"|"MEP"
-- **ProfileAreaMethod**: {type: "None"|"Line"|"Circle", ?lineBegin: Coordinate2D, ?lineEnd: Coordinate2D, ?center: Coordinate2D, ?radius: float}
+- **ProfileAreaMethod**: {type: ProfileAreaMethodType, ?lineBegin: Coordinate2D, ?lineEnd: Coordinate2D, ?center: Coordinate2D, ?radius: float}
+- **ProfileAreaMethodType**: "None"|"Line"|"Circle"
 - **ProfileAttribute**: {attributeId: AttributeId, index: int, name: string, ?wallType: bool, ?beamType: bool, ?coluType: bool, ?handrailType: bool, ?otherGDLObjectType: bool, ?useWith: [ProfileUseWith], ?width: float, ?height: float, ?minimumWidth: float, ?minimumHeight: float, ?widthStretchable: bool, ?heightStretchable: bool, ?stretchZones: ProfileStretchZones, ?hasCoreSkin: bool, ?profileModifiers: [ProfileModifier], ?skins: [ProfileSkin], ?openingReferenceLines: [ProfileOpeningReferenceLine], ?nominalSize: ProfileNominalSize, ?hotspots: [Coordinate2D]}
 - **ProfileAttributeField**: "wallType"|"beamType"|"coluType"|"handrailType"|"otherGDLObjectType"|"useWith"|"width"|"height"|"minimumWidth"|"minimumHeight"|"widthStretchable"|"heightStretchable"|"stretchZones"|"hasCoreSkin"|"profileModifiers"|"skins"|"skinOutlines"|"openingReferenceLines"|"nominalSize"|"hotspots"
 - **ProfileAttributeOrError**: ProfileAttribute | ErrorItem
 - **ProfileEdge**: {?surfaceFromBuildingMaterial: bool, ?surfaceId: AttributeIdArrayItem, ?pen: int, ?lineTypeId: AttributeIdArrayItem, ?isVisibleLine: bool, ?isCutEndLine: bool, ?isInnerLine: bool}
 - **ProfileEdgeOverride**: {edgeIndex: int, ?pen: int, ?isVisibleLine: bool, ?isInnerLine: bool, ?isCutEndLine: bool, ?lineTypeId: AttributeIdArrayItem, ?buildingMaterialId: AttributeIdArrayItem, ?surfaceId: AttributeIdArrayItem, ?surfaceFromBuildingMaterial: bool}
 - **ProfileModifier**: {?modifierId: string, ?name: string, ?value: float, ?edges: [ProfileModifierEdge], ?begin: ProfileModifierAnchor, ?end: ProfileModifierAnchor, ?projectionAngle: float}
-- **ProfileModifierAnchor**: {type: "Fixed"|"Vertex"|"Edge"|"BoundingBoxUpperLeft"|"BoundingBoxUpperRight"|"BoundingBoxLowerLeft"|"BoundingBoxLowerRight"|"StretchZoneLeft"|"StretchZoneRight"|"StretchZoneBottom"|"StretchZoneTop"|"Undefined", ?position: Coordinate2D, ?skinId: string, ?vertexIndex: int, ?edgeIndex: int, ?positiveSideOnRight: bool}
-- **ProfileModifierEdge**: {skinId: string, edgeIndex: int, ?direction: "Left"|"Right"}
+- **ProfileModifierAnchor**: {type: ProfileModifierAnchorType, ?position: Coordinate2D, ?skinId: string, ?vertexIndex: int, ?edgeIndex: int, ?positiveSideOnRight: bool}
+- **ProfileModifierAnchorType**: "Fixed"|"Vertex"|"Edge"|"BoundingBoxUpperLeft"|"BoundingBoxUpperRight"|"BoundingBoxLowerLeft"|"BoundingBoxLowerRight"|"StretchZoneLeft"|"StretchZoneRight"|"StretchZoneBottom"|"StretchZoneTop"|"Undefined"
+- **ProfileModifierCreationData**: {name: string, edges: [ProfileModifierEdge], begin: ProfileModifierAnchor, end: ProfileModifierAnchor, ?projectionAngle: float}
+- **ProfileModifierEdge**: {skinId: string, edgeIndex: int, ?direction: ProfileModifierEdgeDirection}
+- **ProfileModifierEdgeDirection**: "Left"|"Right"
+- **ProfileModifierRename**: {modifierId: string, name: string}
 - **ProfileNominalSize**: {left: float, right: float, bottom: float, top: float}
 - **ProfileOpeningReferenceLine**: {begin: Coordinate2D, end: Coordinate2D}
 - **ProfileSkin**: {?skinId: string, ?buildingMaterialId: AttributeIdArrayItem, ?surfaceId: AttributeIdArrayItem, ?fillId: AttributeIdArrayItem, ?contourPen: int, ?contourLineTypeId: AttributeIdArrayItem, ?isCore: bool, ?isFinish: bool, ?visibleCutEndLines: bool, ?cutEndLinePen: int, ?cutEndLineTypeId: AttributeIdArrayItem, ?areaMethod: ProfileAreaMethod, ?edges: [ProfileEdge], ?outlineCoords: [Coordinate2D], ?outlineSubPolyEnds: [int], ?outlineArcs: [{begIndex: int, endIndex: int, arcAngle: float}]}
@@ -868,6 +1153,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ProfileSkinData**: {contours: [ProfileSkinContour], ?buildingMaterialId: AttributeIdArrayItem, ?surfaceId: AttributeIdArrayItem, ?fillId: AttributeIdArrayItem, ?contourPen: int, ?contourLineTypeId: AttributeIdArrayItem, ?isCore: bool, ?isFinish: bool, ?visibleCutEndLines: bool, ?cutEndLinePen: int, ?cutEndLineTypeId: AttributeIdArrayItem, ?areaMethod: ProfileAreaMethod, ?edgeOverrides: [ProfileEdgeOverride]}
 - **ProfileStretchZone**: {min: float, max: float}
 - **ProfileStretchZones**: {?horizontal: ProfileStretchZone, ?vertical: ProfileStretchZone}
+- **ProfileStretchZonesData**: {?horizontal: ProfileStretchZone, ?vertical: ProfileStretchZone, ?removeHorizontal: bool, ?removeVertical: bool}
 - **ProfileUseWith**: "Wall"|"Beam"|"Column"|"Handrail"|"Other"
 - **ProjectAttributes**: {attributesByType: [ProjectAttributesByType | ErrorItem]}
 - **ProjectAttributesByType**: {attributeType: AttributeType, attributes: AttributeHeaders}
@@ -880,6 +1166,8 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ProjectInfoFieldData**: {projectInfoName: string, ?projectInfoValue: string, ?projectInfoGroupId: ProjectInfoGroupId}
 - **ProjectInfoFieldId**: {guid: Guid}
 - **ProjectInfoFieldIdArrayItem**: {projectInfoFieldId: ProjectInfoFieldId}
+- **ProjectInfoFieldMove**: {projectInfoFieldId: ProjectInfoFieldId, projectInfoGroupId: ProjectInfoGroupId, ?beforeProjectInfoFieldId: ProjectInfoFieldId}
+- **ProjectInfoFieldRename**: {projectInfoFieldId: ProjectInfoFieldId, name: string}
 - **ProjectInfoFields**: [ProjectInfoField]
 - **ProjectInfoGroup**: {projectInfoGroupId: ProjectInfoGroupId, name: string, fields: [ProjectInfoGroupField]}
 - **ProjectInfoGroupField**: {projectInfoFieldId: ProjectInfoFieldId, name: string, value: string, ?projectInfoId: string}
@@ -892,15 +1180,21 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ProjectInfoGroups**: [ProjectInfoGroup]
 - **ProjectLocation**: {longitude: float, latitude: float, altitude: float, north: float}
 - **ProjectLocationUpdate**: {?longitude: float, ?latitude: float, ?altitude: float, ?north: float}
+- **ProjectPreferenceType**: "WorkingUnits"|"Dimensions"|"CalculationUnits"|"Zones"|"ReferenceLevels"|"FloorPlanCutPlane"|"Legacy"|"ImagingAndCalculation"|"Layouts"|"DataSafety"|"CalculationRules"
+- **ProjectReferenceLevel**: {name: string, elevation: float}
+- **ProjectReferenceLevelUpdate**: {?name: string, ?elevation: float}
+- **ProjectReferenceLevels**: {level1: ProjectReferenceLevel, level2: ProjectReferenceLevel}
+- **ProjectReferenceLevelsUpdate**: {?level1: ProjectReferenceLevelUpdate, ?level2: ProjectReferenceLevelUpdate}
 - **ProjectionSunSettings**: {?sunPositionOption: "Angles"|"DateAndTime", ?sunAzimuth: float, ?sunAltitude: float, ?year: int, ?month: int, ?day: int, ?hour: int, ?minute: int, ?second: int, ?summerTime: bool}
 - **PropertyAvailabilityUpdate**: {?set: [ClassificationItemIdArrayItem], ?add: [ClassificationItemIdArrayItem], ?remove: [ClassificationItemIdArrayItem]}
+- **PropertyCollectionType**: "Undefined"|"Single"|"List"|"SingleChoiceEnumeration"|"MultipleChoiceEnumeration"
 - **PropertyDataType**: "number"|"integer"|"string"|"boolean"|"length"|"area"|"volume"|"angle"|"numberList"|"integerList"|"stringList"|"booleanList"|"lengthList"|"areaList"|"volumeList"|"angleList"|"singleEnum"|"multiEnum"
 - **PropertyDefaultValue**: BasicDefaultValue | ExpressionDefaultValue
 - **PropertyDefinition**: {name: string, description: string, type: PropertyDataType, isEditable: bool, ?defaultValue: PropertyDefaultValue, ?possibleEnumValues: PossibleEnumValues, availability: [ClassificationItemIdArrayItem], group: {?propertyGroupId: PropertyGroupId, ?name: string}}
 - **PropertyDefinitionArrayItem**: {propertyDefinition: PropertyDefinition}
 - **PropertyDefinitionType**: "StaticBuiltIn"|"DynamicBuiltIn"|"Custom"
 - **PropertyDefinitionUpdate**: {propertyId: PropertyId, ?name: string, ?description: string, ?isEditable: bool, ?groupId: PropertyGroupId, ?defaultValue: PropertyDefaultValue, ?expressions: [string], ?availability: PropertyAvailabilityUpdate, ?possibleEnumValues: EnumValuesToAdd, ?renameEnumValues: [PropertyEnumValueRename], ?removeEnumValues: [PropertyEnumValueRemoval], ?enumOrder: [string]}
-- **PropertyDetails**: {?possibleEnumValues: PossibleEnumValues, propertyId: PropertyId, propertyType: "StaticBuiltIn"|"DynamicBuiltIn"|"Custom", propertyGroupName: string, propertyName: string, propertyCollectionType: "Undefined"|"Single"|"List"|"SingleChoiceEnumeration"|"MultipleChoiceEnumeration", propertyValueType: "Undefined"|"Integer"|"Real"|"String"|"Boolean"|"Guid", propertyMeasureType: "Undefined"|"Default"|"Length"|"Area"|"Volume"|"Angle", propertyIsEditable: bool, isExpressionBased: bool, ?expressions: [string], ?propertyGroupId: PropertyGroupId, ?propertyDescription: string, ?defaultValueDisplay: string, ?availability: [ClassificationItemIdArrayItem], ?defaultEnumValueIds: [GuidId]}
+- **PropertyDetails**: {?possibleEnumValues: PossibleEnumValues, propertyId: PropertyId, propertyType: PropertyType, propertyGroupName: string, propertyName: string, propertyCollectionType: PropertyCollectionType, propertyValueType: PropertyValueType, propertyMeasureType: PropertyMeasureType, propertyIsEditable: bool, isExpressionBased: bool, ?expressions: [string], ?propertyGroupId: PropertyGroupId, ?propertyDescription: string, ?defaultValueDisplay: string, ?availability: [ClassificationItemIdArrayItem], ?defaultEnumValueIds: [GuidId]}
 - **PropertyEnumValueRemoval**: {enumValueId: GuidId}
 - **PropertyEnumValueRename**: {enumValueId: GuidId, displayValue: string, ?nonLocalizedValue: string}
 - **PropertyGroup**: {name: string, ?description: string}
@@ -915,16 +1209,22 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **PropertyIdOrErrorArray**: [PropertyIdOrError]
 - **PropertyIds**: [PropertyIdArrayItem]
 - **PropertyImportConflictPolicy**: "append"|"replace"|"skip"
+- **PropertyMeasureType**: "Undefined"|"Default"|"Length"|"Area"|"Volume"|"Angle"
+- **PropertyObjectToolDefault**: {elementType: ElementType}
+- **PropertyType**: "StaticBuiltIn"|"DynamicBuiltIn"|"Custom"
 - **PropertyValue**: {value: string}
 - **PropertyValueArrayItem**: {propertyValue: PropertyValue, ?isAvailable: bool}
+- **PropertyValueCheck**: {isValid: bool, ?error: Error}
+- **PropertyValueCheckInput**: {propertyId: PropertyId, propertyValue: PropertyValue}
 - **PropertyValueDetails**: NormalOrUserUndefinedPropertyValue | NotAvailablePropertyValue
 - **PropertyValueErrorItem**: {error: Error, ?isAvailable: bool}
 - **PropertyValueOrErrorItem**: PropertyValueArrayItem | PropertyValueErrorItem
+- **PropertyValueType**: "Undefined"|"Integer"|"Real"|"String"|"Boolean"|"Guid"
 - **PropertyValues**: [PropertyValueOrErrorItem]
 - **PropertyValuesArrayItem**: {propertyValues: PropertyValues}
 - **PropertyValuesOrError**: PropertyValuesArrayItem | ErrorItem
 - **PropertyValuesOrErrorArray**: [PropertyValuesOrError]
-- **RadialDimensionDetails**: {basePoint: Coordinate2D, dimensionLineEnd: Coordinate2D, radius: float, ?ownerElementId: ElementId, ?ownerElementType: ElementType, ?ownerElementInIndex: int, ?ownerElementLine: bool, ?ownerArcCenter: Coordinate2D, ?ownerArcRadius: float, linePen: int, marker: {type: "CrossLine"|"EmptyCircle"|"SlashLine60"|"OpenArrow30"|"ClosedArrow30"|"FullArrow30"|"SlashLine45"|"CrossCircle"|"OpenArrow90"|"ClosedArrow90"|"FullArrow90"|"FullCircle"|"PepitaCircle"|"BandArrow"|"OpenArrow60"|"ClosedArrow60"|"FullArrow60"|"SlashLine75", pen: int, size: float}, textHeight: float, textPen: int, textPosition: "Above"|"In"|"Below"|"Unknown", textDirection: "Horizontal"|"Vertical"|"Radial"|"Unknown", textContent: "Measured"|"Custom", showOrigin: bool, onlyDimensionText: bool}
+- **RadialDimensionDetails**: {basePoint: Coordinate2D, dimensionLineEnd: Coordinate2D, radius: float, ?ownerElementId: ElementId, ?ownerElementType: ElementType, ?ownerElementInIndex: int, ?ownerElementLine: bool, ?ownerArcCenter: Coordinate2D, ?ownerArcRadius: float, linePen: int, marker: DimensionMarker, textHeight: float, textPen: int, textPosition: "Above"|"In"|"Below"|"Unknown", textDirection: "Horizontal"|"Vertical"|"Radial"|"Unknown", textContent: "Measured"|"Custom", showOrigin: bool, onlyDimensionText: bool, prefix: string, textBox: DimensionNote}
 - **RailingBalusterDetails**: {?ownerElementId: RailingComponentOwnerElementId, ?ownerElementType: ElementType, ?symbolId: RailingComponentSymbolId, ?libPart: RailingComponentLibPart, horizontalPosition: RailingHorizontalPosition}
 - **RailingBalusterSetDetails**: {?ownerElementId: RailingComponentOwnerElementId, ?ownerElementType: ElementType, frame: RailingFrame, distribution: RailingDistribution, balusterCount: int}
 - **RailingComponentLibPart**: LibPartDetails
@@ -952,14 +1252,19 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **RailingSegmentDetails**: {elementId: ElementId, height: float, lateralOffset: float, referenceLineLocation: RailingReferenceLineLocation, visible: bool, verticalOffset: float, slantAngle: float, skewAngle: float, relativeSkewingAngle: bool}
 - **RailingVerticalPosition**: {bottomRailIndex: int, topRailIndex: int}
 - **RailingVerticalPositionChange**: {?bottomRailIndex: int, ?topRailIndex: int}
-- **RecreateNotCarriedOver**: {relation: "Label"|"Dimension"|"LevelDimension"|"Group", ?elementId: ElementId}
+- **RebuiltMEPRoutingElement**: {elementId: ElementId, guidMap: [MEPRoutingRebuildGuidMapItem], ?warnings: [string]}
+- **RecreateNotCarriedOver**: {relation: RecreatedElementLostRelation, ?elementId: ElementId}
 - **RecreatedElement**: {oldElementId: ElementId, elementId: ElementId, notCarriedOver: [RecreateNotCarriedOver]}
+- **RecreatedElementLostRelation**: "Label"|"Dimension"|"LevelDimension"|"Group"
 - **RecreatedElementsOrErrors**: [RecreatedElement | ErrorItem]
 - **RegularizedPolygon**: {polygonCoordinates: [Coordinate2D], ?polygonArcs: [PolyArc], holes: Holes2D, ?ancestry: PolygonAncestry}
 - **RegularizedPolygons**: {polygons: [RegularizedPolygon]}
 - **RegularizedPolyline**: {coordinates: [Coordinate2D], arcs: [PolyArc], ?ancestry: PolylineAncestry}
+- **ReindexableAttributeType**: "Fill"|"Line"|"Surface"|"BuildingMaterial"|"ZoneCategory"
 - **RenovationFilterDetails**: {renovationFilterId: GuidId, name: string}
 - **RenovationStatusName**: {status: "Existing"|"New"|"Demolished", name: string}
+- **ReplaceableAttributeType**: "Fill"|"Line"|"Surface"|"BuildingMaterial"|"Profile"|"ZoneCategory"|"Layer"
+- **ResolvedName**: {name: string, status: NameResolutionStatus, found: [NameMatch], closeMatches: [NameMatch]}
 - **RevisionChange**: {id: string, description: string, lastModifiedTime: string, modifiedByUser: string, isIssued: bool, ?firstRevisionIssueId: RevisionIssueId, isArchived: bool, ?customSchemeData: RevisionCustomSchemeData}
 - **RevisionChangeCustomSchemeItem**: {customSchemeKey: string, customSchemeName: string}
 - **RevisionChangesArrayItem**: {revisionChanges: [RevisionChange]}
@@ -967,42 +1272,65 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **RevisionCustomSchemeData**: [RevisionCustomSchemeEntry]
 - **RevisionCustomSchemeEntry**: {customSchemeKey: Guid, customSchemeValue: string}
 - **RevisionIssue**: {revisionIssueId: RevisionIssueId, id: string, description: string, issueTime: string, issuedByUser: string, overrideRevisionIDOfAllIncludedLayouts: bool, createNewRevisionInAllIncludedLayouts: bool, ?markersVisibleSinceIndex: int, isIssued: bool, ?documentRevisions: DocumentRevisionReferences, ?customSchemeData: RevisionCustomSchemeData}
+- **RevisionIssueCustomSchemeItem**: {customSchemeKey: Guid, customSchemeName: string}
+- **RevisionIssueCustomSchemeValue**: {?customSchemeKey: Guid, ?customSchemeName: string, customSchemeValue: string}
 - **RevisionIssueId**: {guid: Guid}
-- **RoofDetails**: {roofClass: "SinglePlane"|"MultiPlane", structureType: RoofStructureType, thickness: float, level: float, zCoordinate: float, ?buildingMaterialId: AttributeId, ?compositeId: AttributeId, ?topMaterial: OverriddenMaterial, ?sideMaterial: OverriddenMaterial, ?bottomMaterial: OverriddenMaterial, ?materialsChained: bool, ?displayOption: DisplayOption, ?viewDepthLimitation: ViewDepthLimitation, ?isAutoOnStoryVisibility: bool, ?visibility: StoryVisibility, ?fillVisibility: StoryVisibility, ?cutBodyType: "Editable"|"ContoursDown"|"PivotLinesDown"|"UpwardsExtrusion"|"DownwardsExtrusion", ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?sectionContourPen: int, ?sectionContourLineTypeId: AttributeId, ?contourPen: int, ?contourLineTypeId: AttributeId, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?floorFill: ShellBaseFloorFill, ?angle: float, ?pivotLine: RoofDetailsPivotLine, ?eavesOverhang: float, ?overhangType: "Offset"|"Manual", ?levels: [RoofDetailsLevel], ?pivotPolygonOutline: [Coordinate2D], ?pivotPolygonArcs: [PolyArc], ?segmentType: "SegmentsByCircle"|"SegmentsByArc", ?segmentsByArc: int, ?segmentsByCircle: int, ?fitSkylightToCurve: bool, polygonOutline: [Coordinate2D], ?polygonArcs: [PolyArc], ?holes: Holes2D, ?edgeSideMaterials: [OverriddenMaterial], ?edgeTrims: [RoofEdgeTrim], ?edgeTypes: [RoofEdgeType], ?pivotEdges: [{levels: [{angle: float, eavesOverhang: float, angleType: "Sloped"|"Gable", ?topMaterialId: AttributeId, ?bottomMaterialId: AttributeId, ?coverFillId: AttributeId}]}]}
+- **RoofContourPolygonUpdate**: {polygonOutline: [Coordinate2D], ?polygonArcs: [PolyArc], ?holes: Holes2D}
+- **RoofCutBodyTypeUpdate**: "ContoursDown"|"PivotLinesDown"
+- **RoofDetails**: {roofClass: "SinglePlane"|"MultiPlane", structureType: RoofStructureType, thickness: float, level: float, zCoordinate: float, ?buildingMaterialId: AttributeId, ?compositeId: AttributeId, ?topMaterial: OverriddenMaterial, ?sideMaterial: OverriddenMaterial, ?bottomMaterial: OverriddenMaterial, ?materialsChained: bool, ?displayOption: DisplayOption, ?viewDepthLimitation: ViewDepthLimitation, ?isAutoOnStoryVisibility: bool, ?visibility: StoryVisibility, ?fillVisibility: StoryVisibility, ?cutBodyType: ShellBaseCutBodyType, ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?sectionContourPen: int, ?sectionContourLineTypeId: AttributeId, ?contourPen: int, ?contourLineTypeId: AttributeId, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?floorFill: ShellBaseFloorFill, ?angle: float, ?pivotLine: RoofDetailsPivotLine, ?eavesOverhang: float, ?overhangType: RoofOverhangType, ?levels: [RoofDetailsLevel], ?pivotPolygonOutline: [Coordinate2D], ?pivotPolygonArcs: [PolyArc], ?segmentType: RoofSegmentType, ?segmentsByArc: int, ?segmentsByCircle: int, ?fitSkylightToCurve: bool, polygonOutline: [Coordinate2D], ?polygonArcs: [PolyArc], ?holes: Holes2D, ?edgeSideMaterials: [OverriddenMaterial], ?edgeTrims: [RoofEdgeTrim], ?edgeTypes: [RoofEdgeType], ?pivotEdges: [RoofPivotEdge]}
 - **RoofDetailsLevel**: {height: float, angle: float}
 - **RoofDetailsPivotLine**: {begin: Coordinate2D, end: Coordinate2D}
-- **RoofEdgeTrim**: {?trimType: "Vertical"|"Perpendicular"|"Horizontal"|"CustomAngle"|"AlignWithCut", ?angle: float}
+- **RoofEdgeTrim**: {?trimType: RoofEdgeTrimType, ?angle: float}
+- **RoofEdgeTrimType**: "Vertical"|"Perpendicular"|"Horizontal"|"CustomAngle"|"AlignWithCut"
 - **RoofEdgeType**: "Undefined"|"Ridge"|"Valley"|"Gable"|"Hip"|"Eaves"|"Peak"|"SideWall"|"EndWall"|"RoofTransitionDome"|"RoofTransitionHollow"
 - **RoofLevel**: any | any
 - **RoofOrShellRelationsOfElement**: {roofOrShellRelations: {connectedRooms: Elements}}
-- **RoofPivotEdgeChange**: {?levels: [{?angle: float, ?eavesOverhang: float, ?angleType: "Sloped"|"Gable", ?topMaterialId: AttributeId, ?bottomMaterialId: AttributeId, ?coverFillId: AttributeId}]}
+- **RoofOverhangType**: "Offset"|"Manual"
+- **RoofPivotEdge**: {levels: [RoofPivotEdgeLevel]}
+- **RoofPivotEdgeAngleType**: "Sloped"|"Gable"
+- **RoofPivotEdgeChange**: {?levels: [RoofPivotEdgeLevelUpdate]}
+- **RoofPivotEdgeLevel**: {angle: float, eavesOverhang: float, angleType: RoofPivotEdgeAngleType, ?topMaterialId: AttributeId, ?bottomMaterialId: AttributeId, ?coverFillId: AttributeId}
+- **RoofPivotEdgeLevelUpdate**: {?angle: float, ?eavesOverhang: float, ?angleType: RoofPivotEdgeAngleType, ?topMaterialId: AttributeId, ?bottomMaterialId: AttributeId, ?coverFillId: AttributeId}
 - **RoofPivotLine**: {begCoordinate: Coordinate2D, endCoordinate: Coordinate2D}
+- **RoofPivotLineUpdate**: {?begCoordinate: Coordinate2D, ?endCoordinate: Coordinate2D, ?begin: Coordinate2D, ?end: Coordinate2D}
 - **RoofQuantities**: {volume: float, volumeConditional: float, grossVolume: float, topSurface: float, bottomSurface: float, edgeSurface: float, topSurfaceConditional: float, bottomSurfaceConditional: float, grossTopSurface: float, grossBottomSurface: float, grossEdgeSurface: float, contourArea: float, perimeter: float, holesSurface: float, holesPerimeter: float, openingsSurface: float, ridgesLength: float, valleysLength: float, hipsLength: float, gablesLength: float, eavesLength: float, peaksLength: float}
+- **RoofSegmentType**: "SegmentsByCircle"|"SegmentsByArc"
 - **RoofStructureType**: "Basic"|"Composite"
+- **ScheduleSummary**: {navigatorItemId: NavigatorItemId, name: string, uiId: string, folderPath: [string]}
 - **ScreenPoint**: {h: int, v: int}
 - **ScreenPointInput**: {h: int, v: int}
+- **ScriptUIShown**: {success: true, uiId: int}
 - **SectionDetails**: {name: string, idStr: string, mainCoordinates: [Coordinate2D], depthCoordinates: [Coordinate2D], ?startCoordinate: Coordinate2D, ?endCoordinate: Coordinate2D, ?depth: float, ?viewDirection: Coordinate2D}
 - **SectionElevationDetails**: {?name: string, ?id: string, ?linePenIndex: int, ?textPenIndex: int, ?lineTypeId: AttributeId, ?sectionLinePenIndex: int, ?sectionFillPenIndex: int, ?sectionFillBackgroundPenIndex: int, ?horizontalRange: "Infinite"|"Limited"|"ZeroDepth", ?verticalRange: "Infinite"|"Limited"|"FitToZoneRange", ?verticalRangeStoryBaseNumber: int, ?relativeToStory: bool, ?verticalRangeMin: float, ?verticalRangeMax: float, ?markerSize: float, ?showMarkerAtBeginning: bool, ?showMarkerAtEnd: bool, ?useElementPens: bool, ?showLineAtBeginning: bool, ?showLineAtMiddle: bool, ?showLineAtEnd: bool, ?textSize: float, ?fontIndex: int, ?effectVectorHatch: bool, ?effectVectorShadow: bool, ?effectSunFrom3D: bool, ?shadowFillId: AttributeId, ?shadowFillPenIndex: int, ?shadowFillBackgroundPenIndex: int, ?limitLineTypeId: AttributeId, ?limitLinePenIndex: int, ?continuous: bool, ?sunAzimuth: float, ?sunAltitude: float, ?useOneModelPen: bool, ?modelPenIndex: int, ?modelUncutSurfaceFillType: "PenColor"|"MaterialColorShaded"|"MaterialColorNonShaded", ?modelUncutSurfaceFillBackgroundPenIndex: int, ?useUncutSurfaceFill: bool, ?transparent: bool, ?markedDistantArea: bool, ?useOneDistantAreaPen: bool, ?distantAreaPenIndex: int, ?distantAreaUncutSurfaceFillBackgroundPenIndex: int, ?useUncutSurfaceFillInDistantArea: bool, ?storyHandleAppearance: "None"|"DisplayOnly"|"All", ?storyHandleLineTypeId: AttributeId, ?storyHandleLinePenIndex: int, ?storyHandleMarkerPenIndex: int, ?storyHandleUseSymbolPens: bool, ?storyHandleLeftMarkerVisible: bool, ?storyHandleRightMarkerVisible: bool, ?storyHandleLineVisible: bool, ?storyHandleLeftMarkerOffset: float, ?storyHandleRightMarkerOffset: float, ?storyHandleMarkerFontIndex: int, ?storyHandleMarkerTextSize: float, ?storyHandleMarkerSize: float, ?boundaryDisplayMode: "UncutContours"|"NoContours"|"OverrideContours", ?boundaryPenIndex: int, ?boundaryLineTypeId: AttributeId, ?showOnStories: "All"|"OneStory"|"InRange"|"PartRange", ?storyToShowOn: int, ?markerShowType: "MiddleMarker"|"WingMarkers", ?intendedPlanConnectivity: "Online"|"Offline"|"Drawing", ?distantAreaShadowFillId: AttributeId, ?distantAreaShadowFillPenIndex: int, ?distantAreaShadowFillBackgroundPenIndex: int, ?distantAreaUncutSurfaceFillType: "PenColor"|"MaterialColorShaded"|"MaterialColorNonShaded", ?currentPlanConnectivity: "Online"|"Offline"|"Drawing", ?isWindowOpened: bool, ?isActive: bool, ?isSourceMarker: bool, ?isInDrawingMode: bool, ?beginMarkerElementId: ElementIdArrayItem, ?middleMarkerElementId: ElementIdArrayItem, ?endMarkerElementId: ElementIdArrayItem}
 - **SectionElevationDetailsOrError**: SectionElevationDetails | ErrorItem
 - **SectionElevationSettableDetails**: {?linePenIndex: int, ?textPenIndex: int, ?lineTypeId: AttributeId, ?sectionLinePenIndex: int, ?sectionFillPenIndex: int, ?sectionFillBackgroundPenIndex: int, ?horizontalRange: "Infinite"|"Limited"|"ZeroDepth", ?verticalRange: "Infinite"|"Limited"|"FitToZoneRange", ?verticalRangeStoryBaseNumber: int, ?relativeToStory: bool, ?verticalRangeMin: float, ?verticalRangeMax: float, ?markerSize: float, ?showMarkerAtBeginning: bool, ?showMarkerAtEnd: bool, ?useElementPens: bool, ?showLineAtBeginning: bool, ?showLineAtMiddle: bool, ?showLineAtEnd: bool, ?textSize: float, ?fontIndex: int, ?effectVectorHatch: bool, ?effectVectorShadow: bool, ?effectSunFrom3D: bool, ?shadowFillId: AttributeId, ?shadowFillPenIndex: int, ?shadowFillBackgroundPenIndex: int, ?limitLineTypeId: AttributeId, ?limitLinePenIndex: int, ?continuous: bool, ?sunAzimuth: float, ?sunAltitude: float, ?useOneModelPen: bool, ?modelPenIndex: int, ?modelUncutSurfaceFillType: "PenColor"|"MaterialColorShaded"|"MaterialColorNonShaded", ?modelUncutSurfaceFillBackgroundPenIndex: int, ?useUncutSurfaceFill: bool, ?transparent: bool, ?markedDistantArea: bool, ?useOneDistantAreaPen: bool, ?distantAreaPenIndex: int, ?distantAreaUncutSurfaceFillBackgroundPenIndex: int, ?useUncutSurfaceFillInDistantArea: bool, ?storyHandleAppearance: "None"|"DisplayOnly"|"All", ?storyHandleLineTypeId: AttributeId, ?storyHandleLinePenIndex: int, ?storyHandleMarkerPenIndex: int, ?storyHandleUseSymbolPens: bool, ?storyHandleLeftMarkerVisible: bool, ?storyHandleRightMarkerVisible: bool, ?storyHandleLineVisible: bool, ?storyHandleLeftMarkerOffset: float, ?storyHandleRightMarkerOffset: float, ?storyHandleMarkerFontIndex: int, ?storyHandleMarkerTextSize: float, ?storyHandleMarkerSize: float, ?boundaryDisplayMode: "UncutContours"|"NoContours"|"OverrideContours", ?boundaryPenIndex: int, ?boundaryLineTypeId: AttributeId, ?showOnStories: "All"|"OneStory"|"InRange"|"PartRange", ?storyToShowOn: int, ?markerShowType: "MiddleMarker"|"WingMarkers", ?intendedPlanConnectivity: "Online"|"Offline"|"Drawing"}
+- **SectionOrElevationDetailsUpdate**: {elementId: ElementId, details: SectionElevationSettableDetails}
 - **SegmentStructureType**: "Basic"|"Profile"
 - **SetGDLParameterArray**: [SetGDLParameterDetails]
 - **SetGDLParameterByIndexDetails**: {index: int, ?index1: int, ?index2: int, value: any}
 - **SetGDLParameterByNameDetails**: {name: string, ?index1: int, ?index2: int, value: any}
 - **SetGDLParameterDetails**: SetGDLParameterByNameDetails | SetGDLParameterByIndexDetails
+- **ShellBaseCutBodyType**: "Editable"|"ContoursDown"|"PivotLinesDown"|"UpwardsExtrusion"|"DownwardsExtrusion"
 - **ShellBaseFloorFill**: {?use: bool, ?foregroundPen: int, ?backgroundPen: int, ?fillId: AttributeId, ?use3DHatching: bool, ?useFillLocBaseLine: bool, ?useSlantedFill: bool, ?orientation: HatchOrientation}
+- **ShellClass**: "Extruded"|"Revolved"|"Ruled"
+- **ShellCutBodyTypeUpdate**: "UpwardsExtrusion"|"DownwardsExtrusion"
 - **ShellCutPolygon**: {coordinates: [Coordinate2D], ?arcs: [PolyArc], ?plane: CoordinateSystem3D, ?depth: float}
-- **ShellDetails**: {shellClass: "Extruded"|"Revolved"|"Ruled", structureType: ShellStructureType, thickness: float, ?isFlipped: bool, ?buildingMaterialId: AttributeId, ?compositeId: AttributeId, ?topMaterial: OverriddenMaterial, ?sideMaterial: OverriddenMaterial, ?bottomMaterial: OverriddenMaterial, ?materialsChained: bool, ?edgeMaterials: ShellEdgeMaterials, ?displayOption: DisplayOption, ?viewDepthLimitation: ViewDepthLimitation, ?isAutoOnStoryVisibility: bool, ?visibility: StoryVisibility, ?fillVisibility: StoryVisibility, ?cutBodyType: "Editable"|"ContoursDown"|"PivotLinesDown"|"UpwardsExtrusion"|"DownwardsExtrusion", ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?sectionContourPen: int, ?sectionContourLineTypeId: AttributeId, ?contourPen: int, ?contourLineTypeId: AttributeId, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?floorFill: ShellBaseFloorFill, ?contour: ShellCutPolygon, ?holes: [ShellCutPolygon], ?basePlane: CoordinateSystem3D, ?profile: ShellProfile, ?axis: CoordinateSystem3D, ?revolutionAngle: float, ?beginAngle: float, ?distortionAngle: float, ?segmentType: "ByCircle"|"ByArc", ?segmentsByCircle: int, ?segmentsByArc: int, ?segmentedSurfaces: bool, ?profilePlane: CoordinateSystem3D, ?secondProfile: ShellProfile, ?secondProfilePlane: CoordinateSystem3D, ?morphingRule: "Paired"|"Smooth", ?extrusionStart: Coordinate3D, ?extrusionVector: Coordinate3D, ?extrusionLength: float, ?shapePlaneTilt: float, ?begPlaneTilt: float, ?endPlaneTilt: float, ?slantAngle: float}
+- **ShellDetails**: {shellClass: ShellClass, structureType: ShellStructureType, thickness: float, ?isFlipped: bool, ?buildingMaterialId: AttributeId, ?compositeId: AttributeId, ?topMaterial: OverriddenMaterial, ?sideMaterial: OverriddenMaterial, ?bottomMaterial: OverriddenMaterial, ?materialsChained: bool, ?edgeMaterials: ShellEdgeMaterials, ?displayOption: DisplayOption, ?viewDepthLimitation: ViewDepthLimitation, ?isAutoOnStoryVisibility: bool, ?visibility: StoryVisibility, ?fillVisibility: StoryVisibility, ?cutBodyType: ShellBaseCutBodyType, ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?sectionContourPen: int, ?sectionContourLineTypeId: AttributeId, ?contourPen: int, ?contourLineTypeId: AttributeId, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?floorFill: ShellBaseFloorFill, ?contour: ShellCutPolygon, ?holes: [ShellCutPolygon], ?basePlane: CoordinateSystem3D, ?profile: ShellProfile, ?axis: CoordinateSystem3D, ?revolutionAngle: float, ?beginAngle: float, ?distortionAngle: float, ?segmentType: ShellSegmentType, ?segmentsByCircle: int, ?segmentsByArc: int, ?segmentedSurfaces: bool, ?profilePlane: CoordinateSystem3D, ?secondProfile: ShellProfile, ?secondProfilePlane: CoordinateSystem3D, ?morphingRule: ShellMorphingRule, ?extrusionStart: Coordinate3D, ?extrusionVector: Coordinate3D, ?extrusionLength: float, ?shapePlaneTilt: float, ?begPlaneTilt: float, ?endPlaneTilt: float, ?slantAngle: float}
 - **ShellEdgeMaterials**: {?begShapeEdge: OverriddenMaterial, ?endShapeEdge: OverriddenMaterial, ?begSideEdge: OverriddenMaterial, ?endSideEdge: OverriddenMaterial}
-- **ShellEdgeTrim**: {trimType: "Vertical"|"Perpendicular"|"Horizontal"|"CustomAngle", ?angle: float}
+- **ShellEdgeTrim**: {trimType: EdgeTrimTypeUpdate, ?angle: float}
+- **ShellMorphingRule**: "Paired"|"Smooth"
 - **ShellProfile**: {coordinates: [Coordinate2D], ?arcs: [PolyArc], ?closed: bool}
 - **ShellQuantities**: {volume: float, volumeConditional: float, grossVolume: float, referenceSurface: float, oppositeSurface: float, edgeSurface: float, referenceSurfaceConditional: float, oppositeSurfaceConditional: float, grossReferenceSurface: float, grossOppositeSurface: float, grossEdgeSurface: float, perimeter: float, holesSurface: float, holesPerimeter: float, floorPlanArea: float}
+- **ShellSegmentType**: "ByCircle"|"ByArc"
 - **ShellStructureType**: "Basic"|"Composite"
 - **SkippedLibraryPart**: {?index: int, ?code: int}
-- **SkylightDetails**: {libPart: LibPartDetails, ?ownerElementId: ElementId, ?ownerElementType: ElementType, anchorPosition: Coordinate2D, ?anchorPoint: "BottomCenter"|"BottomLeft"|"BottomRight"|"TopCenter"|"TopLeft"|"TopRight", ?fixMode: "Horizontal"|"Vertical", anchorLevel: float, width: float, height: float, azimuthAngle: float, elevationAngle: float, ?reflected: bool, ?displayOption: DisplayOption, ?pen: int, ?lineTypeId: AttributeId, ?cutLineTypeId: AttributeId, ?sectionFillId: AttributeId, ?sectionFillPen: int, ?sectionFillBackgroundPen: int, ?sectionContourPen: int, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?belowViewLinePen: int, ?belowViewLineTypeId: AttributeId, ?surfaceId: AttributeId, ?useObjectPens: bool, ?useObjectLineTypes: bool, ?useObjectMaterials: bool, ?useObjectSectionAttributes: bool}
+- **SkylightAnchorPoint**: "BottomCenter"|"BottomLeft"|"BottomRight"|"TopCenter"|"TopLeft"|"TopRight"
+- **SkylightDetails**: {libPart: LibPartDetails, ?ownerElementId: ElementId, ?ownerElementType: ElementType, anchorPosition: Coordinate2D, ?anchorPoint: SkylightAnchorPoint, ?fixMode: SkylightFixMode, anchorLevel: float, width: float, height: float, azimuthAngle: float, elevationAngle: float, ?reflected: bool, ?displayOption: DisplayOption, ?pen: int, ?lineTypeId: AttributeId, ?cutLineTypeId: AttributeId, ?sectionFillId: AttributeId, ?sectionFillPen: int, ?sectionFillBackgroundPen: int, ?sectionContourPen: int, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?belowViewLinePen: int, ?belowViewLineTypeId: AttributeId, ?surfaceId: AttributeId, ?useObjectPens: bool, ?useObjectLineTypes: bool, ?useObjectMaterials: bool, ?useObjectSectionAttributes: bool}
+- **SkylightFixMode**: "Horizontal"|"Vertical"
 - **SkylightHolePolygon**: {polygonOutline: [Coordinate2D], holes: Holes2D}
 - **SlabDetails**: {thickness: float, level: float, offsetFromTop: float, zCoordinate: float, polygonOutline: [Coordinate2D], ?polygonArcs: [PolyArc], holes: Holes2D, ?edgeSideMaterials: [OverriddenMaterial], ?edgeTrims: [SlabEdgeTrim], ?structureType: SlabStructureType, ?buildingMaterialId: AttributeId, ?compositeId: AttributeId, ?referencePlaneLocation: SlabReferencePlaneLocation, ?topMaterial: OverriddenMaterial, ?sideMaterial: OverriddenMaterial, ?bottomMaterial: OverriddenMaterial, ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?floorFill: FloorFill, ?materialsChained: bool, ?contourPen: int, ?contourLineTypeId: AttributeId, ?sectionContourPen: int, ?sectionContourLineTypeId: AttributeId, ?hiddenContourLinePen: int, ?hiddenContourLineTypeId: AttributeId, ?isAutoOnStoryVisibility: bool, ?visibility: StoryVisibility, ?fillVisibility: StoryVisibility, ?linkToSettings: LinkToSettings}
-- **SlabEdgeTrim**: {?trimType: "Vertical"|"Perpendicular"|"Horizontal"|"CustomAngle"|"AlignWithCut", ?angle: float}
+- **SlabEdgeTrim**: {?trimType: SlabEdgeTrimType, ?angle: float}
+- **SlabEdgeTrimType**: "Vertical"|"Perpendicular"|"Horizontal"|"CustomAngle"|"AlignWithCut"
 - **SlabQuantities**: {volume: float, volumeConditional: float, grossVolume: float, topSurface: float, bottomSurface: float, edgeSurface: float, topSurfaceConditional: float, bottomSurfaceConditional: float, grossTopSurface: float, grossBottomSurface: float, grossEdgeSurface: float, perimeter: float, holesSurface: float, holesPerimeter: float}
 - **SlabReferencePlaneLocation**: "Top"|"CoreTop"|"CoreBottom"|"Bottom"
 - **SlabStructureType**: "Basic"|"Composite"
@@ -1012,52 +1340,99 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **SolidLinkFlags**: {inheritOperatorAttributes: bool, skipPolygonHoles: bool}
 - **SolidLinkReference**: {targetId: ElementId, operatorId: ElementId}
 - **SolidLinksOfElement**: {solidLinksWithTheGivenTarget: [{operatorId: ElementId, operation: SolidOperationType, linkFlags: SolidLinkFlags, ?linkTime: string}], solidLinksWithTheGivenOperator: [{targetId: ElementId, operation: SolidOperationType, linkFlags: SolidLinkFlags, ?linkTime: string}]}
+- **SolidOperationResult**: {elements: Elements}
 - **SolidOperationType**: "Subtraction"|"SubtractionUpwards"|"SubtractionDownwards"|"Intersection"|"Addition"
 - **SpecialFolderPath**: {path: string}
 - **SpecialFolderPathOrError**: SpecialFolderPath | ErrorItem
 - **SpecialFolderPathsOrErrors**: [SpecialFolderPathOrError]
 - **SpecialFolderType**: "ApplicationPrefs"|"GraphisoftPrefs"|"GraphisoftHome"|"Cache"|"Data"|"UserDocuments"|"Temporary"|"Application"|"Defaults"|"WebObjects"|"Templates"|"Help"|"EmbeddedProjectLibrary"|"EmbeddedProjectLibraryHotlink"|"ProjectPreviews"
 - **SplineDetails**: {coordinates: [Coordinate2D], closed: bool, ?roomSeparator: bool, ?linePenIndex: int, ?lineTypeId: AttributeId, ?startArrow: LineArrowhead, ?endArrow: LineArrowhead, ?linkedArrowAttributes: LinkedArrowAttributes, zCoordinate: float}
+- **SplineDistanceInput**: {elementId: ElementId, segmentIndex: int, coordinates: [Coordinate2D]}
+- **SplineMaxDistance**: {maxDistance: float}
 - **SplineSettings**: {?roomSeparator: bool, ?linePenIndex: int, ?lineTypeId: AttributeId, ?startArrow: LineArrowhead, ?endArrow: LineArrowhead, ?linkedArrowAttributes: LinkedArrowAttributes}
-- **StairBaseLineEdge**: {segmentType: "Flight"|"Landing"|"DividedLanding"}
-- **StairBaseLineVertex**: {turnType: "None"|"Landing"|"Winder"|"DividedLanding", ?minLandingStartEdgeOffset: float, ?minLandingEndEdgeOffset: float}
+- **SplitElementParts**: {elements: Elements}
+- **StairBaseLineEdge**: {segmentType: StairBaselineSegmentType}
+- **StairBaseLineVertex**: {turnType: "None"|"Landing"|"Winder"|"DividedLanding", ?minLandingStartEdgeOffset: float, ?minLandingEndEdgeOffset: float, ?winderStepNumBackward: int, ?winderStepNumForward: int, ?numOfWindersType: StairWinderNumType, ?winderType: StairWinderType, ?innerWidthOffsetType: StairInnerWidthOffsetType, ?dividedLandingNumOfWindersType: StairDividedLandingWinderNumType, ?dividedLandingFixedNumOfSteps: int}
 - **StairBaselineData**: {baseLinePoints: [Coordinate2D], ?baseLineArcs: [PolyArc], zCoordinate: float, ?floorIndex: int, ?totalHeight: float, ?flightWidth: float, ?stepNum: int, ?riserHeight: float, ?treadDepth: float, ?finishVisible: bool}
+- **StairBaselineEdgeDetails**: {segmentType: StairBaselineSegmentTypeOrUnknown}
+- **StairBaselinePositionOrUnknown**: "Left"|"Right"|"Center"|"Auto"|"Unknown"
+- **StairBaselineSegmentType**: "Flight"|"Landing"|"DividedLanding"
+- **StairBaselineSegmentTypeOrUnknown**: "Flight"|"Landing"|"DividedLanding"|"Unknown"
 - **StairBaselineSolution**: {solution: StairBaselineSolutionState, baseLinePoints: [Coordinate2D], ?baseLineArcs: [PolyArc], totalHeight: float, flightWidth: float, stepNum: int, riserHeight: float, treadDepth: float, rules: StairRules}
 - **StairBaselineSolutionState**: "Correct"|"Solved"|"NotSolved"
-- **StairBoundary**: {isCustom: bool, points: [Coordinate2D], arcs: [PolyArc], edges: [{visible: bool}]}
-- **StairDetails**: {stepNum: int, riserHeight: float, ?treadDepth: float, flightWidth: float, totalHeight: float, topOffset: float, treadDepthLocked: bool, totalHeightLocked: bool, rules: StairRules, ?extraTopTread: bool, ?extraBottomTread: bool, ?walkingLinePosition: "Left"|"Right"|"Center"|"Auto", ?walkingLineOffset: float, ?walkingLineSymbolPosition: "Auto"|"Center"|"Custom", ?numberingType: "Treads"|"Risers", ?uniformFinish: bool, ?uniformMonolithAttributes: bool, ?uniformDrainings: bool, ?treads: [StairTreadPartSettings], ?risers: [StairRiserPartSettings], ?headroom: StairHeadroom, level: float, zCoordinate: float, finishVisible: bool, baseLinePoints: [Coordinate2D], ?baseLineArcs: [PolyArc], ?baseLineEdges: [{segmentType: "Flight"|"Landing"|"DividedLanding"|"Unknown"}], ?baseLineVertices: [{turnType: "None"|"Landing"|"Winder"|"DividedLanding"|"Unknown", landingStartEdgeOffset: float, landingEndEdgeOffset: float, minLandingStartEdgeOffset: float, minLandingEndEdgeOffset: float}], ?basePlane: CoordinateSystem3D, ?isMirrored: bool, ?baselinePosition: "Left"|"Right"|"Center"|"Auto"|"Unknown", ?baselineOffset: float, ?inputDirection: "Upward"|"Inverse", ?leftBoundary: StairBoundary, ?rightBoundary: StairBoundary, ?walkingLine: StairPolyline, ?customWalkingLine: StairPolyline, ?centerWalkingLine: StairPolyline, ?linkToSettings: LinkToSettings, ?uniformLeftRightSideSupports: {run: bool, landing: bool}, ?stairDisplayType: "Custom"|"ByModelViewOptions"|"Unknown", ?floorPlanLayout: StairLayout, ?reflectedCeilingPlanLayout: StairLayout, ?structureVisibility: bool, ?structureSymbols: [{structureType: "UnderStructure"|"Stringer"|"Unknown", view: StairSymbolView, ?visibleLineTypeId: AttributeId, visibleLinePen: int, ?hiddenLineTypeId: AttributeId, hiddenLinePen: int, ?visibleFillId: AttributeId, visibleFillPen: int, visibleFillBackgroundPen: int, ?hiddenFillId: AttributeId, hiddenFillPen: int, hiddenFillBackgroundPen: int}], ?monolithStructureSymbols: [{view: StairSymbolView, part: StairSymbolPart, ?goingLineTypeId: AttributeId, goingLinePen: int, ?goingNosingLineTypeId: AttributeId, goingNosingLinePen: int, ?connectionLineTypeId: AttributeId, connectionLinePen: int, ?connectionDetailLineTypeId: AttributeId, connectionDetailLinePen: int, ?drainingFillId: AttributeId, drainingFillPen: int, drainingFillBackgroundPen: int, ?contourLineTypeId: AttributeId, contourLinePen: int}], ?structureVisibilityOnStories: [{view: StairSymbolView, uniformSymbolRepresentationEnabled: bool, stories: [{relevantStories: "AllStories"|"BelowRelevant"|"BottomRelevant"|"MiddleRelevant"|"TopRelevant"|"AboveRelevant"|"Unknown", structures: [{part: StairSymbolPart, structure: "Beam"|"Cantilevered"|"Stringer"|"Monolith"|"Unknown", visible: bool}], fills: [{part: StairSymbolPart, structureType: "UnderStructure"|"Stringer"|"Unknown", visible: bool}], monolithParts: [{part: StairSymbolPart, connectionVisible: bool, drainingVisible: bool, landingLineVisible: bool, structureGoingVisible: bool, structureGoingNosingVisible: bool}]}]}], ?structures: [StairStructureDetails]}
+- **StairBaselineTurnTypeOrUnknown**: "None"|"Landing"|"Winder"|"DividedLanding"|"Unknown"
+- **StairBaselineVertexDetails**: {turnType: StairBaselineTurnTypeOrUnknown, landingStartEdgeOffset: float, landingEndEdgeOffset: float, minLandingStartEdgeOffset: float, minLandingEndEdgeOffset: float, ?winderStepNumBackward: int, ?winderStepNumForward: int, ?numOfWindersType: StairWinderNumType, ?winderType: StairWinderType, ?innerWidthOffsetType: StairInnerWidthOffsetType, ?dividedLandingNumOfWindersType: StairDividedLandingWinderNumType, ?dividedLandingFixedNumOfSteps: int}
+- **StairBoundary**: {isCustom: bool, points: [Coordinate2D], arcs: [PolyArc], edges: [StairBoundaryEdge]}
+- **StairBoundaryEdge**: {visible: bool}
+- **StairBreakLineAngleType**: "AngleToVertical"|"AngleToHorizontal"|"NumberOfGoings"|"Unknown"
+- **StairBreakLineAngleTypeInput**: "AngleToVertical"|"AngleToHorizontal"|"NumberOfGoings"
+- **StairBreakLinePositionType**: "FloorPlanCutPlaneHeight"|"CustomHeight"|"AtNthRiser"|"Unknown"
+- **StairBreakLinePositionTypeInput**: "FloorPlanCutPlaneHeight"|"CustomHeight"|"AtNthRiser"
+- **StairDetails**: {stepNum: int, riserHeight: float, ?treadDepth: float, flightWidth: float, totalHeight: float, topOffset: float, treadDepthLocked: bool, totalHeightLocked: bool, rules: StairRules, ?extraTopTread: bool, ?extraBottomTread: bool, ?walkingLinePosition: "Left"|"Right"|"Center"|"Auto", ?walkingLineOffset: float, ?walkingLineSymbolPosition: StairWalkingLineSymbolPosition, ?numberingType: "Treads"|"Risers", ?uniformFinish: bool, ?uniformMonolithAttributes: bool, ?uniformDrainings: bool, ?treads: [StairTreadPartSettings], ?risers: [StairRiserPartSettings], ?headroom: StairHeadroom, level: float, zCoordinate: float, finishVisible: bool, baseLinePoints: [Coordinate2D], ?baseLineArcs: [PolyArc], ?baseLineEdges: [StairBaselineEdgeDetails], ?baseLineVertices: [StairBaselineVertexDetails], ?basePlane: CoordinateSystem3D, ?isMirrored: bool, ?baselinePosition: StairBaselinePositionOrUnknown, ?baselineOffset: float, ?inputDirection: "Upward"|"Inverse", ?leftBoundary: StairBoundary, ?rightBoundary: StairBoundary, ?walkingLine: StairPolyline, ?customWalkingLine: StairPolyline, ?centerWalkingLine: StairPolyline, ?linkToSettings: LinkToSettings, ?uniformLeftRightSideSupports: StairUniformSideSupports, ?stairDisplayType: StairDisplayType, ?floorPlanLayout: StairLayout, ?reflectedCeilingPlanLayout: StairLayout, ?structureVisibility: bool, ?structureSymbols: [{structureType: StairStructureSymbolType, view: StairSymbolView, ?visibleLineTypeId: AttributeId, visibleLinePen: int, ?hiddenLineTypeId: AttributeId, hiddenLinePen: int, ?visibleFillId: AttributeId, visibleFillPen: int, visibleFillBackgroundPen: int, ?hiddenFillId: AttributeId, hiddenFillPen: int, hiddenFillBackgroundPen: int}], ?monolithStructureSymbols: [{view: StairSymbolView, part: StairSymbolPart, ?goingLineTypeId: AttributeId, goingLinePen: int, ?goingNosingLineTypeId: AttributeId, goingNosingLinePen: int, ?connectionLineTypeId: AttributeId, connectionLinePen: int, ?connectionDetailLineTypeId: AttributeId, connectionDetailLinePen: int, ?drainingFillId: AttributeId, drainingFillPen: int, drainingFillBackgroundPen: int, ?contourLineTypeId: AttributeId, contourLinePen: int}], ?structureVisibilityOnStories: [{view: StairSymbolView, uniformSymbolRepresentationEnabled: bool, stories: [{relevantStories: "AllStories"|"BelowRelevant"|"BottomRelevant"|"MiddleRelevant"|"TopRelevant"|"AboveRelevant"|"Unknown", structures: [StairStoryStructureVisibility], fills: [{part: StairSymbolPart, structureType: "UnderStructure"|"Stringer"|"Unknown", visible: bool}], monolithParts: [{part: StairSymbolPart, connectionVisible: bool, drainingVisible: bool, landingLineVisible: bool, structureGoingVisible: bool, structureGoingNosingVisible: bool}]}]}], ?structures: [StairStructureDetails]}
+- **StairDisplayType**: "Custom"|"ByModelViewOptions"|"Unknown"
+- **StairDividedLandingWinderNumType**: "Maximum"|"Optimal"|"Fixed"|"Uniform"
+- **StairDrainingSide**: "Left"|"Right"
+- **StairDrainingSurfaceType**: "Stepped"|"Smooth"
 - **StairGridType**: "NotRelevant"|"WithSingleBreaklineFull"|"NoBreaklineFull"|"BelowBreakline"|"AboveBreakline"|"MiddleBreakline"|"MiddleBreaklineFull"|"NoBreakMarkHidden"|"AboveBreakMarkHidden"|"BelowBreakMarkHidden"|"Multistory2DAllVisible"|"Multistory2DHiddenVisible"|"Multistory2DNoneVisibleHidden"|"WithBreakMarkAllVisible"|"WithBreakMarkHiddenVisible"|"Unknown"
-- **StairHeadroom**: {?method: "RightAngleToSlope"|"VerticallyToSlope"|"Unknown", ?height: float, ?leftOffset: float, ?rightOffset: float}
-- **StairLayout**: {visibility: StoryVisibility, isAutoOnStoryVisibility: bool, storyVisibility: "HomeStoryOnly"|"HomeAndOneStoryUp"|"HomeAndOneStoryDown"|"HomeAndOneStoryUpAndDown"|"OneStoryUp"|"OneStoryDown"|"AllStories"|"AllRelevantStories"|"AllRelevantAndOneStoryUp"|"AllRelevantAndOneStoryDown"|"Unknown", gridTypeAbove: StairGridType, gridTypeTop: StairGridType, gridTypeMiddle: StairGridType, gridTypeBottom: StairGridType, gridTypeBelow: StairGridType, showWalkingLine: bool, showNumbering: bool, showUpDownText: bool, showDescription: bool, showStructure: bool, breakLineAngleType: "AngleToVertical"|"AngleToHorizontal"|"NumberOfGoings"|"Unknown", breakLineAngle: float, breakLineAngleNumberOfGoings: int, breakLineDistance: float, breakLinePositionType: "FloorPlanCutPlaneHeight"|"CustomHeight"|"AtNthRiser"|"Unknown", upperBreakLineCustomPosition: float, lowerBreakLineCustomPosition: float, upperBreakLineNthRiserPosition: int, lowerBreakLineNthRiserPosition: int, overrideLineType: bool, ?lineTypeId: AttributeId, overridePen: bool, pen: int, overrideSymbolFill: bool, ?symbolFillId: AttributeId, symbolFillPen: int, symbolFillBackgroundPen: int}
-- **StairLayoutSettings**: {?storyVisibility: "HomeStoryOnly"|"HomeAndOneStoryUp"|"HomeAndOneStoryDown"|"HomeAndOneStoryUpAndDown"|"OneStoryUp"|"OneStoryDown"|"AllStories"|"AllRelevantStories"|"AllRelevantAndOneStoryUp"|"AllRelevantAndOneStoryDown", ?showWalkingLine: bool, ?showNumbering: bool, ?showUpDownText: bool, ?showDescription: bool, ?showStructure: bool, ?gridTypeAbove: StairGridType, ?gridTypeTop: StairGridType, ?gridTypeMiddle: StairGridType, ?gridTypeBottom: StairGridType, ?gridTypeBelow: StairGridType, ?breakLineAngleType: "AngleToVertical"|"AngleToHorizontal"|"NumberOfGoings", ?breakLineAngle: float, ?breakLineAngleNumberOfGoings: int, ?breakLineDistance: float, ?breakLinePositionType: "FloorPlanCutPlaneHeight"|"CustomHeight"|"AtNthRiser", ?upperBreakLineCustomPosition: float, ?lowerBreakLineCustomPosition: float, ?upperBreakLineNthRiserPosition: int, ?lowerBreakLineNthRiserPosition: int, ?overrideLineType: bool, ?lineTypeId: AttributeId, ?overridePen: bool, ?pen: int, ?overrideSymbolFill: bool, ?symbolFillId: AttributeId, ?symbolFillPen: int, ?symbolFillBackgroundPen: int}
+- **StairHeadroom**: {?method: StairHeadroomMethod, ?height: float, ?leftOffset: float, ?rightOffset: float}
+- **StairHeadroomMethod**: "RightAngleToSlope"|"VerticallyToSlope"|"Unknown"
+- **StairInnerWidthOffsetType**: "Minimum"|"Fixed"
+- **StairLayout**: {visibility: StoryVisibility, isAutoOnStoryVisibility: bool, storyVisibility: StairStoryVisibility, gridTypeAbove: StairGridType, gridTypeTop: StairGridType, gridTypeMiddle: StairGridType, gridTypeBottom: StairGridType, gridTypeBelow: StairGridType, showWalkingLine: bool, showNumbering: bool, showUpDownText: bool, showDescription: bool, showStructure: bool, breakLineAngleType: StairBreakLineAngleType, breakLineAngle: float, breakLineAngleNumberOfGoings: int, breakLineDistance: float, breakLinePositionType: StairBreakLinePositionType, upperBreakLineCustomPosition: float, lowerBreakLineCustomPosition: float, upperBreakLineNthRiserPosition: int, lowerBreakLineNthRiserPosition: int, overrideLineType: bool, ?lineTypeId: AttributeId, overridePen: bool, pen: int, overrideSymbolFill: bool, ?symbolFillId: AttributeId, symbolFillPen: int, symbolFillBackgroundPen: int}
+- **StairLayoutSettings**: {?storyVisibility: StairStoryVisibilityInput, ?showWalkingLine: bool, ?showNumbering: bool, ?showUpDownText: bool, ?showDescription: bool, ?showStructure: bool, ?gridTypeAbove: StairGridType, ?gridTypeTop: StairGridType, ?gridTypeMiddle: StairGridType, ?gridTypeBottom: StairGridType, ?gridTypeBelow: StairGridType, ?breakLineAngleType: StairBreakLineAngleTypeInput, ?breakLineAngle: float, ?breakLineAngleNumberOfGoings: int, ?breakLineDistance: float, ?breakLinePositionType: StairBreakLinePositionTypeInput, ?upperBreakLineCustomPosition: float, ?lowerBreakLineCustomPosition: float, ?upperBreakLineNthRiserPosition: int, ?lowerBreakLineNthRiserPosition: int, ?overrideLineType: bool, ?lineTypeId: AttributeId, ?overridePen: bool, ?pen: int, ?overrideSymbolFill: bool, ?symbolFillId: AttributeId, ?symbolFillPen: int, ?symbolFillBackgroundPen: int}
+- **StairLineStructureType**: "Beam"|"Cantilevered"|"Stringer"|"Monolith"
+- **StairMonolithPartVisibility**: {part: StairSymbolPart, ?connectionVisible: bool, ?drainingVisible: bool, ?landingLineVisible: bool, ?structureGoingVisible: bool, ?structureGoingNosingVisible: bool}
 - **StairMonolithStructure**: {thinning: bool, monolithThickness: float, bottomOversize: float, ?buildingMaterialId: AttributeId, ?sideFillId: AttributeId, materialsChained: bool, topMaterial: OverriddenMaterial, leftMaterial: OverriddenMaterial, rightMaterial: OverriddenMaterial, bottomMaterial: OverriddenMaterial, ?surfaceMaterialId: AttributeId, ?cutLineTypeId: AttributeId, cutLinePen: int, ?lineTypeId: AttributeId, pen: int, cutFillPen: OverriddenPen, cutFillBackgroundPen: OverriddenPen, uniformDrainings: bool, drainings: [StairStructureDraining]}
 - **StairMonolithStructureSettings**: {?thinning: bool, ?monolithThickness: float, ?bottomOversize: float, ?buildingMaterialId: AttributeId, ?sideFillId: AttributeId, ?materialsChained: bool, ?topMaterial: OverriddenMaterial, ?leftMaterial: OverriddenMaterial, ?rightMaterial: OverriddenMaterial, ?bottomMaterial: OverriddenMaterial, ?surfaceMaterialId: AttributeId, ?cutLineTypeId: AttributeId, ?cutLinePen: int, ?lineTypeId: AttributeId, ?pen: int, ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?uniformDrainings: bool, ?drainings: [StairStructureDrainingSettings]}
 - **StairMonolithStructureSymbolSettings**: {view: StairSymbolView, part: StairSymbolPart, ?goingLineTypeId: AttributeId, ?goingLinePen: int, ?goingNosingLineTypeId: AttributeId, ?goingNosingLinePen: int, ?connectionLineTypeId: AttributeId, ?connectionLinePen: int, ?connectionDetailLineTypeId: AttributeId, ?connectionDetailLinePen: int, ?drainingFillId: AttributeId, ?drainingFillPen: int, ?drainingFillBackgroundPen: int, ?contourLineTypeId: AttributeId, ?contourLinePen: int}
 - **StairOutlineNotWritable**: object
 - **StairPolyline**: {points: [Coordinate2D], arcs: [PolyArc]}
 - **StairQuantities**: {area: float, volume: float, height: float, walkingLineLength: float, gradient: float, numberOfRisers: int, numberOfTreads: int}
-- **StairRiserDetails**: {role: "Run"|"Landing", visible: bool, riserPosition: "OnTread"|"BehindTread", crossSection: "Simple"|"Slanted", angle: float, offset: float, thickness: float, stairId: ElementId}
+- **StairRiserDetails**: {role: "Run"|"Landing", visible: bool, riserPosition: StairRiserPosition, crossSection: "Simple"|"Slanted", angle: float, offset: float, thickness: float, stairId: ElementId}
 - **StairRiserPartSettings**: {role: "Run"|"Landing", ?visible: bool, ?thickness: float, ?offset: float, ?crossSection: "Simple"|"Slanted", ?angle: float, ?position: "OnTread"|"BehindTread"}
+- **StairRiserPosition**: "OnTread"|"BehindTread"
 - **StairRules**: {?riserHeightMinValue: float, ?riserHeightMinApplied: bool, ?riserHeightMaxValue: float, ?riserHeightMaxApplied: bool, ?treadDepthMinValue: float, ?treadDepthMinApplied: bool, ?treadDepthMaxValue: float, ?treadDepthMaxApplied: bool, ?ruleMinValue: float, ?ruleMinApplied: bool, ?ruleMaxValue: float, ?ruleMaxApplied: bool, ?riserPlusGoingMinValue: float, ?riserPlusGoingMinApplied: bool, ?riserPlusGoingMaxValue: float, ?riserPlusGoingMaxApplied: bool, ?riserGoingRatioMinValue: float, ?riserGoingRatioMinApplied: bool, ?riserGoingRatioMaxValue: float, ?riserGoingRatioMaxApplied: bool, ?stairPitchMinValue: float, ?stairPitchMinApplied: bool, ?stairPitchMaxValue: float, ?stairPitchMaxApplied: bool, ?landingLengthMinValue: float, ?landingLengthMinApplied: bool, ?walkingLineOffsetMinValue: float, ?walkingLineOffsetMinApplied: bool, ?winderTurnOffsetMinValue: float, ?winderTurnOffsetMinApplied: bool}
-- **StairSideStructure**: {width: float, heightAboveTread: float, heightMeasure: "Perpendicular"|"Vertical"}
-- **StairSideStructureSettings**: {?width: float, ?heightAboveTread: float, ?heightMeasure: "Perpendicular"|"Vertical"}
-- **StairStructureDetails**: {role: "Run"|"Landing"|"Unknown", side: "LeftSide"|"RightSide"|"UnderSide"|"Unknown", visible: bool, structureType: "Side"|"Monolith"|"BeamSupport"|"CantileveredSupport"|"Unknown", bottomType: "Stepped"|"Flat"|"Smooth"|"Unknown", thickness: float, horizontalThickness: float, ?monolith: StairMonolithStructure, ?sideStair: StairSideStructure}
-- **StairStructureDraining**: {side: "Left"|"Right", enabled: bool, width: float, offset: float, horizontalDepth: float, verticalDepth: float, material: OverriddenMaterial, surfaceType: "Stepped"|"Smooth"}
-- **StairStructureDrainingSettings**: {side: "Left"|"Right", ?enabled: bool, ?width: float, ?offset: float, ?horizontalDepth: float, ?verticalDepth: float, ?material: OverriddenMaterial, ?surfaceType: "Stepped"|"Smooth"}
-- **StairStructureSymbolSettings**: {structureType: "UnderStructure"|"Stringer", view: StairSymbolView, ?visibleLineTypeId: AttributeId, ?visibleLinePen: int, ?hiddenLineTypeId: AttributeId, ?hiddenLinePen: int, ?visibleFillId: AttributeId, ?visibleFillPen: int, ?visibleFillBackgroundPen: int, ?hiddenFillId: AttributeId, ?hiddenFillPen: int, ?hiddenFillBackgroundPen: int}
-- **StairStructureVisibilitySettings**: {view: StairSymbolView, ?uniformSymbolRepresentationEnabled: bool, ?stories: [{relevantStories: "AllStories"|"BelowRelevant"|"BottomRelevant"|"MiddleRelevant"|"TopRelevant"|"AboveRelevant", ?structures: [{part: StairSymbolPart, structure: "Beam"|"Cantilevered"|"Stringer"|"Monolith", visible: bool}], ?fills: [{part: StairSymbolPart, structureType: "UnderStructure"|"Stringer", visible: bool}], ?monolithParts: [{part: StairSymbolPart, ?connectionVisible: bool, ?drainingVisible: bool, ?landingLineVisible: bool, ?structureGoingVisible: bool, ?structureGoingNosingVisible: bool}]}]}
+- **StairSideStructure**: {width: float, heightAboveTread: float, heightMeasure: StairSideStructureHeightMeasure}
+- **StairSideStructureHeightMeasure**: "Perpendicular"|"Vertical"
+- **StairSideStructureSettings**: {?width: float, ?heightAboveTread: float, ?heightMeasure: StairSideStructureHeightMeasure}
+- **StairStoryStructureType**: "Beam"|"Cantilevered"|"Stringer"|"Monolith"|"Unknown"
+- **StairStoryStructureVisibility**: {part: StairSymbolPart, structure: StairStoryStructureType, visible: bool}
+- **StairStoryVisibility**: "HomeStoryOnly"|"HomeAndOneStoryUp"|"HomeAndOneStoryDown"|"HomeAndOneStoryUpAndDown"|"OneStoryUp"|"OneStoryDown"|"AllStories"|"AllRelevantStories"|"AllRelevantAndOneStoryUp"|"AllRelevantAndOneStoryDown"|"Unknown"
+- **StairStoryVisibilityInput**: "HomeStoryOnly"|"HomeAndOneStoryUp"|"HomeAndOneStoryDown"|"HomeAndOneStoryUpAndDown"|"OneStoryUp"|"OneStoryDown"|"AllStories"|"AllRelevantStories"|"AllRelevantAndOneStoryUp"|"AllRelevantAndOneStoryDown"
+- **StairStoryVisibilitySettings**: {relevantStories: StairVisibilityStoryRange, ?structures: [StairStructureLineVisibility], ?fills: [StairStructureFillVisibility], ?monolithParts: [StairMonolithPartVisibility]}
+- **StairStructureBottomTypeOrUnknown**: "Stepped"|"Flat"|"Smooth"|"Unknown"
+- **StairStructureDetails**: {role: StairStructureRoleOrUnknown, side: StairStructureSideOrUnknown, visible: bool, structureType: StairStructureTypeOrUnknown, bottomType: StairStructureBottomTypeOrUnknown, thickness: float, horizontalThickness: float, ?monolith: StairMonolithStructure, ?sideStair: StairSideStructure}
+- **StairStructureDraining**: {side: StairDrainingSide, enabled: bool, width: float, offset: float, horizontalDepth: float, verticalDepth: float, material: OverriddenMaterial, surfaceType: StairDrainingSurfaceType}
+- **StairStructureDrainingSettings**: {side: StairDrainingSide, ?enabled: bool, ?width: float, ?offset: float, ?horizontalDepth: float, ?verticalDepth: float, ?material: OverriddenMaterial, ?surfaceType: StairDrainingSurfaceType}
+- **StairStructureFillVisibility**: {part: StairSymbolPart, structureType: StairSymbolStructureType, visible: bool}
+- **StairStructureLineVisibility**: {part: StairSymbolPart, structure: StairLineStructureType, visible: bool}
+- **StairStructureRoleOrUnknown**: "Run"|"Landing"|"Unknown"
+- **StairStructureSideOrUnknown**: "LeftSide"|"RightSide"|"UnderSide"|"Unknown"
+- **StairStructureSymbolSettings**: {structureType: StairSymbolStructureType, view: StairSymbolView, ?visibleLineTypeId: AttributeId, ?visibleLinePen: int, ?hiddenLineTypeId: AttributeId, ?hiddenLinePen: int, ?visibleFillId: AttributeId, ?visibleFillPen: int, ?visibleFillBackgroundPen: int, ?hiddenFillId: AttributeId, ?hiddenFillPen: int, ?hiddenFillBackgroundPen: int}
+- **StairStructureSymbolType**: "UnderStructure"|"Stringer"|"Unknown"
+- **StairStructureTypeOrUnknown**: "Side"|"Monolith"|"BeamSupport"|"CantileveredSupport"|"Unknown"
+- **StairStructureVisibilitySettings**: {view: StairSymbolView, ?uniformSymbolRepresentationEnabled: bool, ?stories: [StairStoryVisibilitySettings]}
 - **StairSymbolPart**: "Visible"|"Hidden"|"Unknown"
+- **StairSymbolStructureType**: "UnderStructure"|"Stringer"
 - **StairSymbolView**: "FloorPlan"|"CeilingPlan"|"Unknown"
 - **StairTreadDetails**: {role: "Run"|"Landing", visible: bool, isCustom: bool, nosingType: "ByValue"|"BySlanting", nosingValue: float, nosingSlant: float, offset: float, thickness: float, zOffset: float, stairId: ElementId}
 - **StairTreadPartSettings**: {role: "Run"|"Landing", ?visible: bool, ?thickness: float, ?offset: float, ?nosingType: "ByValue"|"BySlanting", ?nosingValue: float, ?nosingSlant: float}
+- **StairUniformSideSupports**: {run: bool, landing: bool}
+- **StairVisibilityStoryRange**: "AllStories"|"BelowRelevant"|"BottomRelevant"|"MiddleRelevant"|"TopRelevant"|"AboveRelevant"
+- **StairWalkingLineSymbolPosition**: "Auto"|"Center"|"Custom"
+- **StairWinderNumType**: "Minimum"|"Fixed"
+- **StairWinderType**: "AuxiliaryWalkingLine"|"TwoPoints"|"SinglePoint"|"PrincipalLines"
+- **StandardAngleDimensionFormat**: {unit: AngleType, decimals: int, accuracy: int, hideZeroDecimals: bool}
+- **StandardLengthDimensionFormat**: {unit: LengthType, decimals: int, showSmall5: int, roundInch: int, showZeroWhole: bool, showZeroInch: int, hideZeroDecimals: bool}
 - **StoredGDLParameter**: {name: string, displayName: string, index: int, type: string, ?dimension1: int, ?dimension2: int, ?value: any, ?valueDescription: string, ?itemDescriptions: [string], flags: ["Hidden"|"HiddenFromScript"|"Disabled"|"Child"|"Unique"|"Fixed"|"BoldName"|"Open"]}
 - **StoriesParameters**: [StoryParameters]
 - **StoriesSettings**: [StorySettings]
+- **StoryInsertionPosition**: "Above"|"Below"
 - **StoryParameters**: {index: int, floorId: int, dispOnSections: bool, level: float, ?height: float, name: string, ?ifcId: string}
 - **StorySettings**: {?index: int, dispOnSections: bool, level: float, name: string}
 - **StoryVisibility**: {?showOnHome: bool, ?showAllAbove: bool, ?showAllBelow: bool, ?showRelAbove: int, ?showRelBelow: int}
 - **Style3DDetails**: {name: string, ?engineId: int, ?model3D: int, ?transparency: bool, ?monochromeEnabled: bool, ?monochromeSurfaceColor: ColorRGB, ?monochromeContourColor: ColorRGB, ?backgroundAsInRendering: bool, ?chainBackgroundColors: bool, ?backgroundSkyColor: ColorRGB, ?backgroundColor: ColorRGB, ?shadingContours: int, ?vectorialSunShadow: int, ?vectorialHatching: bool, ?contourThickness: int, ?silhouetteThickness: int, ?vectorialHatchingThickness: int, ?shadowContourThickness: int, ?castShadowPercent: int, ?shadingPercent: int, ?shadowElevation: float, ?show3DHotSpotsOnly: bool}
 - **SuccessfulExecutionResult**: {success: true}
+- **SuccessfulExecutionResultWithWarnings**: {success: true, ?warnings: [string]}
 - **SunDateTime**: {year: int, month: int, day: int, hour: int, minute: int, second: int, daylightSaving: bool}
 - **SunDateTimeUpdate**: {?year: int, ?month: int, ?day: int, ?hour: int, ?minute: int, ?second: int, ?daylightSaving: bool}
 - **SunPosition**: {azimuth: float, altitude: float}
@@ -1069,6 +1444,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **SurveyPointPosition**: {eastings: float, northings: float, elevation: float}
 - **SurveyPointPositionUpdate**: {?eastings: float, ?northings: float, ?elevation: float}
 - **SurveyPointUpdate**: {?position: SurveyPointPositionUpdate, ?positionInProject: Coordinate3D, ?geoReferencingParameters: GeoReferencingParametersUpdate, ?isVisible: bool, ?isLocked: bool}
+- **TapirCommandDescription**: {name: string, group: string, version: string, description: string}
 - **TeamworkUser**: {userId: float, userName: string, fullName: string, isConnected: bool}
 - **TextBoxAnchor**: "LeftTop"|"MiddleTop"|"RightTop"|"LeftMiddle"|"MiddleMiddle"|"RightMiddle"|"LeftBottom"|"MiddleBottom"|"RightBottom"
 - **TextContentChange**: {elementId: ElementId, from: int, range: int, content: string}
@@ -1079,28 +1455,40 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **TextStyleDetails**: {?penIndex: int, ?fontIndex: int, ?fontName: string, ?bold: bool, ?italic: bool, ?underline: bool, ?justification: Justification, ?height: float, ?spacing: float, ?angle: float, ?effectStrikeout: bool, ?effectSuperscript: bool, ?effectSubscript: bool, ?effectProtected: bool, ?widthFactor: float, ?charSpaceFactor: float, ?fixedSize: bool, ?usedContour: bool, ?usedFill: bool, ?contourPenIndex: int, ?fillPenIndex: int, ?anchor: TextBoxAnchor, ?fixedAngle: bool, ?contourOffset: float, ?flipEnabled: bool, ?textFrameShape: "Rectangle"|"Circle"|"RoundedRectangle"|"Pill", ?textFrameSizeFixed: bool, ?textFrameFixedWidth: float, ?textFrameFixedHeight: float, ?lineCount: int, ?boxWidth: float, ?boxHeight: float, ?nonBreaking: bool}
 - **TextStyleSettableDetails**: {?penIndex: int, ?fontIndex: int, ?fontName: string, ?bold: bool, ?italic: bool, ?underline: bool, ?justification: Justification, ?height: float, ?spacing: float, ?angle: float, ?effectStrikeout: bool, ?effectSuperscript: bool, ?effectSubscript: bool, ?effectProtected: bool, ?widthFactor: float, ?charSpaceFactor: float, ?fixedSize: bool, ?usedContour: bool, ?usedFill: bool, ?contourPenIndex: int, ?fillPenIndex: int, ?anchor: TextBoxAnchor, ?fixedAngle: bool, ?contourOffset: float, ?flipEnabled: bool, ?textFrameShape: "Rectangle"|"Circle"|"RoundedRectangle"|"Pill", ?textFrameSizeFixed: bool, ?textFrameFixedWidth: float, ?textFrameFixedHeight: float}
 - **Texture**: {name: string, ?rotationAngle: float, ?xSize: float, ?ySize: float, ?FillRectangle: bool, ?FitPicture: bool, ?mirrorX: bool, ?mirrorY: bool, ?useAlphaChannel: bool, ?alphaChannelChangesTransparency: bool, ?alphaChannelChangesSurfaceColor: bool, ?alphaChannelChangesAmbientColor: bool, ?alphaChannelChangesSpecularColor: bool, ?alphaChannelChangesDiffuseColor: bool}
+- **TextureCoordinate**: {point: Coordinate3D, u: float, v: float}
 - **TextureProjectionType**: "Invalid"|"Planar"|"Default"|"Cylindric"|"Spheric"|"Box"
 - **ToolDefaultClassifications**: {classificationIds: [ClassificationId]}
+- **ToolDefaultFieldValues**: {elementType: ElementType, structName: string, fields: object, ?missingFields: [string], ?inactiveFields: [string]}
+- **ToolDefaultFieldsUpdate**: {elementType: ElementType, fields: object}
 - **ToolDefaultProperties**: {properties: [ToolDefaultProperty]}
 - **ToolDefaultProperty**: {propertyId: PropertyId, propertyName: string, propertyGroupId: PropertyGroupId, ?propertyValue: PropertyValue, ?error: Error}
+- **ToolDefaultPropertyEditability**: {editable: bool}
+- **ToolDefaultPropertyEditabilityResult**: {propertyEditabilities: [ToolDefaultPropertyEditability | ErrorItem]}
 - **ToolDefaultPropertyFilter**: "UserDefined"|"FundamentalBuiltIn"|"UserLevelBuiltIn"|"All"
 - **TrimType**: "KeepInside"|"KeepOutside"|"KeepAll"|"No"
-- **TypeSpecificDetails**: HotlinkDetails | WallDetails | BeamDetails | SlabDetails | RoofDetails | ShellDetails | ColumnDetails | ColumnSegmentDetails | BeamSegmentDetails | DetailWorksheetDetails | WindowDoorDetails | SkylightDetails | LibPartBasedElementDetails | ObjectDetails | PolylineDetails | ZoneDetails | RailingDetails | RailingPostDetails | RailingInnerPostDetails | RailingRailDetails | RailingBalusterDetails | RailingBalusterSetDetails | RailingPanelDetails | RailingPatternDetails | RailingRailEndDetails | RailingRailConnectionDetails | RailingEndFinishDetails | CurtainWallDetails | CurtainWallSegmentDetails | CurtainWallPanelDetails | CurtainWallFrameDetails | CurtainWallJunctionDetails | CurtainWallAccessoryDetails | MeshDetails | MorphDetails | DrawingDetails | LabelDetails | TextDetails | LevelDimensionDetails | AngleDimensionDetails | DimensionDetails | RadialDimensionDetails | ChangeMarkerDetails | StairDetails | StairTreadDetails | StairRiserDetails | StairStructureDetails | SectionDetails | InteriorElevationDetails | PictureDetails | NotYetSupportedElementTypeDetails
+- **TypeSpecificDetails**: HotlinkDetails | WallDetails | BeamDetails | SlabDetails | RoofDetails | ShellDetails | ColumnDetails | ColumnSegmentDetails | BeamSegmentDetails | DetailWorksheetDetails | WindowDoorDetails | SkylightDetails | LibPartBasedElementDetails | ObjectDetails | PolylineDetails | ZoneDetails | RailingDetails | RailingPostDetails | RailingInnerPostDetails | RailingRailDetails | RailingBalusterDetails | RailingBalusterSetDetails | RailingPanelDetails | RailingPatternDetails | RailingRailEndDetails | RailingRailConnectionDetails | RailingEndFinishDetails | CurtainWallDetails | CurtainWallSegmentDetails | CurtainWallPanelDetails | CurtainWallFrameDetails | CurtainWallJunctionDetails | CurtainWallAccessoryDetails | MeshDetails | MorphDetails | DrawingDetails | LabelDetails | TextDetails | LevelDimensionDetails | AngleDimensionDetails | DimensionDetails | RadialDimensionDetails | ChangeMarkerDetails | StairDetails | StairTreadDetails | StairRiserDetails | StairStructureDetails | SectionDetails | InteriorElevationDetails | PictureDetails | MEPRoutingElementDetails | MEPRoutingSegmentDetails | MEPRoutingNodeDetails | MEPElementDetails | NotYetSupportedElementTypeDetails
 - **TypeSpecificSettings**: WallSettings | ZoneSettings | LineSettings | ArcSettings | HotspotSettings | SplineSettings | PolylineSettings | HatchSettings | DrawingSettings | TextSettings
 - **TypedPropertyValue**: {propertyValue: PropertyValueDetails, ?isDefault: bool}
-- **UnitValueConversionData**: {value: float, preference: "WorkModel"|"WorkLayout"|"WorkAngle"|"DimLinear"|"DimAngle"|"DimRadial"|"DimLevel"|"DimElevation"|"DimDoorWindow"|"DimParapet"|"DimArea"|"CalcLength"|"CalcArea"|"CalcVolume"|"CalcAngle"}
+- **TypedPropertyValuesForElement**: {propertyValues: [TypedPropertyValue | ErrorItem]}
+- **UnitValueConversionData**: {value: float, preference: UnitValuePreference}
+- **UnitValuePreference**: "WorkModel"|"WorkLayout"|"WorkAngle"|"DimLinear"|"DimAngle"|"DimRadial"|"DimLevel"|"DimElevation"|"DimDoorWindow"|"DimParapet"|"DimArea"|"CalcLength"|"CalcArea"|"CalcVolume"|"CalcAngle"
+- **UnusedAttributeTypeSummary**: {type: "layer"|"fill"|"surface"|"buildingMaterial"|"composite"|"profile"|"lineType"|"penTable"|"zoneCategory", unusedAttributes: [{attributeId: AttributeId, index: int, name: string}], attributeCount: int, usedCount: int, ?archicadUsedCount: int}
 - **UnusedLibraryPart**: {guid: string, index: int, documentName: string, fileName: string, typeId: LibraryPartType, isPlaceable: bool}
 - **User**: {userId: float, userName: string}
-- **UserDataKeysToDelete**: [string]
-- **UserDataPair**: {key: string, value: string}
+- **UserDataKey**: string
+- **UserDataKeysToDelete**: [UserDataKey]
+- **UserDataPair**: {key: UserDataKey, value: string}
 - **UserDataPairs**: [UserDataPair]
 - **UserUndefinedPropertyValue**: {type: PropertyDataType, status: "userUndefined"}
 - **ViewDepthLimitation**: "ToFloorPlanRange"|"ToAbsoluteLimit"|"EntireElement"
+- **ViewDesignOptionCombination**: {navigatorItemId: NavigatorItemId, status: ViewDesignOptionCombinationStatus, name: string, ?designOptionCombinationId: DesignOptionCombinationId}
+- **ViewDesignOptionCombinationStatus**: "MainModelOnly"|"Standard"|"Custom"|"Missing"
 - **ViewImageFormat**: "png"|"jpg"
 - **ViewImageSource**: "3DWindow"|"RenderingWindow"
+- **ViewLayerState**: {attributeId: AttributeId, ?isHidden: bool, ?isLocked: bool, ?isWireframe: bool, ?intersectionGroupNr: int}
 - **ViewOptions**: {modelViewOptions: {?railing: RailingModelViewOptions}, onScreenViewOptions: object}
 - **ViewOptionsUpdate**: {?modelViewOptions: {?railing: RailingModelViewOptions}, ?onScreenViewOptions: object}
-- **ViewSettings**: {?modelViewOptions: string, ?layerCombination: string, ?dimensionStyle: string, ?penSetName: string, ?graphicOverrideCombination: string, ?drawingScale: int, ?saveZoom: bool, ?ignoreSavedZoom: bool, ?zoom: Zoom, ?saveFlags: {?zoom: bool, ?displayOptions: bool, ?layers: bool, ?drawingScale: bool, ?dimensions: bool, ?penSet: bool, ?structureDisplay: bool}, ?rotation: float, ?transformationMatrix: [float], ?translation: {x: float, y: float}, ?structureDisplay: "EntireStructure"|"CoreOnly"|"WithoutFinishes"|"StructureOnly", ?renovationFilterGuid: GuidId, ?renovationFilterName: string, ?d3styleName: string, ?renderingSceneName: string, ?usePhotoRendering: bool}
+- **ViewSettings**: {?modelViewOptions: string, ?layerCombination: string, ?customLayers: [ViewLayerState], ?dimensionStyle: string, ?penSetName: string, ?graphicOverrideCombination: string, ?drawingScale: int, ?saveZoom: bool, ?ignoreSavedZoom: bool, ?zoom: Zoom, ?saveFlags: {?zoom: bool, ?displayOptions: bool, ?layers: bool, ?drawingScale: bool, ?dimensions: bool, ?penSet: bool, ?structureDisplay: bool}, ?rotation: float, ?transformationMatrix: [float], ?translation: {x: float, y: float}, ?structureDisplay: "EntireStructure"|"CoreOnly"|"WithoutFinishes"|"StructureOnly", ?renovationFilterGuid: GuidId, ?renovationFilterName: string, ?d3styleName: string, ?renderingSceneName: string, ?usePhotoRendering: bool}
 - **ViewSettingsOrError**: ViewSettings | ErrorItem
 - **ViewTransformations**: {zoom: Zoom, rotation: float}
 - **ViewTransformationsOrError**: ViewTransformations | ErrorItem
@@ -1125,12 +1513,21 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **WindowDoorVerticalLink**: "SillToWallBottom"|"SillToStory"|"HeaderToWallBottom"|"HeaderToStory"|"SillToWallTop"|"HeaderToWallTop"
 - **WindowToClose**: {databaseId: DatabaseId, ?windowType: WindowType}
 - **WindowType**: "FloorPlan"|"Section"|"Details"|"3DModel"|"Layout"|"Drawing"|"CustomText"|"CustomDraw"|"MasterLayout"|"Elevation"|"InteriorElevation"|"Worksheet"|"Report"|"3DDocument"|"External3D"|"Movie3D"|"MovieRendering"|"Rendering"|"ModelCompare"|"Interactive Schedule"|"Unknown"
+- **WorkingUnitAreaFormat**: {unit: AreaType, decimals: int}
+- **WorkingUnitAreaFormatUpdate**: {?unit: AreaType, ?decimals: int}
+- **WorkingUnitLengthFormat**: {unit: LengthType, decimals: int, roundInch: int}
+- **WorkingUnitLengthFormatUpdate**: {?unit: LengthType, ?decimals: int, ?roundInch: int}
+- **WorkingUnitPreferences**: {length: WorkingUnitLengthFormat, area: WorkingUnitAreaFormat, volume: WorkingUnitVolumeFormat, angle: AngleUnitFormat}
+- **WorkingUnitPreferencesUpdate**: {?length: WorkingUnitLengthFormatUpdate, ?area: WorkingUnitAreaFormatUpdate, ?volume: WorkingUnitVolumeFormatUpdate, ?angle: AngleUnitFormatUpdate}
+- **WorkingUnitVolumeFormat**: {unit: VolumeType, decimals: int}
+- **WorkingUnitVolumeFormatUpdate**: {?unit: VolumeType, ?decimals: int}
 - **WouldChange**: {?oldValue: any, ?newValue: any}
 - **WouldChangeExecutionResult**: {success: true, wouldChange: WouldChange}
 - **WouldDeleteExecutionResult**: {success: true, wouldDelete: true}
 - **ZoneBoundariesOfZonesWrapper**: {zoneBoundariesOfZones: [ZoneBoundariesOrError]}
 - **ZoneBoundariesOrError**: ZoneBoundariesWrapper | ErrorItem
 - **ZoneBoundariesWrapper**: {zoneBoundaries: [{connectedElementId: ElementId, isExternal: bool, neighbouringZoneElementId: ElementId, area: float, polygonOutline: [Coordinate3D]}]}
+- **ZoneBoundaryMethod**: "ReferenceLine"|"InnerEdge"
 - **ZoneBoundaryPart**: {elementId: ElementId, ?roomEdgeIndex: int, begDistance: float, endDistance: float}
 - **ZoneCategoryAttribute**: {attributeId: AttributeId, index: int, name: string, ?categoryCode: string, ?color: ColorRGB, ?stampName: string, ?stampMainGuid: string, ?stampRevGuid: string}
 - **ZoneCategoryAttributeField**: "categoryCode"|"color"|"stampName"|"stampMainGuid"|"stampRevGuid"
@@ -1138,8 +1535,12 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ZoneContourLine**: {?use: bool, ?pen: int, ?lineTypeId: AttributeId}
 - **ZoneCoverFill**: {?use: bool, ?fillId: AttributeId, ?foregroundPen: int, ?backgroundPen: int, ?use3DHatching: bool, ?useLocalOrigo: bool, ?locOrigo: Coordinate2D, ?fillAngle: float}
 - **ZoneCreationGeometry**: AutomaticZoneGeometry | ManualZoneGeometry
-- **ZoneDetails**: {name: string, numberStr: string, categoryAttributeId: AttributeId, stampPosition: Coordinate2D, ?stampAngle: float, ?fixedStampAngle: bool, isManual: bool, ?referencePosition: Coordinate2D, ?boundaryMethod: "ReferenceLine"|"InnerEdge", polygonOutline: [Coordinate2D], ?polygonArcs: [PolyArc], ?holes: Holes2D, zCoordinate: float, height: float, bottomOffset: float, topOffset: float, relativeTopStory: float, floorThickness: float, roomLSize: float, contourLine: ZoneContourLine, coverFill: ZoneCoverFill, surface: ZoneSurface, polygonDisplay: ZonePolygonDisplay, stampPen: ZoneStampPen, reducePercent: ZoneReducePercent}
+- **ZoneDetails**: {name: string, numberStr: string, categoryAttributeId: AttributeId, stampPosition: Coordinate2D, ?stampAngle: float, ?fixedStampAngle: bool, isManual: bool, ?referencePosition: Coordinate2D, ?boundaryMethod: ZoneBoundaryMethod, polygonOutline: [Coordinate2D], ?polygonArcs: [PolyArc], ?holes: Holes2D, zCoordinate: float, height: float, bottomOffset: float, topOffset: float, relativeTopStory: float, floorThickness: float, roomLSize: float, contourLine: ZoneContourLine, coverFill: ZoneCoverFill, surface: ZoneSurface, polygonDisplay: ZonePolygonDisplay, stampPen: ZoneStampPen, reducePercent: ZoneReducePercent}
+- **ZoneHeightLimit**: {height: float, reductionPercent: float}
+- **ZoneHeightLimitUpdate**: {?height: float, ?reductionPercent: float}
 - **ZonePolygonDisplay**: "Gross"|"Net"
+- **ZonePreferences**: {lowCeilingAreaReduction: LowCeilingAreaReduction}
+- **ZonePreferencesUpdate**: {?lowCeilingAreaReduction: LowCeilingAreaReductionUpdate}
 - **ZoneQuantities**: {area: float, netArea: float, calculatedArea: float, perimeter: float, netPerimeter: float, volume: float, height: float, wallsPerimeter: float, wallsSurface: float, doorsSurface: float, windowsSurface: float}
 - **ZoneReducePercent**: float
 - **ZoneReduction**: {type: ZoneReductionType, percent: float, area: float, polygonOutline: [Coordinate2D], ?polygonArcs: [PolyArc], holes: Holes2D}
@@ -1148,6 +1549,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ZoneRelations**: {elementsGroupedByType: [ElementsOfElementType], wallParts: [ZoneBoundaryPart], beamParts: [ZoneBoundaryPart], curtainWallSegmentParts: [ZoneBoundaryPart]}
 - **ZoneRelationsOfElement**: {zoneRelations: ZoneRelations}
 - **ZoneSettings**: {?name: string, ?numberStr: string, ?categoryAttributeId: AttributeId, ?stampPosition: Coordinate2D, ?stampAngle: float, ?fixedStampAngle: bool, ?topOffset: float, ?relativeTopStory: float, ?floorThickness: float, ?roomLSize: float, ?referencePosition: Coordinate2D, ?contourLine: ZoneContourLine, ?coverFill: ZoneCoverFill, ?surface: ZoneSurface, ?polygonDisplay: ZonePolygonDisplay, ?stampPen: ZoneStampPen, ?reducePercent: ZoneReducePercent}
+- **ZoneStampOfDefaults**: {index: int, isMissing: bool, ?name: string, ?guid: string}
 - **ZoneStampPen**: {?uniform: bool, ?pen: int}
 - **ZoneSurface**: {?surfaceId: AttributeId, ?useOnAllSides: bool}
 - **Zoom**: {xMin: float, yMin: float, xMax: float, yMax: float}
@@ -1160,7 +1562,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetCommands
 # Retrieves every command of the Tapir Add-On with its command group, the Tapir version it was introduced in and its description, so a script can check that a command exists before calling it. (since 2.0.0)
-  → commands: [{name: string, group: string, version: string, description: string}]
+  → commands: [TapirCommandDescription]
 
 ### GetArchicadLocation
 # Retrieves the location of the currently running Archicad executable. (since 1.0.7)
@@ -1293,8 +1695,8 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### ShowNotificationBubble
 # Shows a non-blocking notification bubble with a message in the current Archicad window, e.g. to report progress or a result without stopping the user as ShowAlert does. The bubble disappears by itself after the timeout. It is shown at a model coordinate or a pixel position of the current view, by default at the center of the current 2D view. Optionally it gets a large icon, is shown at most a given number of times, or is turned off, until the user runs 'Enable all informational messages'. Returns the bubble's settings read back from Archicad. Requires Archicad 29 or later. (since 2.0.0) [AC29+]
-  message: string, ?icon: "none"|"information"|"warning"|"error", ?timeoutMilliseconds: int, ?coordinate: Coordinate3D, ?screenPoint: {h: int, v: int}, ?offset: {h: int, v: int}, ?largeIcon: "information"|"warning"|"error", ?redrawCountLimit: int, ?disabled: bool
-  → ?text: string, icon: "none"|"information"|"warning"|"error"|"other", largeIcon: "none"|"information"|"warning"|"error"|"other", offset: {h: int, v: int}, timeoutMilliseconds: int, ?redrawCountLimit: int
+  message: string, ?icon: NotificationBubbleIconInput, ?timeoutMilliseconds: int, ?coordinate: Coordinate3D, ?screenPoint: NotificationBubbleScreenPoint, ?offset: NotificationBubbleOffsetInput, ?largeIcon: NotificationBubbleLargeIconInput, ?redrawCountLimit: int, ?disabled: bool
+  → ?text: string, icon: NotificationBubbleIcon, largeIcon: NotificationBubbleIcon, offset: NotificationBubbleOffset, timeoutMilliseconds: int, ?redrawCountLimit: int
 
 ### GetSpecialFolders
 # Retrieves the filesystem paths of the special folders of the running Archicad (preferences, cache, data, temporary, application, defaults, templates, help, embedded project library, etc.). (since 1.5.6)
@@ -1371,12 +1773,12 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### RenameProjectInfoFields
 # Renames custom fields of the Project Info groups. Fixed (built-in) fields cannot be renamed. Available from Archicad 30. (since 2.0.0)
-  projectInfoFields[]: projectInfoFieldId: ProjectInfoFieldId, name: string
+  projectInfoFields: [ProjectInfoFieldRename]
   → executionResults: ExecutionResults
 
 ### MoveProjectInfoFields
 # Moves fields of the Project Info groups to a group, before another field of it or to its end. A subfield of a calculated field moves with its parent field. Available from Archicad 30. (since 2.0.0)
-  projectInfoFields[]: projectInfoFieldId: ProjectInfoFieldId, projectInfoGroupId: ProjectInfoGroupId, ?beforeProjectInfoFieldId: ProjectInfoFieldId
+  projectInfoFields: [ProjectInfoFieldMove]
   → executionResults: ExecutionResults
 
 ### GetProjectInfoGroups
@@ -1414,7 +1816,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### InsertStory
 # Inserts one new story directly above or below an existing story, with its name, height and level line display, and returns the new story as GetStories reports it. Other stories are never deleted; their indices and levels can change with the insertion as in Archicad's Story Settings dialog, so read them again with GetStories. (since 2.0.1)
-  storyIndex: int, position: "Above"|"Below", ?name: string, ?height: float, ?dispOnSections: bool
+  storyIndex: int, position: StoryInsertionPosition, ?name: string, ?height: float, ?dispOnSections: bool
   → story: StoryParameters
 
 ### DeleteStory
@@ -1477,22 +1879,22 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### UpdateHotlinks
 # Re-reads the source files of hotlink module nodes and refreshes their cached content in the project, as the Hotlink Manager's Update button does. (since 1.7.1)
-  hotlinkNodes[]: hotlinkNodeId: HotlinkNodeId
+  hotlinkNodes: [HotlinkNodeReference]
   → executionResults: ExecutionResults
 
 ### ChangeHotlinkNodes
 # Repoints hotlink module nodes at other source files, as the Hotlink Manager's Relink button does. Follow it with UpdateHotlinks to re-read the content. (since 1.7.1)
-  hotlinkNodes[]: hotlinkNodeId: HotlinkNodeId, sourceLocation: string
+  hotlinkNodes: [HotlinkNodeChange]
   → executionResults: ExecutionResults
 
 ### BreakHotlinkNodes
 # Breaks hotlink nodes, as the Hotlink Manager's Break Hotlink does: the elements of each node's placed instances stay in the project as ordinary elements, no longer tied to the source file. (since 1.8.0)
-  hotlinkNodes[]: hotlinkNodeId: HotlinkNodeId
+  hotlinkNodes: [HotlinkNodeReference]
   → executionResults: ExecutionResults
 
 ### DeleteHotlinkNodes
 # Deletes hotlink nodes together with their placed instances, as the Hotlink Manager's Delete does. (since 1.8.0)
-  hotlinkNodes[]: hotlinkNodeId: HotlinkNodeId
+  hotlinkNodes: [HotlinkNodeReference]
   → executionResults: ExecutionResults
 
 ### MergeFile
@@ -1575,7 +1977,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetDimensionStandards
 # Gets the dimension standards of the project (Options > Project Preferences > Dimensions) with their name and the unit, decimals and rounding of each dimension type, optionally only the one with the given name. Read-only. Available from Archicad 27. (since 1.8.0)
   ?name: string
-  → dimensionStandards: [{index: int, name: string, settings: {linear: {unit: LengthType, decimals: int, showSmall5: int, roundInch: int, showZeroWhole: bool, showZeroInch: int, hideZeroDecimals: bool}, angle: {unit: AngleType, decimals: int, accuracy: int, hideZeroDecimals: bool}, radial: {unit: LengthType, decimals: int, showSmall5: int, roundInch: int, showZeroWhole: bool, showZeroInch: int, hideZeroDecimals: bool}, level: {unit: LengthType, decimals: int, showSmall5: int, roundInch: int, showZeroWhole: bool, showZeroInch: int, hideZeroDecimals: bool}, elevation: {unit: LengthType, decimals: int, showSmall5: int, roundInch: int, showZeroWhole: bool, showZeroInch: int, hideZeroDecimals: bool}, doorWindow: {unit: LengthType, decimals: int, showSmall5: int, roundInch: int, showZeroWhole: bool, showZeroInch: int, hideZeroDecimals: bool}, parapet: {unit: LengthType, decimals: int, showSmall5: int, roundInch: int, showZeroWhole: bool, showZeroInch: int, hideZeroDecimals: bool}, area: {unit: AreaType, decimals: int, hideZeroDecimals: bool}}}]
+  → dimensionStandards: [DimensionStandard]
 
 ### GetExportTolerance
 # Gets the export tolerance: the largest distance allowed between an arc and the straight segments that replace it when curves are segmented for export. Archicad only provides this value while an export is in progress, so outside an export the command returns an error saying so. (since 1.8.0)
@@ -1592,14 +1994,14 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → ExecutionResult
 
 ### GetProjectPreferences
-# Gets pages of the project preferences (Options > Project Preferences): the working units, the dimensions, the calculation units, the zones and the reference levels, and the Floor Plan Cut Plane Settings. Further pages may follow. (since 1.7.3)
-  ?preferenceTypes: ["WorkingUnits"|"Dimensions"|"CalculationUnits"|"Zones"|"ReferenceLevels"|"FloorPlanCutPlane"]
-  → ?workingUnits: {length: {unit: LengthType, decimals: int, roundInch: int}, area: {unit: AreaType, decimals: int}, volume: {unit: VolumeType, decimals: int}, angle: {unit: AngleType, decimals: int, accuracy: int}}, ?dimensions: {dimensionStandardIndex: int, linear: {unit: LengthType, decimals: int, roundInch: int, accuracy: AccuracyType, showZeroWhole: bool, showZeroInch: bool, hideZeroDecimals: bool}, angle: {unit: AngleType, decimals: int, hideZeroDecimals: bool}, radial: {unit: LengthType, decimals: int, roundInch: int, accuracy: AccuracyType, showZeroWhole: bool, showZeroInch: bool, hideZeroDecimals: bool}, level: {unit: LengthType, decimals: int, roundInch: int, accuracy: AccuracyType, showZeroWhole: bool, showZeroInch: bool, hideZeroDecimals: bool}, elevation: {unit: LengthType, decimals: int, roundInch: int, accuracy: AccuracyType, showZeroWhole: bool, showZeroInch: bool, hideZeroDecimals: bool}, doorWindow: {unit: LengthType, decimals: int, roundInch: int, accuracy: AccuracyType, showZeroWhole: bool, showZeroInch: bool, hideZeroDecimals: bool}, parapet: {unit: LengthType, decimals: int, roundInch: int, accuracy: AccuracyType, showZeroWhole: bool, showZeroInch: bool, hideZeroDecimals: bool}, area: {unit: AreaType, decimals: int, hideZeroDecimals: bool}}, ?calculationUnits: {length: {unit: LengthType, accuracy: AccuracyType, decimals: int}, area: {unit: AreaType, accuracy: AccuracyType, decimals: int}, volume: {unit: VolumeType, accuracy: AccuracyType, decimals: int}, angle: {unit: AngleType, decimals: int, accuracy: int}}, ?zones: {lowCeilingAreaReduction: {activeHeightLimits: int, heightLimits: [{height: float, reductionPercent: float}], reductionPercentAboveHeightLimits: float}}, ?referenceLevels: {level1: {name: string, elevation: float}, level2: {name: string, elevation: float}}, ?floorPlanCutPlane: {cutPlaneHeight: float, topLevel: {relativeStory: int, offset: float}, bottomLevel: {relativeStory: int, offset: float}, absoluteDisplayLimit: float}
+# Gets pages of the project preferences (Options > Project Preferences): the working units, the dimensions, the calculation units, the calculation rules (conditional element rules and insulation and air fills), the zones, the reference levels, the legacy settings, the layouts settings and the data safety settings (the temporary folder), the Floor Plan Cut Plane Settings, and the Imaging and Calculation page of the Work Environment. (since 1.7.3)
+  ?preferenceTypes: [ProjectPreferenceType]
+  → ?workingUnits: WorkingUnitPreferences, ?dimensions: DimensionPreferences, ?calculationUnits: CalculationUnitPreferences, ?zones: ZonePreferences, ?referenceLevels: ProjectReferenceLevels, ?floorPlanCutPlane: FloorPlanCutPlanePreferences, ?legacy: {columnIntersectionPriority: int, aboveHomeStoryLineTypeId: AttributeId, belowHomeStoryLineTypeId: AttributeId, roofContourDisplay: "AllVisibleContours"|"OnlyTheTopSurface", useLegacyIntersections: bool, hideZonesOnSections: bool}, ?imagingAndCalculation: {autoRebuild3D: bool, activate3DOnChange: bool, keepZoomedSection: bool, showProgressWindow: bool, interruptOnError: bool, progressSounds: bool, generate3DReport: bool, reportLevel: "No"|"Brief"|"Short"|"Detailed"|"Full", selectedElementsListing: "ShowAlert"|"ListAll"|"UseFilters"}, ?layouts: {masterItemsColor: ColorRGB, useOwnMasterItemsColor: bool, adjustDrawingFrameToViewZoom: bool}, ?dataSafety: {temporaryFolder: string}, ?calculationRules: {elementRules: [{propertyType: "Volume"|"Surface"|"Length", holeLimit: float, elementTypes: ["Wall"|"Slab"|"Roof"|"Shell"|"Beam"]}], wallInsulationFills: AttributeIds, wallAirFills: AttributeIds, roofInsulationFills: AttributeIds, shellInsulationFills: AttributeIds}
 
 ### SetProjectPreferences
-# Changes pages of the project preferences (Options > Project Preferences): the working units, the dimensions, the calculation units, the zones and the reference levels, and the Floor Plan Cut Plane Settings. Only the given fields change, the rest of each page keeps its value. In Teamwork the PreferencesDialog lockable object set has to be reserved first (ReserveLockableObjectSet). Available from Archicad 27. (since 1.7.3)
-  ?workingUnits: {?length: {?unit: LengthType, ?decimals: int, ?roundInch: int}, ?area: {?unit: AreaType, ?decimals: int}, ?volume: {?unit: VolumeType, ?decimals: int}, ?angle: {?unit: AngleType, ?decimals: int, ?accuracy: int}}, ?dimensions: {?dimensionStandardIndex: int, ?linear: {?unit: LengthType, ?decimals: int, ?roundInch: int, ?accuracy: AccuracyType, ?showZeroWhole: bool, ?showZeroInch: bool, ?hideZeroDecimals: bool}, ?angle: {?unit: AngleType, ?decimals: int, ?hideZeroDecimals: bool}, ?radial: {?unit: LengthType, ?decimals: int, ?roundInch: int, ?accuracy: AccuracyType, ?showZeroWhole: bool, ?showZeroInch: bool, ?hideZeroDecimals: bool}, ?level: {?unit: LengthType, ?decimals: int, ?roundInch: int, ?accuracy: AccuracyType, ?showZeroWhole: bool, ?showZeroInch: bool, ?hideZeroDecimals: bool}, ?elevation: {?unit: LengthType, ?decimals: int, ?roundInch: int, ?accuracy: AccuracyType, ?showZeroWhole: bool, ?showZeroInch: bool, ?hideZeroDecimals: bool}, ?doorWindow: {?unit: LengthType, ?decimals: int, ?roundInch: int, ?accuracy: AccuracyType, ?showZeroWhole: bool, ?showZeroInch: bool, ?hideZeroDecimals: bool}, ?parapet: {?unit: LengthType, ?decimals: int, ?roundInch: int, ?accuracy: AccuracyType, ?showZeroWhole: bool, ?showZeroInch: bool, ?hideZeroDecimals: bool}, ?area: {?unit: AreaType, ?decimals: int, ?hideZeroDecimals: bool}}, ?calculationUnits: {?length: {?unit: LengthType, ?accuracy: AccuracyType, ?decimals: int}, ?area: {?unit: AreaType, ?accuracy: AccuracyType, ?decimals: int}, ?volume: {?unit: VolumeType, ?accuracy: AccuracyType, ?decimals: int}, ?angle: {?unit: AngleType, ?decimals: int, ?accuracy: int}}, ?zones: {?lowCeilingAreaReduction: {?activeHeightLimits: int, ?heightLimits: [{?height: float, ?reductionPercent: float}], ?reductionPercentAboveHeightLimits: float}}, ?referenceLevels: {?level1: {?name: string, ?elevation: float}, ?level2: {?name: string, ?elevation: float}}, ?floorPlanCutPlane: {?cutPlaneHeight: float, ?topLevel: {?relativeStory: int, ?offset: float}, ?bottomLevel: {?relativeStory: int, ?offset: float}, ?absoluteDisplayLimit: float}
-  → ?workingUnits: ExecutionResult, ?dimensions: ExecutionResult, ?calculationUnits: ExecutionResult, ?zones: ExecutionResult, ?referenceLevels: ExecutionResult, ?floorPlanCutPlane: ExecutionResult
+# Changes pages of the project preferences (Options > Project Preferences): the working units, the dimensions, the calculation units, the calculation rules, the zones, the reference levels, the legacy settings and the layouts settings, the Floor Plan Cut Plane Settings, and the Imaging and Calculation page of the Work Environment. The data safety page is read only. Only the given fields change, the rest of each page keeps its value. In Teamwork the PreferencesDialog lockable object set has to be reserved first (ReserveLockableObjectSet). Available from Archicad 27. (since 1.7.3)
+  ?workingUnits: WorkingUnitPreferencesUpdate, ?dimensions: DimensionPreferencesUpdate, ?calculationUnits: CalculationUnitPreferencesUpdate, ?zones: ZonePreferencesUpdate, ?referenceLevels: ProjectReferenceLevelsUpdate, ?floorPlanCutPlane: FloorPlanCutPlanePreferencesUpdate, ?legacy: {?columnIntersectionPriority: int, ?aboveHomeStoryLineTypeId: AttributeId, ?belowHomeStoryLineTypeId: AttributeId, ?roofContourDisplay: "AllVisibleContours"|"OnlyTheTopSurface", ?useLegacyIntersections: bool, ?hideZonesOnSections: bool}, ?imagingAndCalculation: {?autoRebuild3D: bool, ?activate3DOnChange: bool, ?keepZoomedSection: bool, ?showProgressWindow: bool, ?interruptOnError: bool, ?progressSounds: bool, ?generate3DReport: bool, ?reportLevel: "No"|"Brief"|"Short"|"Detailed"|"Full", ?selectedElementsListing: "ShowAlert"|"ListAll"|"UseFilters"}, ?layouts: {?masterItemsColor: ColorRGB, ?useOwnMasterItemsColor: bool, ?adjustDrawingFrameToViewZoom: bool}, ?calculationRules: {?elementRules: [{propertyType: "Volume"|"Surface"|"Length", holeLimit: float, elementTypes: ["Wall"|"Slab"|"Roof"|"Shell"|"Beam"]}], ?wallInsulationFills: AttributeIds, ?wallAirFills: AttributeIds, ?roofInsulationFills: AttributeIds, ?shellInsulationFills: AttributeIds}
+  → ?workingUnits: ExecutionResult, ?dimensions: ExecutionResult, ?calculationUnits: ExecutionResult, ?zones: ExecutionResult, ?referenceLevels: ExecutionResult, ?floorPlanCutPlane: ExecutionResult, ?legacy: ExecutionResult, ?imagingAndCalculation: ExecutionResult, ?layouts: ExecutionResult, ?calculationRules: ExecutionResult
 
 ### ConvertUnitValues
 # Formats lengths, areas, volumes and angles (given in meters, square meters, cubic meters and radians) as Archicad shows them with the unit and rounding of the given Project Preference, returning the text, its extra accuracy decimals and the unit. The output is aligned with the input array of values. Available from Archicad 27. (since 1.8.0)
@@ -1676,21 +2078,20 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### ResolveNames
 # Looks up words or phrases (for example from a user's question) among the names of the open project before they are passed to other commands: stories, layers, layer combinations, building materials, composites, profiles, surfaces, fills, lines, zone categories, element types (by API name and, from Archicad 27, by the name the Archicad interface shows), properties (by name, and by group and name together) and classifications (systems by name and version, items of every system by name and ID). For each name it returns 'found' with the items named exactly so, 'closeMatches' with the nearest names, best first (ranked by differences in case, accents, spacing and separators, shared words, one name containing the other and a few differing characters), or 'notFound' when nothing in the project is close, meaning the project has no such item and it must not be guessed. Each match carries what the other commands take: the story index, the attribute id and index, the elementType, the propertyId (with the property's group, value type and the classification items a custom property is available for), or the classificationSystemId and classificationItemId. Matching is lexical and deterministic. Read only. (since 2.0.0)
-  ?maxCloseMatches: int
-  names[]: name: string, ?kind: NameKind
-  → results: [{name: string, status: "found"|"closeMatches"|"notFound", found: [NameMatch], closeMatches: [NameMatch]}]
+  names: [NameToResolve], ?maxCloseMatches: int
+  → results: [ResolvedName]
 
 ## Custom Data Commands
 
 ### SetElementUserData
 # Stores string values under keys on elements, for scripts to keep their own state per element (external database ids, sync timestamps, markers). The data is saved with the project as the user data of the Tapir add-on on the element and appears nowhere in the Archicad UI. The given keys are merged into what the element already holds: a key that exists gets the new value, other keys are left as they are, and the keys listed in keysToDelete are removed. Prefix the keys with the script's name so that scripts do not overwrite each other's data. One undo step per call; in a Teamwork project the element has to be reserved. (since 1.8.0)
-  elementUserData[]: elementId: ElementId, ?userData: [{key: string, value: string}], ?keysToDelete: [string]
+  elementUserData: [ElementUserDataUpdate]
   → executionResults: ExecutionResults
 
 ### GetElementUserData
 # Reads the values stored on elements by SetElementUserData: every key of each element, or only the given keys. (since 1.8.0)
-  elements: Elements, ?keys: [string]
-  → elementUserData: [{userData: [{key: string, value: string}]} | ErrorItem]
+  elements: Elements, ?keys: [UserDataKey]
+  → elementUserData: [ElementUserData | ErrorItem]
 
 ## Element Commands
 
@@ -1710,17 +2111,17 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### CaptureElementState
 # Captures the current state of the elements of the project and returns a stateId for it, so that GetElementChangesSince can later list what was created, modified and deleted since. The optional type selects how changes are detected (modification stamps by default, or the 3D model). The state is kept in a file in the temporary folder for the Archicad session only: it is lost when the project is closed or Archicad restarts, and ReleaseElementState frees it earlier. (since 1.8.0)
-  ?type: "ModificationStamp"|"3DModel"
-  → stateId: {guid: Guid}, type: "ModificationStamp"|"3DModel"
+  ?type: ElementStateType
+  → stateId: ElementStateId, type: ElementStateType
 
 ### GetElementChangesSince
 # Returns the new, modified and deleted elements between a state captured by CaptureElementState and either another captured state (toStateId) or the current state of the project. Scripts that keep an external copy of the model use it to sync only what changed instead of re-reading every element. The changes come from Archicad's element difference generator, which tracks the model elements: 2D elements such as texts, labels and hatches can be missing from the lists, so read those directly. Fails for a stateId that is unknown - never captured, released, or lost because the project was closed or Archicad restarted. (since 1.8.0)
-  stateId: {guid: Guid}, ?toStateId: {guid: Guid}
+  stateId: ElementStateId, ?toStateId: ElementStateId
   → newElements: Elements, modifiedElements: Elements, deletedElements: Elements
 
 ### ReleaseElementState
 # Frees a state captured by CaptureElementState. Every state is freed anyway when the project is closed or Archicad quits. (since 1.8.0)
-  stateId: {guid: Guid}
+  stateId: ElementStateId
   → ExecutionResult
 
 ### GetElementTypeNames
@@ -1744,7 +2145,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetMarquee
 # Gets the marquee of the current window: its shape (rectangle, rotated rectangle or polygon), whether it is multi-story, and its outline as a polygon. Returns the type 'none' when there is no marquee. (since 2.0.0)
-  → type: "none"|"rectangle"|"rotatedRectangle"|"polygon", ?multiStory: bool, ?box: BoundingBox2D, ?rotationAngle: float, ?polygon: [Coordinate2D]
+  → type: MarqueeType, ?multiStory: bool, ?box: BoundingBox2D, ?rotationAngle: float, ?polygon: [Coordinate2D]
 
 ### SetMarquee
 # Draws a marquee in the current window from a polygon or a box (optionally rotated), single- or multi-story. Called without polygon and box it removes the marquee. (since 2.0.0)
@@ -1762,13 +2163,13 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → count: int, ?elements: Elements, ?executionResultForDatabases: ExecutionResults
 
 ### GetDetailsOfElements
-# Gets the details of elements (geometry parameters etc). When elements is omitted, all elements matching the optional server-side filter (types, floorIndices, layerIndices) are queried; an empty elements list returns no details. Use the optional fields parameter to return only the fields you need (e.g. elementId, type, id, floorIndex) and skip the computation of the others (for example floorPlanPolygons). Use the optional additionalFields parameter to also get the info string, the compound info string, the library part unique ID and the creator tool unique ID. The components of a Railing (posts, inner posts, rails, top rails, handrails, balusters, baluster sets, panels, patterns, rail ends, rail connections and end finishes, as GetSubelementsOfHierarchicalElements lists them) return their owner, library part and settings. A Stair returns the structure settings of each part and side (structures, with the monolith or side stringer data of its type), and a StairStructure subelement returns the same keys. A Stair also returns its plan outline (its left and right boundary lines) and its walking lines. An element of another database (a layout, a section, a worksheet ...) returns only its header fields (type, floor index, layer, draw index) with fromOtherDatabase set to true. (since 1.0.7)
-  ?elements: Elements, ?fields: [ElementDetailsField], ?filter: ElementTypeFloorLayerFilter, ?additionalFields: [ElementDetailsAdditionalField]
+# Gets the details of elements (geometry parameters etc). When elements is omitted, all elements matching the optional server-side filter (types, floorIndices, layerIndices) are queried; an empty elements list returns no details. Use the optional fields parameter to return only the fields you need (e.g. elementId, type, id, floorIndex) and skip the computation of the others (for example floorPlanPolygons). Use the optional additionalFields parameter to also get the info string, the compound info string, the library part unique ID and the creator tool unique ID. The components of a Railing (posts, inner posts, rails, top rails, handrails, balusters, baluster sets, panels, patterns, rail ends, rail connections and end finishes, as GetSubelementsOfHierarchicalElements lists them) return their owner, library part and settings. A Stair returns the structure settings of each part and side (structures, with the monolith or side stringer data of its type), and a StairStructure subelement returns the same keys. A Stair also returns its plan outline (its left and right boundary lines) and its walking lines. An element of another database (a layout, a section, a worksheet ...) returns only its header fields (type, floor index, layer, draw index) with fromOtherDatabase set to true, unless readFromOtherDatabases is true: then it is read in full in its own database, without opening a window. Archicad 29 already reads such elements in full without it. From Archicad 28 an MEP element returns the details the MEP commands give: a route (routing element), routing segment or routing node as GetMEPRoutingElements, any other MEP element (rigid segment, elbow, transition, terminal, ...) as GetMEPElementDetails; its type stays Unknown, and the MEP type is in GetMEPElements (and in the details of the elements GetMEPElementDetails reads). (since 1.0.7)
+  ?elements: Elements, ?fields: [ElementDetailsField], ?filter: ElementTypeFloorLayerFilter, ?additionalFields: [ElementDetailsAdditionalField], ?readFromOtherDatabases: bool
   → detailsOfElements: [DetailsOfElement | ElementHeaderFromOtherDatabase | ErrorItem]
 
 ### SetDetailsOfElements
-# Sets the details of the given elements. Every element type: Element ID (id), story (floorIndex), layer (layerIndex) and display order (drawIndex). In typeSpecificDetails: Wall - start and end point, height, base offset, and the start and end thickness of a trapezoid wall; Zone - the ZoneSettings fields (the same as ModifyZones); Line - start and end point, pen, line type, room separator; Arc and Circle - origin, radius, angle, ratio, start and end angle (arcs only), reflected, pen, line type, room separator; Polyline - points and arcs, pen, line type, room separator; Spline - pen, line type, room separator; Hatch - outline, holes, contour pen, fill pen and background pen or colors, fill or building material, area display, room special, fill orientation, fill category and contour line type; Hotspot - position, height, pen; Text - text, position, angle, height, justification; Label - the text of a text label; Drawing - position, angle, ratio, model offset, clip polygon (isCutWithFrame), name, ID and numbering, scale in Autotext, border, title library part, pen table (penTableUsageMode, penTableIndex), colorMode, isTransparentBackground, rasterizeDPI and the anchor (anchorPoint, useOwnOriginAsAnchor). Not written, because the Archicad API does not take them: the geometry of a Spline, the source of a Drawing (use ChangeDrawingLink), the Drawing Manager's update type and stored in project, and often a placed Drawing's drawingScale, which comes from its source view (the element's result then names the kept value). Other wall, slab, column, beam, stair and object settings are written by their Modify commands, and the name, ID and clip polygon of Detail and Worksheet markers by ModifyDetailMarkers: typeSpecificDetails given for a Detail or Worksheet marker fail the item, and nothing of it is changed. An element Archicad does not let you edit (its layer is hidden or locked, it is locked, or it is not reserved by you in teamwork) gets a failed execution result naming the reason; a Drawing setting Archicad kept unchanged is named in a failed execution result too. (since 1.0.7)
-  elementsWithDetails[]: elementId: ElementId, details: {?id: string, ?floorIndex: float, ?layerIndex: float, ?drawIndex: float, ?typeSpecificDetails: TypeSpecificSettings}
+# Sets the details of the given elements. Every element type: Element ID (id), story (floorIndex), layer (layerIndex) and display order (drawIndex). In typeSpecificDetails: Wall - start and end point, height, base offset, and the start and end thickness of a trapezoid wall; Zone - the ZoneSettings fields (the same as ModifyZones); Line - start and end point, pen, line type, room separator; Arc and Circle - origin, radius, angle, ratio, start and end angle (arcs only), reflected, pen, line type, room separator; Polyline - points and arcs, pen, line type, room separator; Spline - pen, line type, room separator; Hatch - outline, holes, contour pen, fill pen and background pen or colors, fill or building material, area display, room special, fill orientation, fill category and contour line type; Hotspot - position, height, pen; Text - text, position, angle, height, justification; Label - the text of a text label; Drawing - position, angle, ratio, model offset, clip polygon (isCutWithFrame), name, ID and numbering, scale in Autotext, border, title library part, pen table (penTableUsageMode, penTableIndex), colorMode, isTransparentBackground, rasterizeDPI, the anchor (anchorPoint, useOwnOriginAsAnchor) and the Drawing Manager's update type (manualUpdate). Not written, because the Archicad API does not take them: the geometry of a Spline, the source of a Drawing (use ChangeDrawingLink), the Drawing Manager's stored in project, and often a placed Drawing's drawingScale, which comes from its source view (the element's result then names the kept value). Other wall, slab, column, beam, stair and object settings are written by their Modify commands, and the name, ID and clip polygon of Detail and Worksheet markers by ModifyDetailMarkers: typeSpecificDetails given for a Detail or Worksheet marker fail the item, and nothing of it is changed. An element Archicad does not let you edit (its layer is hidden or locked, it is locked, or it is not reserved by you in teamwork) gets a failed execution result naming the reason; a Drawing setting Archicad kept unchanged is named in a failed execution result too. (since 1.0.7)
+  elementsWithDetails[]: elementId: ElementId, details: {?id: string, ?floorIndex: float, ?keepPosition: bool, ?layerIndex: float, ?drawIndex: float, ?typeSpecificDetails: TypeSpecificSettings}
   → executionResults: ExecutionResults
 
 ### SetElementInfoStrings
@@ -1788,12 +2189,11 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetCategoryValuesOfDefaults
 # Gets the category values (Structural Function, Position, Renovation Status ...) of the tool defaults of the given element types, the values new elements of the type get, optionally only for the given category types. A category the default has no value in is listed without categoryValueId; an element type without any of the requested categories gets an error item. The names are localized: use the type and the categoryValueId in scripts. (since 1.8.0)
   elementTypes: [ElementType], ?categories: [ElementCategoryType]
-  → categoryValuesOfDefaults: [{categoryValues: [{type: ElementCategoryType, categoryId: ElementCategoryId, ?categoryValueId: ElementCategoryValueId, ?name: string}]} | ErrorItem]
+  → categoryValuesOfDefaults: [DefaultCategoryValues | ErrorItem]
 
 ### SetCategoryValuesOfDefaults
 # Sets the category values (Structural Function, Position, Renovation Status ...) of the tool defaults of the given element types: the values new elements of the type get, as the Renovation palette does for the Renovation Status. Every given category value is set for every given element type, in a single undoable step, and read back. The value must belong to the given category, as GetElementCategories lists them. The executionResults have one item per element type and category value: for each element type, in the order of the input, one per item of categoryValues, in their order. An element type without that category, or a value Archicad did not keep, gets a failed execution result. The names are localized: use the type and the categoryValueId in scripts. With dryRun true nothing is changed and no undo step is created: the response has dryRun set to true, and each item that passes the checks made before writing gets wouldChange, with the default's value in the category now (oldValue) and the value a real run would set (newValue). (since 2.0.1)
-  elementTypes: [ElementType], ?dryRun: DryRun
-  categoryValues[]: type: ElementCategoryType, categoryValueId: ElementCategoryValueId
+  elementTypes: [ElementType], categoryValues: [DefaultCategoryValueData], ?dryRun: DryRun
   → ?dryRun: DryRunFlag, executionResults: ChangeExecutionResults
 
 ### SetCategoryValuesOfElements
@@ -1821,6 +2221,11 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   elements: Elements
   → snapPointsOfElements: [{snapPoints: [{coordinate: Coordinate3D, neigId: int, inIndex: int}]} | ErrorItem]
 
+### GetPolygonVertexIdsOfElements
+# Gets the polygon vertices of the given elements that have a polygon with vertex IDs (Slabs, Zones, Roofs, Meshes, Fills and others): for each point of the outline and of each hole, in the order GetDetailsOfElements returns them, its coordinate, its index in the element's polygon (inIndex), the vertex ID Archicad stores for it and the edge ID of the edge that starts at it. These are the inIndex and nodeId a witness point of CreateAssociativeDimensions needs to attach to a vertex (vertexId) or an edge (edgeId) of the polygon; the IDs are kept when vertices are inserted or deleted, so they cannot be worked out from the order of the points. The output is aligned with the input array of elements. (since 2.0.2)
+  elements: Elements
+  → polygonVertexIdsOfElements: [{contours: [{points: [{coordinate: Coordinate2D, inIndex: int, vertexId: int, ?edgeId: int}]}]} | ErrorItem]
+
 ### ConvertRevealOffsets
 # Converts the reveal depth offset of windows and doors placed in walls between the two references Archicad uses: measured from the core skin of a composite wall, or from the wall side. Give exactly one of coreOffset or sideOffset per opening; both values are returned. For walls with a basic structure the two values are equal. The output is aligned with the input array of openings. Available from Archicad 27. (since 1.7.3)
   openings: [OpeningRevealOffsetData]
@@ -1834,17 +2239,17 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetElementConnections
 # Gets the connections among the given elements: each pair of touching elements once, with the polygons of the surface where they touch, in world coordinates. The 3D model of the elements is generated with separate components in a temporary sight, so the 3D window is not changed. Also returns, aligned with the input array of elements, whether each element was found. Available from Archicad 28. (since 1.8.0)
   elements: Elements
-  → connections: [{elementId1: ElementId, elementId2: ElementId, polygons: [{coordinates: [Coordinate3D]}]}], executionResults: ExecutionResults
+  → connections: [ElementConnection], executionResults: ExecutionResults
 
 ### GetBodyMaterialsOfElements
 # Gets the building material of each body of the 3D model of the given elements. The 3D model is generated with separate components in a temporary sight, so a composite structure has one body per skin and the 3D window is not changed. The output is aligned with the input array of elements. Available from Archicad 28. (since 1.8.0)
   elements: Elements
-  → bodyMaterials: [{bodies: [{bodyIndex: int, ?buildingMaterialId: AttributeId, ?buildingMaterialName: string}]} | ErrorItem]
+  → bodyMaterials: [ElementBodyMaterials | ErrorItem]
 
 ### GetCutPolygonsOfElements
 # Cuts each body of the 3D model of the given elements with a plane and returns, for each body, its building material, the area of the cut surface and its polygons (outline and holes) in 2D coordinates of the plane. From Archicad 28 the 3D model is generated with separate components in a temporary sight, so a composite structure has one body per skin and the 3D window is not changed. Before Archicad 28 the bodies are those of the element's 3D model (a composite structure is one body) and their building materials are left out. The output is aligned with the input array of elements. (since 1.8.0)
-  elements: Elements, cutPlane: {basePoint: Coordinate3D, axisX: Coordinate3D, axisY: Coordinate3D, axisZ: Coordinate3D}
-  → cutPolygons: [{bodies: [{bodyIndex: int, ?buildingMaterialId: AttributeId, ?buildingMaterialName: string, area: float, polygons: [{polygonOutline: [Coordinate2D], holes: Holes2D}]}]} | ErrorItem]
+  elements: Elements, cutPlane: ElementCutPlane
+  → cutPolygons: [ElementCutPolygons | ErrorItem]
 
 ### GetElementAtCoordinate
 # Finds the element of the given polygonal type (for example Slab, Roof, Mesh, Zone or Hatch) at a coordinate of the floor plan of the current database, the way a click there would. Use the optional filters parameter (the values of FilterElements) to consider only, for example, the elements visible by layer, and the optional z parameter to give the elevation of the point. Returns found: false when there is no such element. Useful together with GetPointFromUser. (since 1.7.3)
@@ -1858,7 +2263,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetVisibleSkinStatus
 # Checks whether elements have a visible skin in a given Partial Structure Display mode (EntireStructure, CoreOnly, WithoutFinishes or StructureOnly), e.g. a finish-only slab has none in CoreOnly. The current window is not changed. The output is aligned with the input array of elements. (since 1.8.0)
-  elements: Elements, structureDisplay: "EntireStructure"|"CoreOnly"|"WithoutFinishes"|"StructureOnly"
+  elements: Elements, structureDisplay: PartialStructureDisplay
   → visibleSkinStatuses: [VisibleSkinStatus | ErrorItem]
 
 ### GetRoofPlanes
@@ -1889,7 +2294,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetSurfaceTypesOfElements
 # Gets the surface type of every polygon of the 3D model of the given elements, as ACAPI_Polygon_PolygonId2SurfaceType returns it: for each element its polygons with their body index, polygon index, polygon id and the numeric API_SurfaceTypeID value. The model is generated with separate components in a temporary sight, so the 3D window is not changed. The output is aligned with the input array of elements. Available from Archicad 28. (since 1.8.0)
   elements: Elements
-  → surfaceTypes: [{polygons: [{bodyIndex: int, polygonIndex: int, polygonId: int, surfaceType: int}]} | ErrorItem]
+  → surfaceTypes: [ElementSurfaceTypes | ErrorItem]
 
 ### Get3DModelCounts
 # Gets the number of components of each type (bodies, polygons, polygon edges, edges, vertices, normal vectors, materials and lights) in the 3D model Archicad currently holds. Bodies, materials and lights are counted with ACAPI_ModelAccess_GetNum; the polygons, polygon edges, edges, vertices and normal vectors, which that function refuses to count, are summed over the bodies. A type that cannot be counted gets an error item. Available from Archicad 27. (since 1.8.0)
@@ -1921,30 +2326,28 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → owners: [HierarchicalElementOwner | ErrorItem]
 
 ### GetElementFieldDefinitions
-# Lists every field of an element type's struct in the Archicad API (e.g. API_AngleDimensionType) that GetElementFields reads and SetElementFields writes (and GetFieldsOfElementDefaults and SetFieldsOfElementDefaults in the tool defaults): its path, JSON type, C++ kind, size and whether it is read-only. The list is generated from the Archicad 29 and 30 DevKit headers; other Archicad versions answer that it is not available. (since 2.0.1)
+# Lists every field of an element type's struct in the Archicad API (e.g. API_AngleDimensionType) that GetElementFields reads and SetElementFields writes (and GetFieldsOfElementDefaults and SetFieldsOfElementDefaults in the tool defaults): its path, JSON type, C++ kind, size and whether it is read-only, with the reason. The list is generated from the Archicad 29 and 30 DevKit headers; other Archicad versions answer that it is not available. (since 2.0.1)
   elementType: ElementType
-  → structName: string, fields: [{path: string, type: "number"|"boolean"|"integer"|"string"|"object", kind: "Real"|"Bool"|"SignedInt"|"UnsignedInt"|"CString"|"UString"|"AttributeIndex"|"Guid"|"OverriddenPen"|"OverriddenAttribute"|"UniStringPointer", size: int, readOnly: bool, ?variant: string}]
+  → structName: string, fields: [ElementFieldDefinition]
 
 ### GetElementFields
 # Reads fields of elements by their path in the element's struct in the Archicad API (e.g. note.noteFont of an angle dimension, u.planeRoof.angle of a roof): every field, or only the given ones. Reaches the settings the other commands do not return. (since 2.0.1)
   elements: Elements, ?fields: [string]
-  → elementFields: [{elementType: ElementType, structName: string, fields: object, ?missingFields: [string], ?inactiveFields: [string]} | ErrorItem]
+  → elementFields: [ElementFieldValues | ErrorItem]
 
 ### SetElementFields
-# Writes fields of elements by their path in the element's struct in the Archicad API (see GetElementFieldDefinitions), with ACAPI_Element_Change and a mask of exactly the given fields, in one undoable command. Each value is read back afterwards: one Archicad did not keep is reported as a failure that names the field and the value Archicad kept. (since 2.0.1)
-  ?dryRun: DryRun
-  elementsWithFields[]: elementId: ElementId, fields: object
+# Writes fields of elements by their path in the element's struct in the Archicad API (see GetElementFieldDefinitions), with ACAPI_Element_Change and a mask of exactly the given fields, in one undoable command. Each value is read back afterwards: one Archicad did not keep is reported as a failure that names the field and the value Archicad kept. A refusal or a value not kept also names the known condition behind it: the automatic story visibility (isAutoOnStoryVisibility), an arrowhead size or pen Archicad does not take, linked arrowheads, or a railing component Archicad generates from its node or segment. (since 2.0.1)
+  elementsWithFields: [ElementFieldsUpdate], ?dryRun: DryRun
   → executionResults: ExecutionResults, ?dryRun: DryRunFlag
 
 ### GetFieldsOfElementDefaults
 # Reads fields of the tool defaults of element types, the settings new elements of the type get, by their path in the element's struct in the Archicad API (see GetElementFieldDefinitions), e.g. thickness of the wall defaults: every field, or only the given ones. Reaches the default settings the other commands do not return. The list is generated from the Archicad 29 and 30 DevKit headers; other Archicad versions answer that it is not available. (since 2.0.1)
   elementTypes: [ElementType], ?fields: [string]
-  → fieldsOfElementDefaults: [{elementType: ElementType, structName: string, fields: object, ?missingFields: [string], ?inactiveFields: [string]} | ErrorItem]
+  → fieldsOfElementDefaults: [ToolDefaultFieldValues | ErrorItem]
 
 ### SetFieldsOfElementDefaults
 # Writes fields of the tool defaults of element types by their path in the element's struct in the Archicad API (see GetElementFieldDefinitions), with ACAPI_Element_ChangeDefaults and a mask of exactly the given fields: the elements created afterwards get them. Like the settings dialogs of the tools, it is not undoable. Each value is read back afterwards: one Archicad did not keep is reported as a failure that names the field and the value Archicad kept. A change Archicad refuses can still have written some of the given fields (seen with libInd, the library part, which Archicad refuses in the tool defaults): the failure names them. (since 2.0.1)
-  ?dryRun: DryRun
-  fieldsOfElementDefaults[]: elementType: ElementType, fields: object
+  fieldsOfElementDefaults: [ToolDefaultFieldsUpdate], ?dryRun: DryRun
   → executionResults: ExecutionResults, ?dryRun: DryRunFlag
 
 ### EditHierarchicalElement
@@ -2029,12 +2432,12 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetLinkedPropertyObjectsOfElements
 # Gets how property objects (the library parts of the old listing system) are linked to the given elements, or to the element defaults of the given element types: whether the property objects matching their criteria are linked, which of them match, and which one is assigned individually, each with the library part's index (the same as the index returned by GetAvailableLibraryParts), name and guid. The output is aligned with the input array of elements. (since 1.8.0)
-  elements: [{elementId: ElementId} | {elementType: ElementType}]
+  elements: [ElementIdArrayItem | PropertyObjectToolDefault]
   → linkedPropertyObjectsOfElements: [ElementLinkedPropertyObjects | ErrorItem]
 
 ### SetLinkedPropertyObjectsOfElements
 # Sets how property objects (the library parts of the old listing system) are linked to the given elements, or to the element defaults of the given element types: whether the property objects matching their criteria are linked, and which one is assigned individually (0 removes the individual assignment). A link that is not given stays unchanged. All changes are made in one undoable step. (since 1.8.0)
-  elementsWithLinkedPropertyObjects: [{elementId: ElementId, ?linkByCriteria: bool, ?individualLibraryPartIndex: int} | {elementType: ElementType, ?linkByCriteria: bool, ?individualLibraryPartIndex: int}]
+  elementsWithLinkedPropertyObjects: [LinkedPropertyObjectsByElement | LinkedPropertyObjectsByToolDefault]
   → executionResults: ExecutionResults
 
 ### UpdateZones
@@ -2053,7 +2456,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetCollisions
 # Detect collisions between the given two groups of elements. (since 1.2.2)
-  elementsGroup1: Elements, elementsGroup2: Elements, ?settings: {volumeTolerance: float, performSurfaceCheck: bool, surfaceTolerance: float}
+  elementsGroup1: Elements, elementsGroup2: Elements, ?settings: CollisionCheckSettings
   → collisions: [{elementId1: ElementId, elementId2: ElementId, hasBodyCollision: bool, hasClearenceCollision: bool}]
 
 ### HighlightElements
@@ -2079,7 +2482,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### SplitElements
 # Splits each given element along a line (the infinite line through its begin and end point, like Archicad's Split command). The original element keeps one part, copies of it (Drag a Copy, so they keep the layer, classifications, properties and every other setting) get the others; all are returned, the original first. Supports straight walls without doors, windows or openings, straight unslanted single segment beams without holes or openings, and lines (their arrows stay at the original ends), which are split in two, the original keeping the part from its begin point; and slabs, meshes without level lines or points, fills and single contour polylines, whose polygon (holes and arcs included) or points are cut along the line into one part per piece, the original keeping the largest piece (a polyline: the piece with its begin point). Slab edges keep their trim and side surface, the edges along the line are vertical; the corners a mesh gets on the line take their height from the edge they lie on. An element the line does not cross is reported as notCut, an unsupported one as an error naming its type. One undo step. (since 2.0.0)
   elements: Elements, line: {begin: Coordinate2D, end: Coordinate2D}
-  → results: [{elements: Elements} | {notCut: bool} | ErrorItem]
+  → results: [SplitElementParts | ElementNotSplit | ErrorItem]
 
 ### CopyElementsToDatabase
 # Copies 2D elements (lines, polylines, arcs, circles, splines, hotspots, texts, hatches, independent labels) from one database into another, e.g. from a worksheet into another worksheet, a detail or a layout, optionally moved by an offset. Returns the new elements in the order of the given ones. (since 2.0.0)
@@ -2165,17 +2568,26 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetURLReferencesOfElements
 # Gets the web link (URL reference) of the given elements: a URL with a description, shown in Archicad in the element's settings under Element Information > Link. An element without a link gets the error APIERR_NOUSERDATA. (since 1.8.0)
   elements: Elements
-  → urlReferences: [{url: string, description: string} | ErrorItem]
+  → urlReferences: [ElementURLReference | ErrorItem]
 
 ### SetURLReferencesOfElements
-# Sets the web link (URL reference) of the given elements: a URL with a description, shown in Archicad in the element's settings under Element Information > Link. Fails with APIERR_MOREUSER for an element that already holds a link. (since 1.8.0)
-  elementsWithURLReferences[]: elementId: ElementId, url: string, ?description: string
+# Sets the web link (URL reference) of the given elements: a URL with a description, shown in Archicad in the element's settings under Element Information > Link. Without a description the URL is used as the description. Fails with APIERR_MOREUSER for an element that already holds a link. (since 1.8.0)
+  elementsWithURLReferences: [ElementURLReferenceUpdate]
   → executionResults: ExecutionResults
 
 ### ChangeLibraryPartOfElements
 # Changes the library part of the given Object, Lamp, Window, Door, Skylight, Zone and symbol Label elements to another library part of the same type (Wall End parts for wall ends), given by name, index or guid, e.g. to replace missing library parts with ones from the loaded libraries. The elements themselves (guid, properties, classifications) are kept. Components of stairs and railings are not supported, even when they are reported as Objects. Optionally keeps the values of the GDL parameters with the same name and type, and the size (A and B). (since 1.8.0)
-  elementsWithLibraryPart[]: elementId: ElementId, libraryPart: {name: string} | {index: int} | {guid: string}, ?keepParameters: bool, ?keepSize: bool
+  elementsWithLibraryPart: [ElementLibraryPartChange]
   → executionResults: ExecutionResults
+
+### GetZoneStampOfDefaults
+# Returns the zone stamp of the Zone tool defaults, which every new Zone starts from: its library part index, name and main guid, and whether it is missing from the loaded libraries, together with the Zone Category of the defaults and that category's own zone stamp. A project from a template of an older Archicad can carry a default zone stamp that is not loaded; Archicad then refuses every CreateZones call, which SetZoneStampOfDefaults fixes. (since 2.0.2)
+  → stamp: ZoneStampOfDefaults, ?category: {categoryAttributeId: AttributeId, name: string, categoryCode: string, stampName: string, stampMainGuid: string, ?stampIndex: int}
+
+### SetZoneStampOfDefaults
+# Changes the zone stamp and/or the Zone Category of the Zone tool defaults. The zone stamp is given by name, index or guid (libraryPart), or taken from the Zone Category (useStampOfCategory); the defaults get the new stamp's own parameters. Returns the zone stamp read back. Use it when CreateZones fails because the default zone stamp is missing (see GetZoneStampOfDefaults); like a change in the Zone Settings dialog, it is saved with the project. (since 2.0.2)
+  ?libraryPart: LibraryPartNameIndexOrGuid, ?useStampOfCategory: bool, ?categoryAttributeId: AttributeId
+  → executionResult: ExecutionResult, ?stamp: ZoneStampOfDefaults
 
 ### GetCalculatedParametersOfCurtainWallSubElements
 # Gets the GDL parameters (name, type, value) of the given Curtain Wall Frame, Panel, Junction and Accessory elements as Archicad calculated them for their place in the curtain wall. GetGDLParametersOfElements returns the parameters the sub-element was set up with instead. (since 2.0.0)
@@ -2185,7 +2597,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetHotspotsOfElements
 # Gets the 2D hotspots of the given library part instances (Objects, Lamps, Windows, Doors, Skylights, Zones, Curtain Wall parts, etc.), in the library part's own coordinate system. For their positions in the project use GetSnapPointsOfElements. (since 1.8.0)
   elements: Elements
-  → hotspotsOfElements: [{hotspots: [Coordinate2D]} | ErrorItem]
+  → hotspotsOfElements: [ElementHotspots | ErrorItem]
 
 ### SetMarkerLibraryPartOfElements
 # Changes which library part the marker of the given Window and Door elements uses, given by its name (find the available ones with GetAvailableLibraryParts); only a marker library part for the opening's type is accepted. The marker gets the new library part's default parameters, which SetMarkerParametersOfElements can change afterwards; the opening's own settings are left as they are. (since 2.0.0)
@@ -2208,13 +2620,13 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → elements: ElementIdsOrErrors
 
 ### CreateBeams
-# Creates Beam elements based on the given parameters. Takes the same cut fill pens, cover fill and holes as ModifyBeams, besides the position, shape, slant and cross section; settings not given come from the Beam tool defaults or the favorite. Both commands take the same segments array, which sets the cross section, taper and length of single segments. Not written by either command: the surfaces of the beam segments, and the cut fill pens before Archicad 27. (since 1.4.0)
+# Creates Beam elements based on the given parameters. Takes the same cut fill pens, cover fill and holes as ModifyBeams, besides the position, shape, slant and cross section; settings not given come from the Beam tool defaults or the favorite. Both commands take the same segments array, which sets the cross section, taper, length and surfaces of single segments. Not written by either command: the cut fill pens before Archicad 27. (since 1.4.0)
   beamsData[]: ?favoriteName: string, ?id: string, ?layerIndex: int, begCoordinate: Coordinate2D, endCoordinate: Coordinate2D, ?floorIndex: int, zCoordinate: float, ?offset: float, ?slantAngle: float, ?isSlanted: bool, ?profileAngle: float, ?arcAngle: float, ?verticalCurveHeight: float, ?width: float, ?height: float, ?anchorPoint: BeamAnchorPoint, ?circleBased: bool, ?isWidthAndHeightLinked: bool, ?buildingMaterialId: AttributeId, ?profileId: AttributeId, ?segmentCount: int, ?segments: [BeamSegmentModification], ?holes: [BeamHoleModification], ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?coverFill: CoverFill
   → elements: ElementIdsOrErrors
 
 ### CreateStairs
-# Creates Stair elements based on the given baseline and parameters, optionally with the segment type of each baseline edge and the turn at each baseline point (landings and winders), and with curved baseline edges (baseLineArcs) for curved and spiral stairs. Accepts the same settings as ModifyStairs: the step values with their locks, the top link (relativeTopStory, topOffset), the Rules and Standards, the headroom, the finish and structure visibility, the extra treads, the walking line, the numbering, the walking direction, and the tread, riser and structure settings of the flights and the landings (with the monolith data of a Monolith structure and the stringer data of a Side one), and the floor plan and reflected ceiling plan display (shown stories and components, the symbol on each story, the break line and the line type, pen and fill overrides), and the line types, pens and fills of the structure symbols (structureSymbols, monolithStructureSymbols) with their visibility on the stories (structureVisibilityOnStories); settings not given come from the Stair tool defaults or the favorite. Archicad lays out the boundaries and the walking lines from the baseline and the flight width, and the API cannot write them: an item that gives one is refused with an error that says so. (since 1.5.0)
-  stairsData[]: ?favoriteName: string, ?id: string, baseLinePoints: [Coordinate2D], ?baselinePosition: "Left"|"Right"|"Center", ?baselineOffset: float, zCoordinate: float, ?floorIndex: int, ?totalHeight: float, ?flightWidth: float, ?stepNum: int, ?riserHeight: float, ?treadDepth: float, ?baseLineEdges: [StairBaseLineEdge], ?baseLineVertices: [StairBaseLineVertex], ?baseLineArcs: [PolyArc], ?relativeTopStory: int, ?topOffset: float, ?rules: StairRules, ?headroom: StairHeadroom, ?treadDepthLocked: bool, ?totalHeightLocked: bool, ?finishVisible: bool, ?extraTopTread: bool, ?extraBottomTread: bool, ?walkingLinePosition: "Left"|"Right"|"Center"|"Auto", ?walkingLineOffset: float, ?walkingLineSymbolPosition: "Auto"|"Center"|"Custom", ?numberingType: "Treads"|"Risers", ?inputDirection: "Upward"|"Inverse", ?uniformFinish: bool, ?uniformMonolithAttributes: bool, ?uniformDrainings: bool, ?structureVisibility: bool, ?stairDisplayType: "Custom"|"ByModelViewOptions", ?floorPlanLayout: StairLayoutSettings, ?reflectedCeilingPlanLayout: StairLayoutSettings, ?structureSymbols: [StairStructureSymbolSettings], ?monolithStructureSymbols: [StairMonolithStructureSymbolSettings], ?structureVisibilityOnStories: [StairStructureVisibilitySettings], ?treads: [{role: "Run"|"Landing", ?visible: bool, ?thickness: float, ?offset: float, ?nosingType: "ByValue"|"BySlanting", ?nosingValue: float, ?nosingSlant: float}], ?risers: [{role: "Run"|"Landing", ?visible: bool, ?thickness: float, ?offset: float, ?crossSection: "Simple"|"Slanted", ?angle: float, ?position: "OnTread"|"BehindTread"}], ?structures: [{role: "Run"|"Landing", side: "LeftSide"|"RightSide"|"UnderSide", ?visible: bool, ?structureType: "Side"|"Monolith"|"BeamSupport"|"CantileveredSupport", ?bottomType: "Stepped"|"Flat"|"Smooth", ?thickness: float, ?horizontalThickness: float, ?monolith: StairMonolithStructureSettings, ?sideStair: StairSideStructureSettings}], ?leftBoundary: StairOutlineNotWritable, ?rightBoundary: StairOutlineNotWritable, ?walkingLine: StairOutlineNotWritable, ?customWalkingLine: StairOutlineNotWritable, ?centerWalkingLine: StairOutlineNotWritable
+# Creates Stair elements based on the given baseline and parameters, optionally with the segment type of each baseline edge and the turn at each baseline point (landings and winders), and with curved baseline edges (baseLineArcs) for curved and spiral stairs. Accepts the same settings as ModifyStairs: the step values with their locks, the top link (relativeTopStory, topOffset), the Rules and Standards, the headroom, the finish and structure visibility, the extra treads, the walking line, the numbering, the walking direction, and the tread, riser and structure settings of the flights and the landings (with the monolith data of a Monolith structure and the stringer data of a Side one), and the floor plan and reflected ceiling plan display (shown stories and components, the symbol on each story, the break line and the line type, pen and fill overrides), and the line types, pens and fills of the structure symbols (structureSymbols, monolithStructureSymbols) with their visibility on the stories (structureVisibilityOnStories); settings not given come from the Stair tool defaults or the favorite. A given walking direction or walking line is read back: a stair Archicad did not keep it on is deleted again and its item fails with what Archicad made of it. Archicad lays out the boundaries and the walking lines from the baseline and the flight width, and the API cannot write them: an item that gives one is refused with an error that says so. (since 1.5.0)
+  stairsData[]: ?favoriteName: string, ?id: string, ?layerIndex: int, baseLinePoints: [Coordinate2D], ?baselinePosition: "Left"|"Right"|"Center", ?baselineOffset: float, zCoordinate: float, ?floorIndex: int, ?totalHeight: float, ?flightWidth: float, ?stepNum: int, ?riserHeight: float, ?treadDepth: float, ?baseLineEdges: [StairBaseLineEdge], ?baseLineVertices: [StairBaseLineVertex], ?baseLineArcs: [PolyArc], ?relativeTopStory: int, ?topOffset: float, ?rules: StairRules, ?headroom: StairHeadroom, ?treadDepthLocked: bool, ?totalHeightLocked: bool, ?finishVisible: bool, ?extraTopTread: bool, ?extraBottomTread: bool, ?walkingLinePosition: "Left"|"Right"|"Center"|"Auto", ?walkingLineOffset: float, ?walkingLineSymbolPosition: "Auto"|"Center"|"Custom", ?numberingType: "Treads"|"Risers", ?inputDirection: "Upward"|"Inverse", ?uniformFinish: bool, ?uniformMonolithAttributes: bool, ?uniformDrainings: bool, ?structureVisibility: bool, ?stairDisplayType: "Custom"|"ByModelViewOptions", ?floorPlanLayout: StairLayoutSettings, ?reflectedCeilingPlanLayout: StairLayoutSettings, ?structureSymbols: [StairStructureSymbolSettings], ?monolithStructureSymbols: [StairMonolithStructureSymbolSettings], ?structureVisibilityOnStories: [StairStructureVisibilitySettings], ?treads: [{role: "Run"|"Landing", ?visible: bool, ?thickness: float, ?offset: float, ?nosingType: "ByValue"|"BySlanting", ?nosingValue: float, ?nosingSlant: float}], ?risers: [{role: "Run"|"Landing", ?visible: bool, ?thickness: float, ?offset: float, ?crossSection: "Simple"|"Slanted", ?angle: float, ?position: "OnTread"|"BehindTread"}], ?structures: [{role: "Run"|"Landing", side: "LeftSide"|"RightSide"|"UnderSide", ?visible: bool, ?structureType: "Side"|"Monolith"|"BeamSupport"|"CantileveredSupport", ?bottomType: "Stepped"|"Flat"|"Smooth", ?thickness: float, ?horizontalThickness: float, ?monolith: StairMonolithStructureSettings, ?sideStair: StairSideStructureSettings}], ?leftBoundary: StairOutlineNotWritable, ?rightBoundary: StairOutlineNotWritable, ?walkingLine: StairOutlineNotWritable, ?customWalkingLine: StairOutlineNotWritable, ?centerWalkingLine: StairOutlineNotWritable
   → elements: ElementIdsOrErrors
 
 ### SolveStairBaseline
@@ -2299,17 +2711,17 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### CreateShells
 # Creates extruded, revolved and ruled Shell elements from profile polylines, with thickness, structure, an optional clipping contour and holes. (since 2.0.0)
-  shellsData[]: ?favoriteName: string, ?id: string, shellClass: "Extruded"|"Revolved"|"Ruled", ?floorIndex: int, ?basePlane: CoordinateSystem3D, profile: ShellProfile, ?thickness: float, ?isFlipped: bool, ?structureType: RoofStructureType, ?buildingMaterialId: AttributeId, ?compositeId: AttributeId, ?extrusionVector: Coordinate3D, ?extrusionStart: Coordinate3D, ?shapePlaneTilt: float, ?begPlaneTilt: float, ?endPlaneTilt: float, ?slantAngle: float, ?axis: CoordinateSystem3D, ?revolutionAngle: float, ?beginAngle: float, ?distortionAngle: float, ?segmentsByCircle: int, ?secondProfile: ShellProfile, ?profilePlane: CoordinateSystem3D, ?secondProfilePlane: CoordinateSystem3D, ?morphingRule: "Paired"|"Smooth", ?contour: ShellCutPolygon, ?holes: [ShellCutPolygon], ?begShapeEdgeTrim: ShellEdgeTrim, ?endShapeEdgeTrim: ShellEdgeTrim, ?begSideEdgeTrim: ShellEdgeTrim, ?endSideEdgeTrim: ShellEdgeTrim
+  shellsData[]: ?favoriteName: string, ?id: string, shellClass: ShellClass, ?floorIndex: int, ?basePlane: CoordinateSystem3D, profile: ShellProfile, ?thickness: float, ?isFlipped: bool, ?structureType: RoofStructureType, ?buildingMaterialId: AttributeId, ?compositeId: AttributeId, ?extrusionVector: Coordinate3D, ?extrusionStart: Coordinate3D, ?shapePlaneTilt: float, ?begPlaneTilt: float, ?endPlaneTilt: float, ?slantAngle: float, ?axis: CoordinateSystem3D, ?revolutionAngle: float, ?beginAngle: float, ?distortionAngle: float, ?segmentsByCircle: int, ?secondProfile: ShellProfile, ?profilePlane: CoordinateSystem3D, ?secondProfilePlane: CoordinateSystem3D, ?morphingRule: ShellMorphingRule, ?contour: ShellCutPolygon, ?holes: [ShellCutPolygon], ?begShapeEdgeTrim: ShellEdgeTrim, ?endShapeEdgeTrim: ShellEdgeTrim, ?begSideEdgeTrim: ShellEdgeTrim, ?endSideEdgeTrim: ShellEdgeTrim
   → elements: ElementIdsOrErrors
 
 ### CreateSkylights
 # Creates Skylight elements with a roof or shell owner and a floor plan anchor position. It takes the same settings as ModifySkylights (anchor point, fix mode, width, height, azimuth and elevation angles, mirroring, floor plan display, pens, line types, section fill, surface and the library part flags) and optionally a library part; the settings not given come from the Skylight tool defaults or a favorite. Surface placement is handled by Archicad and has not yet been verified for this command. (since 2.0.0)
-  skylightsData[]: ?favoriteName: string, ?id: string, ownerId: ElementId, ?libraryPartName: string, anchorPosition: Coordinate2D, ?anchorPoint: "BottomCenter"|"BottomLeft"|"BottomRight"|"TopCenter"|"TopLeft"|"TopRight", ?fixMode: "Horizontal"|"Vertical", ?width: float, ?height: float, ?azimuthAngle: float, ?elevationAngle: float, ?reflected: bool, ?displayOption: DisplayOption, ?pen: int, ?lineTypeId: AttributeId, ?cutLineTypeId: AttributeId, ?sectionFillId: AttributeId, ?sectionFillPen: int, ?sectionFillBackgroundPen: int, ?sectionContourPen: int, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?belowViewLinePen: int, ?belowViewLineTypeId: AttributeId, ?surfaceId: AttributeId, ?useObjectPens: bool, ?useObjectLineTypes: bool, ?useObjectMaterials: bool, ?useObjectSectionAttributes: bool
+  skylightsData[]: ?favoriteName: string, ?id: string, ownerId: ElementId, ?libraryPartName: string, anchorPosition: Coordinate2D, ?anchorPoint: SkylightAnchorPoint, ?fixMode: SkylightFixMode, ?width: float, ?height: float, ?azimuthAngle: float, ?elevationAngle: float, ?reflected: bool, ?displayOption: DisplayOption, ?pen: int, ?lineTypeId: AttributeId, ?cutLineTypeId: AttributeId, ?sectionFillId: AttributeId, ?sectionFillPen: int, ?sectionFillBackgroundPen: int, ?sectionContourPen: int, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?belowViewLinePen: int, ?belowViewLineTypeId: AttributeId, ?surfaceId: AttributeId, ?useObjectPens: bool, ?useObjectLineTypes: bool, ?useObjectMaterials: bool, ?useObjectSectionAttributes: bool
   → elements: ElementIdsOrErrors
 
 ### ModifySkylights
 # Modifies Skylight elements: anchor position and anchor point, fix mode, width, height, azimuth and elevation angles, mirroring, floor plan display option, pens, line types, section fill and pens, surface and the use-the-library-part's-settings flags - the same settings CreateSkylights takes and GetDetailsOfElements returns. Only the given settings change. Not written by this command: the owner roof or shell, the anchor level and the vertical link (Archicad places the skylight on its owner), the plane of a multi-plane roof it sits on, the dimension marker (a separate element) and the library part's own parameters (use SetGDLParametersOfElements). Archicad may set the elevation angle again from the owner. (since 2.0.0)
-  skylightsWithDetails[]: elementId: ElementId, ?anchorPosition: Coordinate2D, ?anchorPoint: "BottomCenter"|"BottomLeft"|"BottomRight"|"TopCenter"|"TopLeft"|"TopRight", ?fixMode: "Horizontal"|"Vertical", ?width: float, ?height: float, ?azimuthAngle: float, ?elevationAngle: float, ?reflected: bool, ?displayOption: DisplayOption, ?pen: int, ?lineTypeId: AttributeId, ?cutLineTypeId: AttributeId, ?sectionFillId: AttributeId, ?sectionFillPen: int, ?sectionFillBackgroundPen: int, ?sectionContourPen: int, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?belowViewLinePen: int, ?belowViewLineTypeId: AttributeId, ?surfaceId: AttributeId, ?useObjectPens: bool, ?useObjectLineTypes: bool, ?useObjectMaterials: bool, ?useObjectSectionAttributes: bool
+  skylightsWithDetails[]: elementId: ElementId, ?anchorPosition: Coordinate2D, ?anchorPoint: SkylightAnchorPoint, ?fixMode: SkylightFixMode, ?width: float, ?height: float, ?azimuthAngle: float, ?elevationAngle: float, ?reflected: bool, ?displayOption: DisplayOption, ?pen: int, ?lineTypeId: AttributeId, ?cutLineTypeId: AttributeId, ?sectionFillId: AttributeId, ?sectionFillPen: int, ?sectionFillBackgroundPen: int, ?sectionContourPen: int, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?belowViewLinePen: int, ?belowViewLineTypeId: AttributeId, ?surfaceId: AttributeId, ?useObjectPens: bool, ?useObjectLineTypes: bool, ?useObjectMaterials: bool, ?useObjectSectionAttributes: bool
   → executionResults: ExecutionResults
 
 ### CreateRailings
@@ -2328,23 +2740,23 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → elements: ElementIdsOrErrors
 
 ### CreateAssociativeDimensions
-# Creates associative dimensions from explicit witness point references: linear by default, or cumulative, baseline or elevation dimensions (appearance). A witness point can also be static, given by its coordinate instead of an element. (since 1.4.0)
-  dimensionsData[]: ?favoriteName: string, ?layerIndex: int, ?textHeight: float, ?textPen: int, ?textFrame: bool, ?textStyle: DimensionTextStyle, ?appearance: "Linear"|"Cumulative"|"Baseline"|"Elevation", ?elevationOrigin: DimensionOrigin, ?elevationMarker: DimensionElevationMarker, ?linePen: int, ?marker: DimensionMarker, ?textPlacement: DimensionTextPlacement, ?defaultWitnessForm: "None"|"Small"|"Large"|"Fix", ?defaultWitnessVal: float, ?staticDimension: bool, ?onlyDimensionText: bool, ?openingHeightsInChain: bool, ?openingHeightsNominal: bool, ?layeredElementDimensions: LayeredElementDimensions, referencePoint: Coordinate2D, direction: Coordinate2D, ?floorIndex: float, witnessPoints: [AssociativeWitnessPoint]
+# Creates associative dimensions from explicit witness point references: linear by default, or cumulative, baseline or elevation dimensions (appearance). A witness point can also be static, given by its coordinate instead of an element. The settings are those ModifyAssociativeDimensions takes; a new dimension that did not keep its textBox, textFillOrder, textPlacement.advanced, elevationMarker.circleFill, clipDimensionLine, clipWitnessLine or witnessExtensionLine fails with the settings named and is deleted again. (since 1.4.0)
+  dimensionsData[]: ?favoriteName: string, ?layerIndex: int, ?textHeight: float, ?textPen: int, ?textFrame: bool, ?textStyle: DimensionTextStyle, ?appearance: "Linear"|"Cumulative"|"Baseline"|"Elevation", ?elevationOrigin: DimensionOrigin, ?elevationMarker: DimensionElevationMarker, ?linePen: int, ?marker: DimensionMarker, ?textPlacement: DimensionTextPlacement, ?defaultWitnessForm: "None"|"Small"|"Large"|"Fix", ?defaultWitnessVal: float, ?staticDimension: bool, ?onlyDimensionText: bool, ?openingHeightsInChain: bool, ?openingHeightsNominal: bool, ?layeredElementDimensions: LayeredElementDimensions, ?textBox: DimensionNote, ?textFillOrder: "UnderDimensionLine"|"AboveDimensionLine", ?clipDimensionLine: bool, ?clipWitnessLine: bool, ?witnessExtensionLine: DimensionWitnessExtensionLine, referencePoint: Coordinate2D, direction: Coordinate2D, ?floorIndex: float, witnessPoints: [AssociativeWitnessPoint]
   → elements: ElementIdsOrErrors
 
 ### CreateAssociativeDimensionsOnSection
 # Creates associative dimensions on section elements using common wall, slab, beam, column, door and window presets: linear by default, or cumulative, baseline or elevation dimensions (appearance), e.g. level marks. The preset points of multiple section elements can be merged into one continuous dimension chain via sectionElementIds. For Opening tool elements, which Archicad does not associate with dimensions, the OpeningEdges preset places fixed points at their edges instead. (since 1.4.0)
-  dimensionsData[]: ?favoriteName: string, ?layerIndex: int, ?textHeight: float, ?textPen: int, ?textFrame: bool, ?textStyle: DimensionTextStyle, ?appearance: "Linear"|"Cumulative"|"Baseline"|"Elevation", ?elevationOrigin: DimensionOrigin, ?elevationMarker: DimensionElevationMarker, ?linePen: int, ?marker: DimensionMarker, ?textPlacement: DimensionTextPlacement, ?defaultWitnessForm: "None"|"Small"|"Large"|"Fix", ?defaultWitnessVal: float, ?staticDimension: bool, ?onlyDimensionText: bool, ?openingHeightsInChain: bool, ?openingHeightsNominal: bool, ?layeredElementDimensions: LayeredElementDimensions, ?sectionElementId: ElementId, ?sectionElementIds: [ElementId], referencePoint: Coordinate2D, preset: "WallCompositeFaces"|"WallSkinBorders"|"SlabCompositeFaces"|"SlabSkinBorders"|"BeamOrColumnRefLineEndPoints"|"BeamOrColumnBoundingBoxCorners"|"DoorWindowWallHoleCorners"|"DoorWindowModelHotspots"|"OpeningEdges", ?direction: Coordinate2D, ?skinBorderIndices: [int], ?beginPlane: bool, ?totalSizePlane: bool, ?placeOnTop: bool
+  dimensionsData[]: ?favoriteName: string, ?layerIndex: int, ?textHeight: float, ?textPen: int, ?textFrame: bool, ?textStyle: DimensionTextStyle, ?appearance: "Linear"|"Cumulative"|"Baseline"|"Elevation", ?elevationOrigin: DimensionOrigin, ?elevationMarker: DimensionElevationMarker, ?linePen: int, ?marker: DimensionMarker, ?textPlacement: DimensionTextPlacement, ?defaultWitnessForm: "None"|"Small"|"Large"|"Fix", ?defaultWitnessVal: float, ?staticDimension: bool, ?onlyDimensionText: bool, ?openingHeightsInChain: bool, ?openingHeightsNominal: bool, ?layeredElementDimensions: LayeredElementDimensions, ?textBox: DimensionNote, ?textFillOrder: "UnderDimensionLine"|"AboveDimensionLine", ?clipDimensionLine: bool, ?clipWitnessLine: bool, ?witnessExtensionLine: DimensionWitnessExtensionLine, ?sectionElementId: ElementId, ?sectionElementIds: [ElementId], referencePoint: Coordinate2D, preset: "WallCompositeFaces"|"WallSkinBorders"|"SlabCompositeFaces"|"SlabSkinBorders"|"BeamOrColumnRefLineEndPoints"|"BeamOrColumnBoundingBoxCorners"|"DoorWindowWallHoleCorners"|"DoorWindowModelHotspots"|"OpeningEdges", ?direction: Coordinate2D, ?skinBorderIndices: [int], ?beginPlane: bool, ?totalSizePlane: bool, ?placeOnTop: bool
   → elements: ElementIdsOrErrors
 
 ### CreateWallThicknessDimensions
 # Creates associative wall thickness dimensions for the given walls. (since 1.4.0)
-  dimensionsData[]: ?favoriteName: string, ?layerIndex: int, ?textHeight: float, ?textPen: int, ?textFrame: bool, ?textStyle: DimensionTextStyle, ?appearance: "Linear"|"Cumulative"|"Baseline"|"Elevation", ?elevationOrigin: DimensionOrigin, ?elevationMarker: DimensionElevationMarker, ?linePen: int, ?marker: DimensionMarker, ?textPlacement: DimensionTextPlacement, ?defaultWitnessForm: "None"|"Small"|"Large"|"Fix", ?defaultWitnessVal: float, ?staticDimension: bool, ?onlyDimensionText: bool, ?openingHeightsInChain: bool, ?openingHeightsNominal: bool, ?layeredElementDimensions: LayeredElementDimensions, wallId: ElementId, referencePoint: Coordinate2D, direction: Coordinate2D
+  dimensionsData[]: ?favoriteName: string, ?layerIndex: int, ?textHeight: float, ?textPen: int, ?textFrame: bool, ?textStyle: DimensionTextStyle, ?appearance: "Linear"|"Cumulative"|"Baseline"|"Elevation", ?elevationOrigin: DimensionOrigin, ?elevationMarker: DimensionElevationMarker, ?linePen: int, ?marker: DimensionMarker, ?textPlacement: DimensionTextPlacement, ?defaultWitnessForm: "None"|"Small"|"Large"|"Fix", ?defaultWitnessVal: float, ?staticDimension: bool, ?onlyDimensionText: bool, ?openingHeightsInChain: bool, ?openingHeightsNominal: bool, ?layeredElementDimensions: LayeredElementDimensions, ?textBox: DimensionNote, ?textFillOrder: "UnderDimensionLine"|"AboveDimensionLine", ?clipDimensionLine: bool, ?clipWitnessLine: bool, ?witnessExtensionLine: DimensionWitnessExtensionLine, wallId: ElementId, referencePoint: Coordinate2D, direction: Coordinate2D
   → elements: ElementIdsOrErrors
 
 ### ModifyAssociativeDimensions
-# Changes the settings of existing linear dimensions (the Dimension tool's elements, also in sections): the dimension type, the elevation origin and elevation marker, the line pen, the marker type, pen and size, the text placement method, the text height, pen, frame, font and style (bold, italic, underline) and the witness line form and value, with the same keys as the dimension creation commands. The text and witness line settings are applied to every witness point. witnessPointTexts sets the text of single witness points: the measured value or a custom text (which can contain the measured value), superscript, the text position and the reset to the automatic text position; GetDetailsOfElements reads them back with the same keys. Not written: the witness points, the dimension line position and direction (use MoveElements), the witness extension line and the hole and composite wall dimensioning settings. (since 2.0.0)
-  dimensionsWithDetails[]: elementId: ElementId, ?witnessPointTexts: [DimensionWitnessPointText], ?textHeight: float, ?textPen: int, ?textFrame: bool, ?textStyle: DimensionTextStyle, ?appearance: "Linear"|"Cumulative"|"Baseline"|"Elevation", ?elevationOrigin: DimensionOrigin, ?elevationMarker: DimensionElevationMarker, ?linePen: int, ?marker: DimensionMarker, ?textPlacement: DimensionTextPlacement, ?defaultWitnessForm: "None"|"Small"|"Large"|"Fix", ?defaultWitnessVal: float, ?staticDimension: bool, ?onlyDimensionText: bool, ?openingHeightsInChain: bool, ?openingHeightsNominal: bool, ?layeredElementDimensions: LayeredElementDimensions
+# Changes the settings of existing linear dimensions (the Dimension tool's elements, also in sections): the dimension type, the elevation origin and elevation marker, the line pen, the marker type, pen and size, the text placement method, the text height, pen, frame, font and style (bold, italic, underline), the text box of the texts (textBox, DimensionNote: angle, background, frame, alignment and leader line style), the drawing order of the texts' fill (textFillOrder, from Archicad 27), the witness line form and value, the witness extension line and the clipping of the dimension and witness lines (witnessExtensionLine, clipDimensionLine, clipWitnessLine, from Archicad 30), the opening heights and the layered element dimensioning, with the same keys as the dimension creation commands. The text and witness line settings are applied to every witness point. witnessPointTexts sets the text of single witness points: the measured value or a custom text (which can contain the measured value), superscript, the text position and the reset to the automatic text position; GetDetailsOfElements reads them back with the same keys. The dimension is read back, and a setting Archicad did not keep fails the item. Not written: the witness points, the dimension line position and direction (use MoveElements). (since 2.0.0)
+  dimensionsWithDetails[]: elementId: ElementId, ?witnessPointTexts: [DimensionWitnessPointText], ?textHeight: float, ?textPen: int, ?textFrame: bool, ?textStyle: DimensionTextStyle, ?appearance: "Linear"|"Cumulative"|"Baseline"|"Elevation", ?elevationOrigin: DimensionOrigin, ?elevationMarker: DimensionElevationMarker, ?linePen: int, ?marker: DimensionMarker, ?textPlacement: DimensionTextPlacement, ?defaultWitnessForm: "None"|"Small"|"Large"|"Fix", ?defaultWitnessVal: float, ?staticDimension: bool, ?onlyDimensionText: bool, ?openingHeightsInChain: bool, ?openingHeightsNominal: bool, ?layeredElementDimensions: LayeredElementDimensions, ?textBox: DimensionNote, ?textFillOrder: "UnderDimensionLine"|"AboveDimensionLine", ?clipDimensionLine: bool, ?clipWitnessLine: bool, ?witnessExtensionLine: DimensionWitnessExtensionLine
   → executionResults: ExecutionResults
 
 ### GetDimensionData
@@ -2425,13 +2837,13 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### CreateObjects
 # Creates Object elements based on the given parameters. A library part named in libraryPartName starts from its own default size and GDL parameters, not from those of the part the Object tool holds; the dimensions and the GDL parameters given (by name, in parameters) override them. layerIndex places the element on a layer. With databaseId the objects are placed in that database, e.g. a worksheet, instead of the current one. (since 1.0.7)
   ?databaseId: DatabaseId
-  objectsData[]: libraryPartName: string, coordinates: Coordinate3D, ?dimensions: Dimensions3D, ?angle: float, ?pen: int, ?lineTypeId: AttributeId, ?surfaceId: AttributeId, ?sectionFillId: AttributeId, ?sectionFillPen: int, ?sectionFillBackgroundPen: int, ?sectionContourPen: int, ?useObjectPens: bool, ?useObjectLineTypes: bool, ?useObjectMaterials: bool, ?useObjectSectionAttributes: bool, ?reflected: bool, ?useFixSize: bool, ?fixPoint: int, ?offset: Coordinate2D, ?useFixedAngle: bool, ?isAutoOnStoryVisibility: bool, ?visibility: StoryVisibility, ?linkToSettings: LinkToSettings, ?floorIndex: int, ?favoriteName: string, ?id: string, ?parameters: [{name: string, value: any}], ?layerIndex: int
+  objectsData[]: libraryPartName: string, coordinates: Coordinate3D, ?dimensions: Dimensions3D, ?angle: float, ?pen: int, ?lineTypeId: AttributeId, ?surfaceId: AttributeId, ?sectionFillId: AttributeId, ?sectionFillPen: int, ?sectionFillBackgroundPen: int, ?sectionContourPen: int, ?useObjectPens: bool, ?useObjectLineTypes: bool, ?useObjectMaterials: bool, ?useObjectSectionAttributes: bool, ?reflected: bool, ?useFixSize: bool, ?fixPoint: int, ?offset: Coordinate2D, ?useFixedAngle: bool, ?isAutoOnStoryVisibility: bool, ?visibility: StoryVisibility, ?linkToSettings: LinkToSettings, ?floorIndex: int, ?favoriteName: string, ?id: string, ?parameters: [ElementGDLParameterData], ?layerIndex: int
   → elements: ElementIdsOrErrors
 
 ### CreateLamps
 # Creates Lamp elements based on the given parameters. A library part named in libraryPartName starts from its own default size and GDL parameters, not from those of the part the Lamp tool holds; the dimensions and the GDL parameters given (by name, in parameters) override them. layerIndex places the element on a layer. With databaseId the lamps are placed in that database, e.g. a worksheet, instead of the current one. (since 1.5.0)
   ?databaseId: DatabaseId
-  lampsData[]: libraryPartName: string, coordinates: Coordinate3D, ?dimensions: Dimensions3D, ?angle: float, ?pen: int, ?lineTypeId: AttributeId, ?surfaceId: AttributeId, ?sectionFillId: AttributeId, ?sectionFillPen: int, ?sectionFillBackgroundPen: int, ?sectionContourPen: int, ?useObjectPens: bool, ?useObjectLineTypes: bool, ?useObjectMaterials: bool, ?useObjectSectionAttributes: bool, ?reflected: bool, ?useFixSize: bool, ?fixPoint: int, ?offset: Coordinate2D, ?useFixedAngle: bool, ?isAutoOnStoryVisibility: bool, ?visibility: StoryVisibility, ?linkToSettings: LinkToSettings, ?lightColor: ColorRGB, ?lightIsOn: bool, ?floorIndex: int, ?favoriteName: string, ?id: string, ?parameters: [{name: string, value: any}], ?layerIndex: int
+  lampsData[]: libraryPartName: string, coordinates: Coordinate3D, ?dimensions: Dimensions3D, ?angle: float, ?pen: int, ?lineTypeId: AttributeId, ?surfaceId: AttributeId, ?sectionFillId: AttributeId, ?sectionFillPen: int, ?sectionFillBackgroundPen: int, ?sectionContourPen: int, ?useObjectPens: bool, ?useObjectLineTypes: bool, ?useObjectMaterials: bool, ?useObjectSectionAttributes: bool, ?reflected: bool, ?useFixSize: bool, ?fixPoint: int, ?offset: Coordinate2D, ?useFixedAngle: bool, ?isAutoOnStoryVisibility: bool, ?visibility: StoryVisibility, ?linkToSettings: LinkToSettings, ?lightColor: ColorRGB, ?lightIsOn: bool, ?floorIndex: int, ?favoriteName: string, ?id: string, ?parameters: [ElementGDLParameterData], ?layerIndex: int
   → elements: ElementIdsOrErrors
 
 ### GetGridElementDefaults
@@ -2454,7 +2866,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → elements: ElementIdsOrErrors
 
 ### CreateLabels
-# Creates Label elements based on the given parameters, optionally on a given layer. A Symbol label can name its label library part in libraryPartName; it starts from the Symbol label settings of the Label tool default or of the favorite in favoriteName. (since 1.2.6)
+# Creates Label elements based on the given parameters, optionally on a given layer. A Symbol label can name its label library part in libraryPartName; it starts from the Symbol label settings of the Label tool default or of the favorite in favoriteName. A text label given neither text nor runs keeps the content of the favorite or of the Label tool's current settings, autotext included; with parentElementId and no coordinates this is Document > Label Selected Items: an associative label at its default position. (since 1.2.6)
   ?databaseId: DatabaseId
   labelsData[]: ?favoriteName: string, ?id: string, ?layerIndex: int, ?parentElementId: ElementId, ?labelClass: LabelClass, ?libraryPartName: string, ?text: string, ?runs: [TextRunDetails], ?style: TextStyleSettableDetails, ?symbolStyle: LabelSymbolStyleSettableDetails, ?leaderLine: LabelLeaderLineSettableDetails, ?textWay: LabelTextDirection, ?begCoordinate: Coordinate2D, ?midCoordinate: Coordinate2D, ?endCoordinate: Coordinate2D, ?floorInd: float
   → elements: ElementIdsOrErrors
@@ -2466,30 +2878,35 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → elements: ElementIdsOrErrors
 
 ### CreateLevelDimensions
-# Creates Level Dimension elements (the Level Dimension tool) based on the given parameters. With a parentElementId the dimension is associative: it shows the height of the parent element (Mesh, Slab, Roof ...) at its position and follows the element when it changes. (since 1.7.2)
-  levelDimensionsData[]: ?favoriteName: string, ?id: string, position: Coordinate2D, ?parentElementId: ElementId, ?level: float, ?floorIndex: int, ?layerIndex: int, ?pen: int, ?textHeight: float, ?textPen: int, ?dimForm: int, ?needPlus: bool, ?markerSize: float, ?angle: float, ?origin: DimensionOrigin, ?fontName: string, ?fontIndex: int, ?bold: bool, ?italic: bool, ?underline: bool, ?hideWithBaseElem: bool, ?textContent: "Measured"|"Custom", ?customText: string, ?secondTextContent: "Measured"|"Custom", ?secondCustomText: string
+# Creates Level Dimension elements (the Level Dimension tool) based on the given parameters. With a parentElementId the dimension is associative: it shows the height of the parent element (Mesh, Slab, Roof ...) at its position and follows the element when it changes. The text box of each text (textBox and secondTextBox, DimensionNote: angle, background and frame with their pens) is read back, and a new dimension that did not keep one fails with the settings named and is deleted again. (since 1.7.2)
+  levelDimensionsData[]: ?favoriteName: string, ?id: string, position: Coordinate2D, ?parentElementId: ElementId, ?level: float, ?floorIndex: int, ?layerIndex: int, ?pen: int, ?textHeight: float, ?textPen: int, ?dimForm: int, ?needPlus: bool, ?markerSize: float, ?angle: float, ?origin: DimensionOrigin, ?fontName: string, ?fontIndex: int, ?bold: bool, ?italic: bool, ?underline: bool, ?hideWithBaseElem: bool, ?textContent: "Measured"|"Custom", ?customText: string, ?secondTextContent: "Measured"|"Custom", ?secondCustomText: string, ?textBox: DimensionNote, ?secondTextBox: DimensionNote
   → elements: ElementIdsOrErrors
 
 ### CreateAngleDimensions
-# Creates Angle Dimension elements (the Angle Dimension tool) measuring the angle between two lines, each given by two points, with the dimension arc through the given arcPosition, optionally based on an Angle Dimension favorite. The dimensions are static (not associated with elements) and are created in the current database - the floor plan, or the section, elevation, interior elevation, worksheet or detail whose window is active - or in the one given by databaseId. GetDetailsOfElements returns their lines, arc and measured angle. (since 2.0.1)
+# Creates Angle Dimension elements (the Angle Dimension tool) measuring the angle between two lines, each given by two points, with the dimension arc through the given arcPosition, optionally based on an Angle Dimension favorite. The dimensions are static (not associated with elements) and are created in the current database - the floor plan, or the section, elevation, interior elevation, worksheet or detail whose window is active - or in the one given by databaseId. The settings are those ModifyAngleDimensions takes (pens, text height, text position and direction, witness lines, marker and the text box with its leader line style); each new dimension is read back, and one that did not keep a given setting fails with the settings named and is deleted again. GetDetailsOfElements returns their lines, arc, measured angle and settings. (since 2.0.1)
   ?databaseId: DatabaseId
-  angleDimensionsData[]: ?favoriteName: string, ?id: string, firstLine: AngleDimensionLine, secondLine: AngleDimensionLine, arcPosition: Coordinate2D, ?smallArc: bool, ?floorIndex: int, ?layerIndex: int, ?pen: int, ?textHeight: float, ?textPen: int
+  angleDimensionsData[]: ?favoriteName: string, ?id: string, firstLine: AngleDimensionLine, secondLine: AngleDimensionLine, arcPosition: Coordinate2D, ?smallArc: bool, ?floorIndex: int, ?layerIndex: int, ?pen: int, ?textHeight: float, ?textPen: int, ?onlyDimensionText: bool, ?textPosition: AngleDimensionTextPosition, ?textDirection: "Parallel"|"Horizontal"|"Perpendicular", ?witnessForm: "None"|"Small"|"Large"|"Fix", ?witnessValue: float, ?marker: DimensionMarker, ?textBox: DimensionNote
   → elements: ElementIdsOrErrors
 
 ### CreateRadialDimensions
-# Creates Radial Dimension elements (the Radial Dimension tool) measuring the radius of an arc, a circle or a curved wall, linked to that element, with the dimension line ending at dimensionLineEnd, optionally based on a Radial Dimension favorite, with the line pen, marker, text height, pen, position and direction, a custom text and the centre mark. The Archicad API does not document how a radial dimension stores the measured element, so the link is written as GetDetailsOfElements reads it from dimensions placed by hand (ownerElementInIndex and ownerElementLine can be given), and each new dimension is read back: one Archicad did not link to the element, whose radius is not the element's, whose dimension line Archicad moved off the given direction (it may lengthen the line so that the text fits) or that did not keep a given setting fails with the values Archicad stored and is deleted again. Archicad stores the link to a circle with the type Arc, and to a curved wall with ownerElementInIndex -1, as for a dimension placed by hand. Tested on Archicad 29 with circles, arcs and curved walls. The dimensions are created in the current database or in the one given by databaseId; GetDetailsOfElements returns their radius, base point and owner element. (since 2.0.1)
+# Creates Radial Dimension elements (the Radial Dimension tool) measuring the radius of an arc, a circle or a curved wall, linked to that element, with the dimension line ending at dimensionLineEnd, optionally based on a Radial Dimension favorite, with the settings ModifyRadialDimensions takes: the line pen, marker, text height, pen, position and direction, measured or custom text, the centre mark, onlyDimensionText, the prefix and the text box of the dimension text (DimensionNote). The Archicad API does not document how a radial dimension stores the measured element, so the link is written as GetDetailsOfElements reads it from dimensions placed by hand (ownerElementInIndex and ownerElementLine can be given), and each new dimension is read back: one Archicad did not link to the element, whose radius is not the element's, whose dimension line Archicad moved off the given direction (it may lengthen the line so that the text fits) or that did not keep a given setting fails with the values Archicad stored and is deleted again. Archicad stores the link to a circle with the type Arc, and to a curved wall with ownerElementInIndex -1, as for a dimension placed by hand. Tested on Archicad 29 with circles, arcs and curved walls. The dimensions are created in the current database or in the one given by databaseId; GetDetailsOfElements returns their radius, base point, owner element and settings. (since 2.0.1)
   ?databaseId: DatabaseId
-  radialDimensionsData[]: ?favoriteName: string, ?id: string, elementId: ElementId, dimensionLineEnd: Coordinate2D, ?basePoint: Coordinate2D, ?ownerElementInIndex: int, ?ownerElementLine: bool, ?layerIndex: int, ?linePen: int, ?marker: DimensionMarker, ?textHeight: float, ?textPen: int, ?textPosition: "Above"|"In"|"Below", ?textDirection: "Horizontal"|"Vertical"|"Radial", ?customText: string, ?showOrigin: bool
+  radialDimensionsData[]: ?favoriteName: string, ?id: string, elementId: ElementId, dimensionLineEnd: Coordinate2D, ?basePoint: Coordinate2D, ?ownerElementInIndex: int, ?ownerElementLine: bool, ?layerIndex: int, ?linePen: int, ?marker: DimensionMarker, ?textHeight: float, ?textPen: int, ?textPosition: "Above"|"In"|"Below", ?textDirection: "Horizontal"|"Vertical"|"Radial", ?textContent: "Measured"|"Custom", ?customText: string, ?showOrigin: bool, ?onlyDimensionText: bool, ?prefix: string, ?textBox: DimensionNote
   → elements: ElementIdsOrErrors
 
+### ModifyRadialDimensions
+# Changes the settings of existing Radial Dimension elements with the keys CreateRadialDimensions takes and GetDetailsOfElements returns, written by the same code: the line pen, the marker (DimensionMarker), the text height, pen, position and direction, measured or custom text, the centre mark, onlyDimensionText, the prefix (the R of R 7.55) and the text box of the dimension text (DimensionNote). Only the given settings are changed, also inside marker and textBox. The measured element and the dimension line are not changed: delete the dimension and create it again with CreateRadialDimensions. The element is read back, so a value Archicad did not take is reported as a failure. (since 2.0.2)
+  radialDimensionsWithDetails[]: elementId: ElementId, ?linePen: int, ?marker: DimensionMarker, ?textHeight: float, ?textPen: int, ?textPosition: "Above"|"In"|"Below", ?textDirection: "Horizontal"|"Vertical"|"Radial", ?textContent: "Measured"|"Custom", ?customText: string, ?showOrigin: bool, ?onlyDimensionText: bool, ?prefix: string, ?textBox: DimensionNote
+  → executionResults: ExecutionResults
+
 ### ModifyAngleDimensions
-# Changes the settings of existing Angle Dimension elements with the keys CreateAngleDimensions takes and GetDetailsOfElements returns: smallArc, the pen, and the text height and pen. Only the given settings are changed. The lines and the arc position cannot be changed, as Archicad keeps them: delete the dimension and create it again with CreateAngleDimensions. The element is read back, so a value Archicad did not take is reported as a failure. (since 2.0.1)
-  angleDimensionsWithDetails[]: elementId: ElementId, ?smallArc: bool, ?pen: int, ?textHeight: float, ?textPen: int
+# Changes the settings of existing Angle Dimension elements with the keys CreateAngleDimensions takes and GetDetailsOfElements returns: smallArc, the pen, the text height and pen, onlyDimensionText, the text position and direction, the witness line form and value, the marker (DimensionMarker) and the text box of the dimension text with the style of its leader line (DimensionNote). Only the given settings are changed, also inside marker and textBox. The lines and the arc position cannot be changed, as Archicad keeps them: delete the dimension and create it again with CreateAngleDimensions. The element is read back, so a value Archicad did not take is reported as a failure. (since 2.0.1)
+  angleDimensionsWithDetails[]: elementId: ElementId, ?smallArc: bool, ?pen: int, ?textHeight: float, ?textPen: int, ?onlyDimensionText: bool, ?textPosition: AngleDimensionTextPosition, ?textDirection: "Parallel"|"Horizontal"|"Perpendicular", ?witnessForm: "None"|"Small"|"Large"|"Fix", ?witnessValue: float, ?marker: DimensionMarker, ?textBox: DimensionNote
   → executionResults: ExecutionResults
 
 ### ModifyLevelDimensions
-# Changes existing Level Dimension elements: the position of the marker and the settings CreateLevelDimensions takes (pen, text height, pen, font and style, marker type and size, plus sign, angle, origin, text content (measured or custom text with Autotext keys) of both texts, and from Archicad 29 hide with associated element), with the same keys, and the static level, the Static checkbox (staticLevel) and the owner element (parentElementId, or ownerElementId as GetDetailsOfElements reads it, which does not change the Static checkbox). (since 2.0.0)
-  levelDimensionsWithDetails[]: elementId: ElementId, ?position: Coordinate2D, ?level: float, ?staticLevel: bool, ?parentElementId: ElementId, ?ownerElementId: ElementId, ?pen: int, ?textHeight: float, ?textPen: int, ?dimForm: int, ?needPlus: bool, ?markerSize: float, ?angle: float, ?origin: DimensionOrigin, ?fontName: string, ?fontIndex: int, ?bold: bool, ?italic: bool, ?underline: bool, ?hideWithBaseElem: bool, ?textContent: "Measured"|"Custom", ?customText: string, ?secondTextContent: "Measured"|"Custom", ?secondCustomText: string
+# Changes existing Level Dimension elements: the position of the marker and the settings CreateLevelDimensions takes (pen, text height, pen, font and style, marker type and size, plus sign, angle, origin, text content (measured or custom text with Autotext keys) and text box (textBox, secondTextBox) of both texts, and from Archicad 29 hide with associated element), with the same keys, and the static level, the Static checkbox (staticLevel) and the owner element (parentElementId, or ownerElementId as GetDetailsOfElements reads it, which does not change the Static checkbox). (since 2.0.0)
+  levelDimensionsWithDetails[]: elementId: ElementId, ?position: Coordinate2D, ?level: float, ?staticLevel: bool, ?parentElementId: ElementId, ?ownerElementId: ElementId, ?pen: int, ?textHeight: float, ?textPen: int, ?dimForm: int, ?needPlus: bool, ?markerSize: float, ?angle: float, ?origin: DimensionOrigin, ?fontName: string, ?fontIndex: int, ?bold: bool, ?italic: bool, ?underline: bool, ?hideWithBaseElem: bool, ?textContent: "Measured"|"Custom", ?customText: string, ?secondTextContent: "Measured"|"Custom", ?secondCustomText: string, ?textBox: DimensionNote, ?secondTextBox: DimensionNote
   → executionResults: ExecutionResults
 
 ### ModifyWalls
@@ -2498,9 +2915,9 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → executionResults: ExecutionResults
 
 ### ModifyBeams
-# Modifies Beam elements based on the given parameters. CreateBeams takes the same cut fill pens, cover fill and holes, and the same absolute zCoordinate of the reference line (with an optional floorIndex), and the same segments array, which changes the cross section, taper and length of single segments and leaves the others as they are. Also writes the floor plan display settings GetDetailsOfElements reads, under the same names: story visibility, display option, view depth, uncut and overhead projection modes, whether the contour lines and the reference axis are shown, and the pens and line types of the cut contour, uncut, overhead, hidden and reference lines; each is read back after the change, and one Archicad did not take fails the item. Not written: the surfaces of the beam segments, and the cut fill pens before Archicad 27. (since 1.4.0)
+# Modifies Beam elements based on the given parameters. CreateBeams takes the same cut fill pens, cover fill and holes, and the same absolute zCoordinate of the reference line (with an optional floorIndex), and the same segments array, which changes the cross section, taper, length and the left, top, right, bottom, ends and extrusion surfaces of single segments (the surfaces in the shape GetDetailsOfElements returns them) and leaves the others as they are. Also writes the floor plan display settings GetDetailsOfElements reads, under the same names: story visibility, display option, view depth, uncut and overhead projection modes, whether the contour lines and the reference axis are shown, and the pens and line types of the cut contour, uncut, overhead, hidden and reference lines; each is read back after the change, and one Archicad did not take fails the item. verticalCurveHeight, beamShape, isWidthAndHeightLinked and circleBased are read back too: one Archicad did not apply (a curve height on a beam that is not VerticallyCurved, HorizontallyCurved without a non-zero arcAngle, the two cross section flags on a beam with a custom profile) leaves the item a success with a warning naming the field, the value sent and read back and the condition. Not written: the cut fill pens before Archicad 27. (since 1.4.0)
   beamsWithDetails[]: elementId: ElementId, ?begCoordinate: Coordinate2D, ?endCoordinate: Coordinate2D, ?zCoordinate: float, ?floorIndex: int, ?level: float, ?offset: float, ?slantAngle: float, ?arcAngle: float, ?verticalCurveHeight: float, ?beamShape: "Straight"|"HorizontallyCurved"|"VerticallyCurved", ?isSlanted: bool, ?isFlipped: bool, ?profileAngle: float, ?anchorPoint: BeamAnchorPoint, ?width: float, ?height: float, ?isWidthAndHeightLinked: bool, ?circleBased: bool, ?buildingMaterialId: AttributeId, ?profileId: AttributeId, ?holes: [BeamHoleModification], ?segments: [BeamSegmentModification], ?visibility: StoryVisibility, ?isAutoOnStoryVisibility: bool, ?displayOption: DisplayOption, ?viewDepthLimitation: ViewDepthLimitation, ?uncutProjectionMode: ElemProjectionMode, ?overheadProjectionMode: ElemProjectionMode, ?showContourLines: BeamVisibleLines, ?showReferenceAxis: BeamVisibleLines, ?cutContourLinePen: int, ?cutContourLineTypeId: AttributeId, ?belowViewLinePen: int, ?belowViewLineTypeId: AttributeId, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?hiddenLinePen: int, ?hiddenLineTypeId: AttributeId, ?referenceLinePen: int, ?referenceLineTypeId: AttributeId, ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?coverFill: CoverFill
-  → executionResults: ExecutionResults
+  → executionResults: ExecutionResultsWithWarnings
 
 ### ModifySlabs
 # Modifies Slab elements based on the given parameters. CreateSlabs takes the same surfaces, cut fill pens, floor fill and floor plan and section display, with the keys GetDetailsOfElements reads (contourPen, contourLineTypeId, sectionContourPen, sectionContourLineTypeId, hiddenContourLinePen, hiddenContourLineTypeId, visibility, fillVisibility, isAutoOnStoryVisibility from Archicad 29, materialsChained, linkToSettings). edgeTrim sets the Edge Angle (Vertical or CustomAngle) of every edge of the slab, edgeTrims that of each edge, and edgeSideMaterials the custom surface of each edge, in the order GetDetailsOfElements reports them; they cannot be combined with polygonOutline or holes. A polygonOutline or holes change keeps the Edge Angle and the custom surface of each edge that lies on an edge of the old polygon (also both parts of a split edge), and with the same point counts that of the edge with the same index (moved points); new edges are Vertical with the slab's side surface. Not written: the cut fill pens before Archicad 27. Each slab is read back after the change: a given display setting Archicad did not apply gets a failed execution result naming it, and so does a given cover fill origin or distortion matrix, of whose orientation Archicad applies only the type to a Slab through the API; the other details are applied. (since 1.4.0)
@@ -2508,9 +2925,9 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → executionResults: ExecutionResults
 
 ### ModifyColumns
-# Modifies Column elements based on the given parameters. CreateColumns takes the same cut fill pens and cover fill. Also writes the floor plan display settings GetDetailsOfElements reads, under the same names: story visibility, display option, view depth, and the pens and line types of the contour, veneer, uncut, overhead and hidden lines, and the core symbol pen; each is read back after the change, and one Archicad did not take fails the item. The segments list writes a given column segment in the shape GetDetailsOfElements returns it: its extrusion and ends surfaces, veneer, cross section, taper and length. A column Archicad does not let you edit (its layer is hidden or locked, it is locked, or it is not reserved by you in teamwork) gets a failed execution result naming the reason. Not written: the cut fill pens before Archicad 27. (since 1.4.0)
+# Modifies Column elements based on the given parameters. CreateColumns takes the same cut fill pens and cover fill. Also writes the floor plan display settings GetDetailsOfElements reads, under the same names: story visibility, display option, view depth, and the pens and line types of the contour, veneer, uncut, overhead and hidden lines, and the core symbol pen; each is read back after the change, and one Archicad did not take fails the item. The segments list writes a given column segment in the shape GetDetailsOfElements returns it: its extrusion and ends surfaces, veneer, cross section, taper and length. A column Archicad does not let you edit (its layer is hidden or locked, it is locked, or it is not reserved by you in teamwork) gets a failed execution result naming the reason. isFlipped, which Archicad does not apply to a column, and a slantAngle above pi/2, which Archicad stores as pi/2, leave the item a success with a warning naming the field, the value sent and read back and the reason. Not written: the cut fill pens before Archicad 27. (since 1.4.0)
   columnsWithDetails[]: elementId: ElementId, ?origin: Coordinate2D, ?zCoordinate: float, ?floorIndex: int, ?height: float, ?bottomOffset: float, ?axisRotationAngle: float, ?coreAnchor: ColumnCoreAnchor, ?isSlanted: bool, ?slantAngle: float, ?slantDirectionAngle: float, ?isFlipped: bool, ?wrapping: bool, ?topOffset: float, ?relativeTopStory: float, ?width: float, ?depth: float, ?isWidthAndHeightLinked: bool, ?circleBased: bool, ?buildingMaterialId: AttributeId, ?profileId: AttributeId, ?veneer: ColumnVeneer, ?segments: [ColumnSegmentSurfacesModification], ?visibility: StoryVisibility, ?isAutoOnStoryVisibility: bool, ?displayOption: DisplayOption, ?viewDepthLimitation: ViewDepthLimitation, ?contourPen: int, ?contourLineTypeId: AttributeId, ?veneerLinePen: int, ?veneerLineTypeId: AttributeId, ?coreSymbolPen: int, ?coreSymbolType: ColumnCoreSymbolType, ?coreSymbolPar1: float, ?coreSymbolPar2: float, ?belowViewLinePen: int, ?belowViewLineTypeId: AttributeId, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?hiddenLinePen: int, ?hiddenLineTypeId: AttributeId, ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?coverFill: CoverFill
-  → executionResults: ExecutionResults
+  → executionResults: ExecutionResultsWithWarnings
 
 ### ModifyWindows
 # Modifies Window elements based on the given parameters: size, position, sill anchor (verticalLink), sub-floor thickness, reveal and its anchor, surface, plane in slanted walls, fix point and floor plan and section settings. The display option and these settings are read back, and an item fails when Archicad did not apply one. (since 1.4.0)
@@ -2534,12 +2951,12 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### ModifyRoofs
 # Modifies single-plane and multi-plane Roof elements based on the given parameters. The plan outline, its holes (also on their own), level, thickness, structure, trimming body (cutBodyType), the top, side and bottom surface overrides, edgeTrims (the cut of each edge of the outline or contour and its holes), edgeSideMaterials (the custom surface of each edge of the polygon, on a multi-plane roof of its contour; read back after writing), edgeTypes (the Edge Type of each polygon edge, used by schedules; on a multi-plane roof of its contour, read back after writing) and the floor plan and section settings (floor plan display, show on stories, cut fill pens, contour pens and line types, cover fill) apply to both; angle and pivotLine only to single-plane roofs; levels, eavesOverhang, pivotEdges, contourPolygon and the segmentation of curved pivot edges (segmentType, segmentsByArc, segmentsByCircle) only to multi-plane roofs. On a multi-plane roof polygonOutline is the pivot polygon (GetDetailsOfElements' pivotPolygonOutline), not the contour, which follows from it and the eaves overhangs; contourPolygon writes the contour on its own (Manual overhang) without moving the pivot polygon, and the roof is read back to check it. level is absolute (GetDetailsOfElements' zCoordinate, not its story-relative level); without floorIndex it also picks the home story, so send the current floorIndex with it to keep the roof on its story. (since 1.4.0)
-  roofsWithDetails[]: elementId: ElementId, ?level: float, ?floorIndex: int, ?thickness: float, ?eavesOverhang: float, ?contourPolygon: {polygonOutline: [Coordinate2D], ?polygonArcs: [PolyArc], ?holes: Holes2D}, ?levels: [RoofLevel], ?segmentType: "SegmentsByCircle"|"SegmentsByArc", ?segmentsByArc: int, ?segmentsByCircle: int, ?fitSkylightToCurve: bool, ?structureType: RoofStructureType, ?buildingMaterialId: AttributeId, ?compositeId: AttributeId, ?polygonOutline: [Coordinate2D], ?polygonArcs: [PolyArc], ?holes: Holes2D, ?topMaterial: OverriddenMaterial, ?sideMaterial: OverriddenMaterial, ?bottomMaterial: OverriddenMaterial, ?materialsChained: bool, ?edgeSideMaterials: [OverriddenMaterial], ?cutBodyType: "ContoursDown"|"PivotLinesDown", ?angle: float, ?pivotLine: {?begCoordinate: Coordinate2D, ?endCoordinate: Coordinate2D, ?begin: Coordinate2D, ?end: Coordinate2D}, ?edgeTrims: [{?trimType: "Vertical"|"Perpendicular"|"Horizontal"|"CustomAngle", ?angle: float}], ?edgeTypes: [RoofEdgeType], ?pivotEdges: [RoofPivotEdgeChange], ?displayOption: DisplayOption, ?viewDepthLimitation: ViewDepthLimitation, ?isAutoOnStoryVisibility: bool, ?visibility: StoryVisibility, ?fillVisibility: StoryVisibility, ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?sectionContourPen: int, ?sectionContourLineTypeId: AttributeId, ?contourPen: int, ?contourLineTypeId: AttributeId, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?floorFill: ShellBaseFloorFill
+  roofsWithDetails[]: elementId: ElementId, ?level: float, ?floorIndex: int, ?thickness: float, ?eavesOverhang: float, ?contourPolygon: RoofContourPolygonUpdate, ?levels: [RoofLevel], ?segmentType: RoofSegmentType, ?segmentsByArc: int, ?segmentsByCircle: int, ?fitSkylightToCurve: bool, ?structureType: RoofStructureType, ?buildingMaterialId: AttributeId, ?compositeId: AttributeId, ?polygonOutline: [Coordinate2D], ?polygonArcs: [PolyArc], ?holes: Holes2D, ?topMaterial: OverriddenMaterial, ?sideMaterial: OverriddenMaterial, ?bottomMaterial: OverriddenMaterial, ?materialsChained: bool, ?edgeSideMaterials: [OverriddenMaterial], ?cutBodyType: RoofCutBodyTypeUpdate, ?angle: float, ?pivotLine: RoofPivotLineUpdate, ?edgeTrims: [{?trimType: EdgeTrimTypeUpdate, ?angle: float}], ?edgeTypes: [RoofEdgeType], ?pivotEdges: [RoofPivotEdgeChange], ?displayOption: DisplayOption, ?viewDepthLimitation: ViewDepthLimitation, ?isAutoOnStoryVisibility: bool, ?visibility: StoryVisibility, ?fillVisibility: StoryVisibility, ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?sectionContourPen: int, ?sectionContourLineTypeId: AttributeId, ?contourPen: int, ?contourLineTypeId: AttributeId, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?floorFill: ShellBaseFloorFill
   → executionResults: ExecutionResults
 
 ### ModifyShells
 # Modifies the structure (Basic or Composite, building material or composite), the thickness of Basic shells, the side of the reference surface the thickness is applied to (isFlipped), the trimming body (cutBodyType: Upward or Downward Extrusion), the clipping contour and the holes (each with its polygon, plane and depth), the top, side (edge) and bottom surface overrides, the custom surface of individual edges (edgeMaterials) and the floor plan and section settings (floor plan display, show on stories, cut fill pens, contour pens and line types, cover fill) of Shell elements, the extrusion vector or length and the profile of extruded Shells (keeping their GUID, base plane and extrusion start), the profile, axis, revolution, begin, slant and shear angles and segments of revolved Shells, and the two profiles, their planes and the morphing rule of ruled Shells (keeping their GUID and base plane), based on the given parameters. The reference surface stays in place when the thickness changes; a thickness for a Composite shell is refused, as it comes from the composite. (since 1.8.0)
-  shellsWithDetails[]: elementId: ElementId, ?structureType: ShellStructureType, ?buildingMaterialId: AttributeId, ?compositeId: AttributeId, ?thickness: float, ?isFlipped: bool, ?contour: ShellCutPolygon, ?removeContour: bool, ?holes: [ShellCutPolygon], ?topMaterial: OverriddenMaterial, ?sideMaterial: OverriddenMaterial, ?bottomMaterial: OverriddenMaterial, ?materialsChained: bool, ?edgeMaterials: ShellEdgeMaterials, ?extrusionVector: Coordinate3D, ?extrusionLength: float, ?profile: ShellProfile, ?secondProfile: ShellProfile, ?profilePlane: CoordinateSystem3D, ?secondProfilePlane: CoordinateSystem3D, ?morphingRule: "Paired"|"Smooth", ?axis: CoordinateSystem3D, ?revolutionAngle: float, ?beginAngle: float, ?slantAngle: float, ?distortionAngle: float, ?segmentType: "ByCircle"|"ByArc", ?segmentsByCircle: int, ?segmentsByArc: int, ?segmentedSurfaces: bool, ?cutBodyType: "UpwardsExtrusion"|"DownwardsExtrusion", ?displayOption: DisplayOption, ?viewDepthLimitation: ViewDepthLimitation, ?isAutoOnStoryVisibility: bool, ?visibility: StoryVisibility, ?fillVisibility: StoryVisibility, ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?sectionContourPen: int, ?sectionContourLineTypeId: AttributeId, ?contourPen: int, ?contourLineTypeId: AttributeId, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?floorFill: ShellBaseFloorFill
+  shellsWithDetails[]: elementId: ElementId, ?structureType: ShellStructureType, ?buildingMaterialId: AttributeId, ?compositeId: AttributeId, ?thickness: float, ?isFlipped: bool, ?contour: ShellCutPolygon, ?removeContour: bool, ?holes: [ShellCutPolygon], ?topMaterial: OverriddenMaterial, ?sideMaterial: OverriddenMaterial, ?bottomMaterial: OverriddenMaterial, ?materialsChained: bool, ?edgeMaterials: ShellEdgeMaterials, ?extrusionVector: Coordinate3D, ?extrusionLength: float, ?profile: ShellProfile, ?secondProfile: ShellProfile, ?profilePlane: CoordinateSystem3D, ?secondProfilePlane: CoordinateSystem3D, ?morphingRule: ShellMorphingRule, ?axis: CoordinateSystem3D, ?revolutionAngle: float, ?beginAngle: float, ?slantAngle: float, ?distortionAngle: float, ?segmentType: ShellSegmentType, ?segmentsByCircle: int, ?segmentsByArc: int, ?segmentedSurfaces: bool, ?cutBodyType: ShellCutBodyTypeUpdate, ?displayOption: DisplayOption, ?viewDepthLimitation: ViewDepthLimitation, ?isAutoOnStoryVisibility: bool, ?visibility: StoryVisibility, ?fillVisibility: StoryVisibility, ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?sectionContourPen: int, ?sectionContourLineTypeId: AttributeId, ?contourPen: int, ?contourLineTypeId: AttributeId, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?floorFill: ShellBaseFloorFill
   → executionResults: ExecutionResults
 
 ### ModifyMeshes
@@ -2548,8 +2965,8 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → executionResults: ExecutionResults
 
 ### ModifyRailings
-# Modifies Railing elements in place: the height of all their segments, the bottom offset, the home story, the story visibility (visibility, isAutoOnStoryVisibility; Archicad 29 does not let the automatic story visibility be turned off), the pens of the reference line and the contour, and single segments (height, lateral offset) and nodes (post offset, elevation, whether the pattern continues across the node) by their index in the segments and nodes GetDetailsOfElements returns, and the top rail (visible), rails (visible, relative, horizontal offset, height) and handrails (visible, doubleHandrail, horizontal offset, height) of a segment by their index among that segment's rails and handrails, the pattern of a segment (segments[].pattern: the models of its inner posts, panels and baluster sets and its distribution, which the inner posts, panels and baluster sets the railing has then follow) and the post model of a node (nodes[].post: vertical position). Archicad generates posts, inner posts, panels and baluster sets from these models; a change to a single one of them (innerPosts, panels, balusterSets, posts, by index) is tried, and on Archicad 29 it is refused with a message that names the model to change instead. On Archicad 29 every segment of a new railing follows the pattern of segment 0. The reference line, the other segments, nodes and components and the railing's GUID stay as they are. Each railing is read back once the change is done, and a value Archicad did not apply gets a failed execution result. (since 2.0.0)
-  railingsWithDetails[]: elementId: ElementId, ?height: float, ?bottomOffset: float, ?floorIndex: int, ?visibility: StoryVisibility, ?isAutoOnStoryVisibility: bool, ?referenceLinePen: int, ?contourPen: int, ?segments: [{index: int, ?height: float, ?lateralOffset: float, ?referenceLineLocation: RailingReferenceLineLocation, ?visible: bool, ?verticalOffset: float, ?toprail: {visible: bool}, ?rails: [{index: int, ?visible: bool, ?relative: bool, ?horizontalOffset: float, ?height: float}], ?handrails: [{index: int, ?visible: bool, ?doubleHandrail: bool, ?horizontalOffset: float, ?height: float}], ?innerPosts: [{index: int, ?doublePostOffset: float, ?postCount: int, ?verticalPosition: RailingVerticalPositionChange, ?horizontalPosition: RailingHorizontalPositionChange}], ?panels: [{index: int, ?visible: bool, ?frame: RailingFrameChange}], ?balusterSets: [{index: int, ?frame: RailingFrameChange, ?distribution: RailingDistributionChange}], ?pattern: {?distribution: RailingDistributionChange, ?innerPost: {?doublePostOffset: float, ?postCount: int, ?verticalPosition: RailingVerticalPositionChange, ?horizontalPosition: RailingHorizontalPositionChange}, ?panel: {?visible: bool, ?frame: RailingFrameChange}, ?balusterSet: {?frame: RailingFrameChange, ?distribution: RailingDistributionChange}}}], ?nodes: [{index: int, ?postOffset: float, ?elevation: float, ?unifyPatterns: bool, ?visible: bool, ?tiltedPost: bool, ?autoConnectionOffset: bool, ?connectionOffset: float, ?endingOffset: float, ?posts: [{index: int, verticalPosition: RailingVerticalPositionChange}], ?post: {verticalPosition: RailingVerticalPositionChange}}]
+# Modifies Railing elements in place: the height of all their segments, the bottom offset, the home story, the story visibility (visibility, isAutoOnStoryVisibility; Archicad 29 does not let the automatic story visibility be turned off), the pens of the reference line and the contour, and single segments (height, lateral offset) and nodes (post offset, elevation, whether the pattern continues across the node) by their index in the segments and nodes GetDetailsOfElements returns, and the top rail (visible), rails (visible, relative, horizontal offset, height) and handrails (visible, doubleHandrail, horizontal offset, height) of a segment by their index among that segment's rails and handrails, the pattern of a segment (segments[].pattern: the models of its inner posts, panels and baluster sets, with the panel's library part as a symbolId already used by a railing panel of the project, and its distribution, which the inner posts, panels and baluster sets the railing has then follow) and the post model of a node (nodes[].post: vertical position). Archicad generates posts, inner posts, panels and baluster sets from these models; a change to a single one of them (innerPosts, panels, balusterSets, posts, by index) is tried, and on Archicad 29 it is refused with a message that names the model to change instead. On Archicad 29 every segment of a new railing follows the pattern of segment 0. The reference line, the other segments, nodes and components and the railing's GUID stay as they are. Each railing is read back once the change is done, and a value Archicad did not apply gets a failed execution result. (since 2.0.0)
+  railingsWithDetails[]: elementId: ElementId, ?height: float, ?bottomOffset: float, ?floorIndex: int, ?visibility: StoryVisibility, ?isAutoOnStoryVisibility: bool, ?referenceLinePen: int, ?contourPen: int, ?segments: [{index: int, ?height: float, ?lateralOffset: float, ?referenceLineLocation: RailingReferenceLineLocation, ?visible: bool, ?verticalOffset: float, ?toprail: {visible: bool}, ?rails: [{index: int, ?visible: bool, ?relative: bool, ?horizontalOffset: float, ?height: float}], ?handrails: [{index: int, ?visible: bool, ?doubleHandrail: bool, ?horizontalOffset: float, ?height: float}], ?innerPosts: [{index: int, ?doublePostOffset: float, ?postCount: int, ?verticalPosition: RailingVerticalPositionChange, ?horizontalPosition: RailingHorizontalPositionChange}], ?panels: [{index: int, ?visible: bool, ?frame: RailingFrameChange}], ?balusterSets: [{index: int, ?frame: RailingFrameChange, ?distribution: RailingDistributionChange}], ?pattern: {?distribution: RailingDistributionChange, ?innerPost: {?doublePostOffset: float, ?postCount: int, ?verticalPosition: RailingVerticalPositionChange, ?horizontalPosition: RailingHorizontalPositionChange}, ?panel: {?symbolId: string, ?visible: bool, ?frame: RailingFrameChange}, ?balusterSet: {?frame: RailingFrameChange, ?distribution: RailingDistributionChange}}}], ?nodes: [{index: int, ?postOffset: float, ?elevation: float, ?unifyPatterns: bool, ?visible: bool, ?tiltedPost: bool, ?autoConnectionOffset: bool, ?connectionOffset: float, ?endingOffset: float, ?posts: [{index: int, verticalPosition: RailingVerticalPositionChange}], ?post: {verticalPosition: RailingVerticalPositionChange}}]
   → executionResults: ExecutionResults
 
 ### ModifyObjects
@@ -2585,7 +3002,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### ModifyCurtainWallFrames
 # EXPERIMENTAL. Modifies single Curtain Wall Frames by their GUID: the frame contour (a1, a2, b1, b2), the frame class and the frame type. The frame element itself is changed, and read back to check that Archicad applied the change. A frame given its own contour or type without a classIndex is made a customized frame (GetDetailsOfElements reports its type as Custom) when Archicad does not keep the change on a frame of a class. (since 2.0.0)
-  framesWithDetails[]: frameId: ElementId, ?frameContour: {?a1: float, ?a2: float, ?b1: float, ?b2: float}, ?classIndex: int, ?type: CurtainWallFrameObjectType
+  framesWithDetails[]: frameId: ElementId, ?frameContour: CurtainWallFrameContourUpdate, ?classIndex: int, ?type: CurtainWallFrameObjectType
   → executionResults: ExecutionResults
 
 ### ModifyCurtainWallPanels
@@ -2594,7 +3011,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → executionResults: ExecutionResults
 
 ### ModifyStairs
-# Modifies Stair elements in place, keeping their baseline and position: the flight width, total height, number of steps, riser height and going with their locks, the top link to a story with its offset, the Rules and Standards (each limit and whether it is applied), the headroom (generation method, height and left and right offset; read back, and one Archicad did not apply is reported as an error), the finish and structure visibility, the extra top and bottom treads, the walking line position and offset, the step numbering, the walking direction, the uniform finish, monolith and draining settings, and for the flights and the landings the tread and riser settings (presence, thickness, offset, nosing, riser cross section and position) and the structure of each side (presence, type, underside shape and thickness, the monolith data of a Monolith structure: thinning, thickness, bottom oversize, building material and fill, surfaces, pens, line types and drainings, and the stringer data of a Side structure: width, height above tread and how it is measured; the monolith and stringer data are read back, and one Archicad did not apply is reported as an error), and the floor plan display: whether it is Custom or by the Model View Options, and for the floor plan and the reflected ceiling plan separately the stories the stair is shown on and whether its walking line, numbering, up/down text, description and structure are shown, the symbol on each story (above, top, middle, bottom and below the relevant stories), the break line (angle, gap and position) and the line type, pen and symbol fill overrides, and the line types, pens and fills of the structure symbols per structure type and view (structureSymbols) and of the monolithic structure per view and visible or hidden part (monolithStructureSymbols), and which structures, fills and monolithic parts are shown on each range of the relevant stories, per view (structureVisibilityOnStories); these are read back, and one Archicad did not apply is reported as an error. CreateStairs accepts the same settings. Only the given settings are changed. Archicad solves the stair again within its baseline, so it may adjust the step values; read them back with GetDetailsOfElements. A given going (treadDepth) is pinned in the Rules and Standards as CreateStairs pins it, before the given rules are written. Not written by this command: the baseline with its landings and winders; the subelements (treads, risers, structures) take the per-part settings above and cannot be written one by one through the API; the boundaries and the walking lines GetDetailsOfElements reads, which Archicad lays out itself from the baseline and the flight width and which the API cannot write (here, in CreateStairs and in RecreateStairs an item that gives one is refused with an error that says so). (since 2.0.0)
+# Modifies Stair elements in place, keeping their baseline and position: the flight width, total height, number of steps, riser height and going with their locks, the top link to a story with its offset, the Rules and Standards (each limit and whether it is applied), the headroom (generation method, height and left and right offset; read back, and one Archicad did not apply is reported as an error), the finish and structure visibility, the extra top and bottom treads, the walking line position and offset, the step numbering, the walking direction (the walking line and the direction are read back, and one Archicad did not apply is reported as an error), the uniform finish, monolith and draining settings, and for the flights and the landings the tread and riser settings (presence, thickness, offset, nosing, riser cross section and position) and the structure of each side (presence, type, underside shape and thickness, the monolith data of a Monolith structure: thinning, thickness, bottom oversize, building material and fill, surfaces, pens, line types and drainings, and the stringer data of a Side structure: width, height above tread and how it is measured; the monolith and stringer data are read back, and one Archicad did not apply is reported as an error), and the floor plan display: whether it is Custom or by the Model View Options, and for the floor plan and the reflected ceiling plan separately the stories the stair is shown on and whether its walking line, numbering, up/down text, description and structure are shown, the symbol on each story (above, top, middle, bottom and below the relevant stories), the break line (angle, gap and position) and the line type, pen and symbol fill overrides, and the line types, pens and fills of the structure symbols per structure type and view (structureSymbols) and of the monolithic structure per view and visible or hidden part (monolithStructureSymbols), and which structures, fills and monolithic parts are shown on each range of the relevant stories, per view (structureVisibilityOnStories); these are read back, and one Archicad did not apply is reported as an error. CreateStairs accepts the same settings. Only the given settings are changed. Archicad solves the stair again within its baseline, so it may adjust the step values; read them back with GetDetailsOfElements. A given going (treadDepth) is pinned in the Rules and Standards as CreateStairs pins it, before the given rules are written. Not written by this command: the baseline with its landings and winders; the subelements (treads, risers, structures) take the per-part settings above and cannot be written one by one through the API; the boundaries and the walking lines GetDetailsOfElements reads, which Archicad lays out itself from the baseline and the flight width and which the API cannot write (here, in CreateStairs and in RecreateStairs an item that gives one is refused with an error that says so). (since 2.0.0)
   stairsWithDetails[]: elementId: ElementId, ?flightWidth: float, ?totalHeight: float, ?stepNum: int, ?riserHeight: float, ?treadDepth: float, ?relativeTopStory: int, ?topOffset: float, ?rules: StairRules, ?headroom: StairHeadroom, ?treadDepthLocked: bool, ?totalHeightLocked: bool, ?finishVisible: bool, ?extraTopTread: bool, ?extraBottomTread: bool, ?walkingLinePosition: "Left"|"Right"|"Center"|"Auto", ?walkingLineOffset: float, ?walkingLineSymbolPosition: "Auto"|"Center"|"Custom", ?numberingType: "Treads"|"Risers", ?inputDirection: "Upward"|"Inverse", ?uniformFinish: bool, ?uniformMonolithAttributes: bool, ?uniformDrainings: bool, ?structureVisibility: bool, ?stairDisplayType: "Custom"|"ByModelViewOptions", ?floorPlanLayout: StairLayoutSettings, ?reflectedCeilingPlanLayout: StairLayoutSettings, ?structureSymbols: [StairStructureSymbolSettings], ?monolithStructureSymbols: [StairMonolithStructureSymbolSettings], ?structureVisibilityOnStories: [StairStructureVisibilitySettings], ?treads: [{role: "Run"|"Landing", ?visible: bool, ?thickness: float, ?offset: float, ?nosingType: "ByValue"|"BySlanting", ?nosingValue: float, ?nosingSlant: float}], ?risers: [{role: "Run"|"Landing", ?visible: bool, ?thickness: float, ?offset: float, ?crossSection: "Simple"|"Slanted", ?angle: float, ?position: "OnTread"|"BehindTread"}], ?structures: [{role: "Run"|"Landing", side: "LeftSide"|"RightSide"|"UnderSide", ?visible: bool, ?structureType: "Side"|"Monolith"|"BeamSupport"|"CantileveredSupport", ?bottomType: "Stepped"|"Flat"|"Smooth", ?thickness: float, ?horizontalThickness: float, ?monolith: StairMonolithStructureSettings, ?sideStair: StairSideStructureSettings}], ?leftBoundary: StairOutlineNotWritable, ?rightBoundary: StairOutlineNotWritable, ?walkingLine: StairOutlineNotWritable, ?customWalkingLine: StairOutlineNotWritable, ?centerWalkingLine: StairOutlineNotWritable
   → executionResults: ExecutionResults
 
@@ -2689,11 +3106,11 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetSplineMaxDistances
 # Measures how far the given 2D coordinates are from a segment of a Spline element, between two of its fit points, with its own Bezier handles: returns the largest distance, for example to check how well a polyline follows the spline. The output is aligned with the input array. Changes nothing in the project. (since 2.0.0)
-  splines[]: elementId: ElementId, segmentIndex: int, coordinates: [Coordinate2D]
-  → results: [{maxDistance: float} | ErrorItem]
+  splines: [SplineDistanceInput]
+  → results: [SplineMaxDistance | ErrorItem]
 
 ### GetProfileValuesOfElements
-# Returns the custom profiles walls, beams and columns use, with the values the element gives them: the width and height of the stretched profile and the value of each profile modifier, measured on the stretched profile of the element (one per Profile wall, one per Profile segment of a beam or column). Read only: the Archicad API has no function that writes an element's modifier values or stretch. (since 2.0.1)
+# Returns the custom profiles walls, beams and columns use, with the values the element gives them: the width and height of the stretched profile and the value of each profile modifier, measured on the stretched profile of the element, or on its original profile when Archicad returns the stretched one without modifiers (one per Profile wall, one per Profile segment of a beam or column). Read only: the Archicad API has no function that writes an element's modifier values or stretch. (since 2.0.1)
   elements: [ElementIdArrayItem]
   → profileValuesOfElements: [ElementProfileValuesOrError]
 
@@ -2735,13 +3152,13 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetElementSetData
 # Gets the elements and the custom data of each given element set. Element sets are created by add-ons to link elements together; the custom data is returned as Base64 encoded bytes. (since 1.8.0)
-  elementSets[]: elementSetId: {guid: Guid}
-  → elementSets: [{elements: Elements, userData: {dataVersion: int, platformSign: int, data: string}} | ErrorItem]
+  elementSets: [ElementSetIdArrayItem]
+  → elementSets: [ElementSetDetails | ErrorItem]
 
 ### GetUserDataOfGroups
 # Gets the user data an add-on attached to each given group: its version, platform sign, flags and bytes (base64 encoded), and, when its version is 1 (the layout SetUserDataOfGroups writes), its key-value pairs. Returns an error for groups that have no user data. (since 1.7.3)
   groups: [GroupIdArrayItem]
-  → userDataOfGroups: [{userData: {dataVersion: int, platformSign: int, flags: int, data: string, ?pairs: UserDataPairs}} | ErrorItem]
+  → userDataOfGroups: [GroupUserDataResult | ErrorItem]
 
 ### SetUserDataOfGroups
 # Stores string values under keys in the user data of groups, for scripts to keep their own state on a group. The given pairs are merged into what each group already holds: a key that exists gets the new value, other keys are left as they are, and the keys listed in keysToDelete are removed. Prefix the keys with the script's name so that scripts do not overwrite each other's data. User data in another layout is left unchanged and reported as an error. One undo step per call. (since 1.8.0)
@@ -2760,12 +3177,11 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### CreateElementSets
 # Creates element sets of the given elements. An element set is a hidden, persistent collection of elements (it is not a group and has no effect on selection or editing). (since 1.8.0)
   elementSets[]: elements: Elements
-  → elementSets: [{elementSetId: {guid: Guid}} | ErrorItem]
+  → elementSets: [ElementSetIdArrayItem | ErrorItem]
 
 ### DeleteElementSets
 # Deletes the given element sets. The elements of a set are not deleted. Only element sets created by the Tapir Add-On can be deleted; sets created by other add-ons are reported as failed. With dryRun true nothing is deleted and no undo step is created: the response has dryRun set to true, and each element set that a real run would delete gets wouldDelete. (since 1.8.0)
-  ?dryRun: DryRun
-  elementSets[]: elementSetId: {guid: Guid}
+  elementSets: [ElementSetIdArrayItem], ?dryRun: DryRun
   → ?dryRun: DryRunFlag, executionResults: DeletionExecutionResults
 
 ### GetElementSetsOfElements
@@ -2806,18 +3222,18 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → executionResults: ExecutionResults
 
 ### ImportFavorites
-# Import Favorites from a .prefs file or folder into the current project. From Archicad 29 they can also be imported from a folder of Favorite files (xml format, all of them or the given fileNames) or from a legacy .prf file (legacyPRF format), with the conflict policies Error, Skip, OverwriteExisting and RenameNew. In a Teamwork project the Favorites lockable object set must be reserved first (see ReserveLockableObjectSet). (since 1.5.0)
+# Import Favorites from a .prefs file or folder into the current project. From Archicad 29 they can also be imported from a folder of Favorite files (xml format, all of them or the given fileNames) or from a legacy .prf file (legacyPRF format), with the conflict policies Error, Skip, OverwriteExisting and RenameNew. The answer says whether the import succeeded and names the Favorites it added to the project. In a Teamwork project the Favorites lockable object set must be reserved first (see ReserveLockableObjectSet). (since 1.5.0)
   path: string, ?format: FavoriteImportFormat, ?fileNames: [string], ?targetFolder: [string], ?importFolders: bool, ?conflictPolicy: FavoriteImportConflictPolicy
-  → ?firstConflictName: string
+  → success: bool, ?addedFavoriteNames: [string], ?firstConflictName: string
 
 ### ExportFavorites
-# Export the project's Favorites to a .prefs file or folder. From Archicad 29 they can also be exported to a folder of Favorite files (xml format) or to a legacy .prf file (legacyPRF format). With overwrite false an export to a single file refuses to replace an existing file. (since 1.5.0)
+# Export the project's Favorites to a .prefs file or folder. From Archicad 29 they can also be exported to a folder of Favorite files (xml format) or to a legacy .prf file (legacyPRF format). Archicad 29 writes a folder with the prefs format even at a .prefs path; ImportFavorites reads it back. With overwrite false an export to a single file refuses to replace an existing file. (since 1.5.0)
   path: string, ?names: [string], ?format: FavoriteExportFormat, ?overwrite: bool
   → ExecutionResult
 
 ### ApplyFavoritesToElements
 # Apply the given favorites to existing elements. Only settings-type parameters are changed - geometry (position, floor, and dimensions such as a Wall's height) is left untouched, so applying a Favorite never moves the target element. A Window or Door keeps its wall, marker and placement, and takes the Favorite's library part and parameters, size included. For the hierarchical types (Stair, Railing, Curtain Wall) the settings of the sub-elements are not applied, because they are inseparable from the Favorite's own geometry. The cross section of a Column or Beam is a Favorite setting and is applied too. By default settings, classifications, categories and properties are all applied; each can be opted out of individually. keepFields lists fields of the target (its ID, layer, an opening's width, height and sill height, a Wall's reference line location, height and top link, a Column's height, top link and cross section width and depth, a Beam's cross section width and height) that are copied back after the Favorite has been applied, so that e.g. only the library part or the wall type changes. settingGroups is the positive list instead: e.g. only FloorPlanAndSection applies just the pens, line types, story visibility and cut and cover fills of a Column or Beam, and nothing else of the Favorite. With favorite instead of favoritesToApply, one Favorite is read once and applied to the given elements, or to every element of its type that matches the filter. (since 1.5.4)
-  ?favoritesToApply: [FavoriteToApply], ?favorite: string, ?elements: Elements, ?filter: ElementTypeFloorLayerFilter, ?applySettings: bool, ?applyClassifications: bool, ?applyCategories: bool, ?applyProperties: bool, ?keepFields: [FavoriteKeepField], ?settingGroups: ["FloorPlanAndSection"|"ClassificationAndProperties"]
+  ?favoritesToApply: [FavoriteToApply], ?favorite: string, ?elements: Elements, ?filter: ElementTypeFloorLayerFilter, ?applySettings: bool, ?applyClassifications: bool, ?applyCategories: bool, ?applyProperties: bool, ?keepFields: [FavoriteKeepField], ?settingGroups: [FavoriteSettingGroup]
   → executionResults: ExecutionResults
 
 ### UpdateFavoritesFromElements
@@ -2871,7 +3287,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### ChangeFavorite
 # Gives an existing Favorite the settings of another Favorite or of the current Opening tool default. Available from Archicad 29. (since 1.8.0)
-  favoriteName: string, source: {?favoriteName: string, ?toolDefault: "Opening"}
+  favoriteName: string, source: FavoriteSettingsSource
   → ExecutionResult
 
 ### ApplyFavoriteToToolDefault
@@ -2918,7 +3334,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### SearchProperties
 # Searches properties by name or group substring with optional filtering by property type, value type, and collection type. (since 2.0.0)
-  ?query: string, ?propertyGroup: string, ?propertyType: "StaticBuiltIn"|"DynamicBuiltIn"|"Custom", ?valueType: "Integer"|"Real"|"String"|"Boolean"|"Guid", ?collectionType: "Single"|"List"|"SingleChoiceEnumeration"|"MultipleChoiceEnumeration", ?includeEnumValues: bool, ?includeAvailability: bool, ?limit: int
+  ?query: string, ?propertyGroup: string, ?propertyType: PropertyType, ?valueType: "Integer"|"Real"|"String"|"Boolean"|"Guid", ?collectionType: "Single"|"List"|"SingleChoiceEnumeration"|"MultipleChoiceEnumeration", ?includeEnumValues: bool, ?includeAvailability: bool, ?limit: int
   → properties: [PropertyDetails]
 
 ### GetPropertyValuesOfElements
@@ -2929,7 +3345,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetTypedPropertyValuesOfElements
 # Returns the property values of the elements in JSON's own types instead of display text: numbers, integers, booleans, strings, lists of them, and the chosen options of an option set as their identifiers (a list for a multiple choice). Each value comes with its type (number, length, area, volume, angle, integer, string, boolean, their lists, singleEnum, multiEnum), its status (normal, userUndefined or notAvailable) and isDefault, in the PropertyValueDetails shape of Graphisoft's API. Measured values are in SI units (meters, square meters, cubic meters, radians) whatever the project's working units and language, and an option is named by its nonLocalizedValue when it has one. A property that is not found, cannot be evaluated for the element or has a Guid value gets an error item. (since 2.0.1)
   elements: Elements, properties: PropertyIds
-  → propertyValuesForElements: [{propertyValues: [TypedPropertyValue | ErrorItem]} | ErrorItem]
+  → propertyValuesForElements: [TypedPropertyValuesForElement | ErrorItem]
 
 ### SetPropertyValuesOfElements
 # Sets the property values of elements. It works for subelements of hierarchal elements also. With valueStatus an element's value can also be reset to the default value of the property (Default) or made undefined (UserUndefined, from 1.8.1). With dryRun true nothing is changed and no undo step is created: the response has dryRun set to true, and each item that passes the checks made before writing gets wouldChange, with the element's value now (oldValue) and the value a real run would write (newValue), both as GetPropertyValuesOfElements gives them. (since 1.0.7)
@@ -2944,7 +3360,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetPropertyDefinitionsOfElementComponents
 # Returns the property definitions available on the given element components, optionally filtered to user defined or built-in ones. (since 2.0.0)
   elementComponents: ElementComponents, ?filter: "UserDefined"|"BuiltIn"|"All"
-  → propertyDefinitionsOfElementComponents: [{propertyDefinitions: [{propertyId: PropertyId, propertyName: string, propertyType: PropertyDefinitionType}]} | ErrorItem]
+  → propertyDefinitionsOfElementComponents: [ComponentPropertyDefinitions | ErrorItem]
 
 ### GetPropertyValuesOfElementComponents
 # Returns the property values of the given element components for the given properties, in the shape of GetPropertyValuesOfElements. Use GetComponentsOfElements to list the components of an element. (since 2.0.0)
@@ -3048,13 +3464,13 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### CheckPropertyValues
 # Checks whether the given values are acceptable for the given property definitions, without changing anything. (since 2.0.0)
-  propertyValues[]: propertyId: PropertyId, propertyValue: PropertyValue
-  → results: [{isValid: bool, ?error: Error} | ErrorItem]
+  propertyValues: [PropertyValueCheckInput]
+  → results: [PropertyValueCheck | ErrorItem]
 
 ### GetPropertyEditability
 # Tells whether the values of the given properties can be modified, and whether the properties are visible, for the given elements. Also tells whether they can be modified in the tool defaults of element types (from Archicad 26) and in the default values of the property definitions themselves. Unknown elements, element types and properties are reported as errors, not as locked properties. (since 2.0.0)
   properties: PropertyIds, ?elements: Elements, ?elementTypes: [ElementType], ?propertyDefinitionDefaults: bool
-  → ?editabilityOfElements: [{propertyEditabilities: [{editable: bool, visible: bool} | ErrorItem]} | ErrorItem], ?editabilityOfElementTypeDefaults: [{propertyEditabilities: [{editable: bool} | ErrorItem]} | ErrorItem], ?editabilityOfPropertyDefinitionDefaults: [{editable: bool} | ErrorItem]
+  → ?editabilityOfElements: [ElementPropertyEditabilityResult | ErrorItem], ?editabilityOfElementTypeDefaults: [ToolDefaultPropertyEditabilityResult | ErrorItem], ?editabilityOfPropertyDefinitionDefaults: [{editable: bool} | ErrorItem]
 
 ### GetPropertyAvailabilityOfDefaults
 # Tells whether the given properties are available and whether they are visible in the current tool default of an element type, before creating new elements. It checks the native tool default only, not a Favorite that is not applied. Unknown properties are reported as errors, not as unavailable. Available from Archicad 26. (since 1.8.0)
@@ -3084,7 +3500,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → elementsOfClassificationItems: [ClassificationItemElements | ErrorItem]
 
 ### SetClassificationsOfElements
-# Sets the classifications of elements. In order to set the classification of an element to unclassified, omit the classificationItemId field. It works for subelements of hierarchal elements also. With dryRun true nothing is changed and no undo step is created: the response has dryRun set to true, and each item that passes the checks made before writing gets wouldChange, with the element's classification in the system now (oldValue) and the one a real run would set (newValue). (since 1.0.7)
+# Sets the classifications of elements. In order to set the classification of an element to unclassified, omit the classificationItemId field. It works for subelements of hierarchal elements also. Archicad refuses to classify an element on a hidden layer; the error then says so. With dryRun true nothing is changed and no undo step is created: the response has dryRun set to true, and each item that passes the checks made before writing gets wouldChange, with the element's classification in the system now (oldValue) and the one a real run would set (newValue). (since 1.0.7)
   elementClassifications: ElementClassifications, ?dryRun: DryRun
   → ?dryRun: DryRunFlag, executionResults: ChangeExecutionResults
 
@@ -3164,7 +3580,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetClassificationItemVisibility
 # Tells whether the given classification items are visible (offered) for the given elements, element tool defaults and attributes, such as building materials. Non-existing targets and classification items are reported as errors. Visibility does not tell whether the target is classified with the item, and an item can be visible even if its parent item is not. (since 1.8.0)
-  targets: [{elementId: ElementId} | {elementType: ElementType} | {attributeId: AttributeId}], classificationItemIds: ClassificationItemIds
+  targets: [ElementIdArrayItem | ClassificationVisibilityToolDefault | AttributeIdArrayItem], classificationItemIds: ClassificationItemIds
   → classificationItemVisibilities: [ClassificationItemVisibilities | ErrorItem]
 
 ## Attribute Commands
@@ -3177,7 +3593,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetAttributeIndexes
 # Reports for each given attribute type how many attributes there are, the first valid and the highest index in use, and the free indexes between them (for example those of deleted attributes). Available from Archicad 27. (since 2.0.0)
   attributeTypes: [AttributeType]
-  → {attributeIndexes: [{attributeType: AttributeType, count: int, ?firstIndex: int, ?lastIndex: int, freeIndexes: [int]} | ErrorItem]} | ErrorItem
+  → AttributeIndexSummary | ErrorItem
 
 ### GetAttributesFromProject
 # Reads the attributes of the given types from another project or template file without opening it, for example to compare them with the attributes of the open project. Nothing is imported into the open project. The names are the legacy 8-bit names, so non-ASCII characters may not come through. Archicad does not read Layer, Surface, BuildingMaterial and MEPSystem attributes from a file that is not open: these types get an error item instead of an empty list. Available from Archicad 27. (since 1.7.3)
@@ -3193,7 +3609,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### ImportAttributesFromProject
 # Imports Line, Fill, ZoneCategory, PenTable, OperationProfile, Composite, Profile and LayerCombination attributes from another project or template file into the open project, with their complete definition (symbol and percent fills included), like Append or Overwrite by name in Archicad's Attribute Manager. The lines and fills a composite or profile uses are matched by name; its building materials and surfaces, and the layers of a layer combination, keep their index only with referencesByIndex, since Archicad does not read these types from a closed file. An attribute with a reference that cannot be mapped is not imported. A new attribute gets a new guid: Archicad does not hand out the guids stored in the source file. An attribute whose name already exists is skipped, or overwritten in place with overwriteExisting. dryRun reports what would happen without changing anything. The names are the legacy 8-bit names of the source file. Available from Archicad 27. (since 2.0.0)
   projectFilePath: string, attributeTypes: [AttributeType], ?attributeNames: [string], ?overwriteExisting: bool, ?dryRun: bool, ?referencesByIndex: bool
-  → {attributesByType: [{attributeType: AttributeType, attributes: [{name: string, sourceIndex: int, result: "created"|"overwritten"|"skipped"|"failed", ?attributeId: AttributeId, ?references: [{attributeType: "Line"|"Fill"|"BuildingMaterial"|"Surface"|"Layer", sourceIndex: int, ?sourceName: string, mappedBy: "name"|"index"|"none", ?attributeId: AttributeId}], ?error: Error}]} | ErrorItem]} | ErrorItem
+  → ImportedAttributesByType | ErrorItem
 
 ### GetUsedAttributes
 # Gets how many attributes of each type are in use (layers, lines, fills, composites, surfaces, ...), as Archicad reports them for the usedAttributes JSON query: the counts in usedAttributes, the report as text in raw. Available from Archicad 27. (since 1.8.0)
@@ -3235,24 +3651,23 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### ReindexAttributes
 # Moves fills, line types, surfaces, building materials and zone categories to new indices, the way ReindexLayers moves layers. Archicad cannot renumber an attribute, so the attribute is recreated at its new index (free indices below it are filled with temporary attributes, which are deleted again) and every reference to the old index is rewritten to the new one: the fields of the elements in the floor plan and in every view and layout, the parameters of library part based elements, the memo data of roofs, slabs, meshes, morphs, curtain walls, beams, columns, stairs and interior elevations, the tool defaults, the Favorites (with their sub-elements: a curtain wall's frame and panel classes, a stair's structures), the other attributes that refer to it (composites, building materials, surfaces, profiles, MEP systems) and the graphic override rules. Only then is the old attribute deleted. The new attribute has a new attribute id (Archicad does not keep a given id); its name, definition and attribute folder are the old ones. Elements on a hidden or locked layer cannot be changed, so their layers are shown and unlocked for the move and put back afterwards (in the current window, as Archicad keeps these flags per window). If an element still cannot be changed (it is locked itself, or not reserved in Teamwork), everything is put back and that attribute is not moved. Elements from hotlinked modules cannot be changed and are listed; their module file has to be reindexed on its own. Indices typed into GDL scripts are not found, and the frame and panel classes of curtain wall Favorites and of the Curtain Wall tool default keep the old index (Archicad does not take them from ACAPI_Favorite_Change, so such Favorites are left as they are and named in the warnings). dryRun lists every reference without changing anything. The whole call is one undo step. Pens, layers (see ReindexLayers) and the other attribute types are not supported. Available from Archicad 27. (since 2.0.0)
-  attributeType: "Fill"|"Line"|"Surface"|"BuildingMaterial"|"ZoneCategory", attributes: [{attributeId: AttributeId, newIndex: int}], ?dryRun: bool, ?maxPlaceholders: int
-  → attributes: [{attributeId: AttributeId, oldIndex: int, newIndex: int, placeholders: int, elements: Elements, hotlinkElements: Elements, toolDefaults: [ElementType], favorites: [string], attributes: [{attributeType: string, attributeId: AttributeId, name: string}], overrideRules: [string], ?layersShown: [AttributeIdArrayItem], ?warnings: [string]} | ErrorItem]
+  attributeType: ReindexableAttributeType, attributes: [AttributeReindexData], ?dryRun: bool, ?maxPlaceholders: int
+  → attributes: [AttributeReindexResult | ErrorItem]
 
 ### DeleteAndReplaceAttributes
 # Deletes fills, line types, surfaces, building materials, profiles, zone categories or layers and replaces each by another attribute of the same type wherever it was used, like Delete and Replace in the Attribute Manager. Every reference is rewritten to the replacement, the way ReindexAttributes rewrites them: the fields of the elements in the floor plan and in every view and layout, the parameters of library part based elements, their memo data, the tool defaults, the Favorites, the other attributes that refer to it (composites, building materials, surfaces, profiles, MEP systems) and the graphic override rules. A profile is replaced where a wall or a column or beam segment uses the profile structure, and in the Profile parameters of library part based elements; a zone category in zones. A layer is emptied instead, since deleting a layer deletes its elements: every element on it, in the floor plan and in every view and layout, is moved to the replacement layer (as ReindexLayers moves them), then the tool defaults and Favorites on it, and the layer is deleted only once it is empty. The Archicad Layer cannot be deleted, a layer with elements from a hotlinked module is not deleted, and if an element cannot be moved or Archicad does not delete the layer, everything is put back. The sections, elevations, interior elevations and 3D documents that show elements of the deleted layer are listed in viewsToRebuild. Elements on a hidden or locked layer are changed too: their layers are shown and unlocked for the change and put back afterwards (in the current window). If an element cannot be changed (it is locked itself, or not reserved in Teamwork), everything is put back and that attribute is not deleted. Elements from hotlinked modules cannot be changed and are listed. Indices typed into GDL scripts are not found, and the frame and panel classes of curtain wall Favorites and of the Curtain Wall tool default keep the deleted attribute (named in the warnings). If a tool default, Favorite, attribute or rule cannot be rewritten to the replacement, it keeps a copy of the deleted attribute with its name and a new attribute id, named in the warnings. The whole call is one undo step. With dryRun true nothing is changed and no undo step is created: the response has dryRun set to true, and each attribute that passes the checks gets wouldDelete and lists every reference a real run would rewrite (elements, tool defaults, Favorites, other attributes, graphic override rules, elements from hotlinked modules). Available from Archicad 27. (since 2.0.0)
-  attributeType: "Fill"|"Line"|"Surface"|"BuildingMaterial"|"Profile"|"ZoneCategory"|"Layer", ?dryRun: DryRun
-  attributes[]: attributeId: AttributeId, replacementAttributeId: AttributeId
-  → ?dryRun: DryRunFlag, attributes: [{attributeId: AttributeId, replacementAttributeId: AttributeId, ?wouldDelete: true, elements: Elements, hotlinkElements: Elements, toolDefaults: [ElementType], favorites: [string], attributes: [{attributeType: string, attributeId: AttributeId, name: string}], overrideRules: [string], ?layersShown: [AttributeIdArrayItem], ?viewsToRebuild: Databases, ?warnings: [string]} | ErrorItem]
+  attributeType: ReplaceableAttributeType, attributes: [DeleteAndReplaceAttributeData], ?dryRun: DryRun
+  → ?dryRun: DryRunFlag, attributes: [AttributeReplacementResult | ErrorItem]
 
 ### GetUnusedAttributes
 # Lists the unused layers, fills, surfaces, building materials, composites, profiles, line types, pen tables and zone categories (index, id and name), for the given types or all of them. The Archicad API has no function that tells which attributes are unused (only how many per type), so every reference is collected: the elements of the floor plan and of every view and layout (hotlinked ones too), with their library part parameters and memo data, the tool defaults, the Favorites, the other attributes (composites, building materials, surfaces, profiles, MEP systems) and the graphic override rules, the way ReindexAttributes finds them; for layers the layer of each element, tool default and Favorite; for composites and profiles the walls, slabs, roofs, shells, column and beam segments whose structure type uses them; for pen tables the current pen table and the drawings set to a pen table of their own. An attribute that only an unused attribute refers to counts as used. Indices typed into GDL scripts and the pen tables saved with views are not found. Each type also reports Archicad's own count of the attributes in use (archicadUsedCount, see GetUsedAttributes), so a difference shows. Read only. Available from Archicad 27. (since 2.0.0)
-  ?types: ["layer"|"fill"|"surface"|"buildingMaterial"|"composite"|"profile"|"lineType"|"penTable"|"zoneCategory"]
-  → attributeTypes: [{type: "layer"|"fill"|"surface"|"buildingMaterial"|"composite"|"profile"|"lineType"|"penTable"|"zoneCategory", unusedAttributes: [{attributeId: AttributeId, index: int, name: string}], attributeCount: int, usedCount: int, ?archicadUsedCount: int}], ?archicadReport: string, ?warnings: [string]
+  ?types: [AttributeUsageType]
+  → attributeTypes: [UnusedAttributeTypeSummary], ?archicadReport: string, ?warnings: [string]
 
 ### GetMissingAttributes
 # Lists the references of placed elements to layers, fills, surfaces, building materials, composites, profiles, line types, pen tables and zone categories that do not exist in the project, for the given types or all of them, and of the tool defaults, Favorites, graphic override rules, Model View Options combinations and attributes: the structured counterpart of the missing attributes report of Archicad's GDL palette. Every element of the floor plan and of every view and layout (hotlinked ones too) is checked, and so is every tool default and Favorite (with its sub-elements): its layer, its attribute fields and memo data as ReindexAttributes finds them, its composite or profile when its structure type uses one, a drawing's own pen table, and its library part parameters of attribute types; of every graphic override rule the line type, fill and surface it overrides with; of every Model View Options combination the surfaces and line types of the stair and railing schemes and the library part settings' GDL parameters of attribute types; of every composite the building materials of its skins and the line types of its separators, of every building material its cut fill and cut surface, of every surface the fill of its vectorial hatching, of every MEP system its fill, center line type and surfaces, and of every profile the building material, surface or fill of each skin and its contour, cut end and edge line types. The sources input limits the check to elements, tool defaults, Favorites, graphic override rules, Model View Options or attributes. Each item names the source; for an element the element (and the element it is part of, for a curtain wall frame, a column segment, ...) and the story or view it sits on, for a tool default the tool, for a Favorite its name and tool, for a graphic override rule its guid and name, for a Model View Options combination its guid and name (and the library part option set), for an attribute its type, guid and name; then the attribute type, the missing index and the field or GDL parameter that holds it. Index 0 counts as no attribute. Read only. Available from Archicad 27. (since 2.0.0)
-  ?attributeTypes: ["layer"|"fill"|"surface"|"buildingMaterial"|"composite"|"profile"|"lineType"|"penTable"|"zoneCategory"], ?sources: ["element"|"toolDefault"|"favorite"|"overrideRule"|"modelViewOption"|"attribute"]
-  → missingAttributes: [{source: "element"|"toolDefault"|"favorite"|"overrideRule"|"modelViewOption"|"attribute", ?elementId: ElementId, ?elementType: string, ?overrideRuleId: {guid: Guid}, ?overrideRuleName: string, ?modelViewOptionId: {guid: Guid}, ?modelViewOptionName: string, ?gdlOptionsName: string, ?ownerAttributeType: "composite"|"buildingMaterial"|"surface"|"mepSystem"|"profile", ?ownerAttributeId: AttributeId, ?ownerAttributeName: string, ?favoriteName: string, ?subElementType: string, ?parentElementId: ElementId, ?parentElementType: string, ?databaseId: DatabaseId, ?databaseType: string, ?storyIndex: int, ?storyName: string, ?databaseName: string, ?databaseReference: string, ?inHotlinkedModule: bool, attributeType: "layer"|"fill"|"surface"|"buildingMaterial"|"composite"|"profile"|"lineType"|"penTable"|"zoneCategory", index: int, ?field: string, ?gdlParameter: string}], checkedElementCount: int, ?checkedToolDefaultCount: int, ?checkedFavoriteCount: int, ?checkedOverrideRuleCount: int, ?checkedModelViewOptionCount: int, ?checkedAttributeCount: int, ?warnings: [string]
+  ?attributeTypes: [AttributeUsageType], ?sources: [MissingAttributeSource]
+  → missingAttributes: [MissingAttribute], checkedElementCount: int, ?checkedToolDefaultCount: int, ?checkedFavoriteCount: int, ?checkedOverrideRuleCount: int, ?checkedModelViewOptionCount: int, ?checkedAttributeCount: int, ?warnings: [string]
 
 ### CreateLayers
 # Creates or overwrites Layer attributes based on the given parameters. (since 1.0.7)
@@ -3298,13 +3713,13 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### ModifyPens
 # Changes the color, width and description of single pens of the Pen Table in effect for the model views (the default) or the layouts, keeping every other pen as it is. Only the given fields of a listed pen are changed. In a Teamwork project the PenTables lockable object set must be reserved first (see ReserveLockableObjectSet). (since 1.8.0)
-  pens: [PenData], ?target: "model"|"layout"
+  pens: [PenData], ?target: PenTarget
   → executionResults: ExecutionResults
 
 ### CreateProfiles
 # Creates or overwrites Profile attributes as a copy of an existing Profile's geometry, based on the given parameters. (since 1.5.4)
   ?overwriteExisting: bool
-  profileDataArray[]: ?attributeId: AttributeId, ?index: string, name: string, ?sourceAttributeId: AttributeIdArrayItem, ?wallType: bool, ?beamType: bool, ?coluType: bool, ?handrailType: bool, ?otherGDLObjectType: bool, ?skinOverrides: [{skinId: string, ?buildingMaterialId: AttributeIdArrayItem, ?surfaceId: AttributeIdArrayItem, ?fillId: AttributeIdArrayItem, ?contourPen: int, ?contourLineTypeId: AttributeIdArrayItem, ?isCore: bool, ?isFinish: bool, ?visibleCutEndLines: bool, ?cutEndLinePen: int, ?cutEndLineTypeId: AttributeIdArrayItem, ?areaMethod: ProfileAreaMethod, ?edgeOverrides: [ProfileEdgeOverride]}], ?moveVertices: [{?region: {?xMin: float, ?xMax: float, ?yMin: float, ?yMax: float}, vector: Coordinate2D, ?skinIds: [string]}], ?newSkins: [ProfileSkinData], ?replaceSkins: bool, ?openingReferenceLines: [ProfileOpeningReferenceLine], ?newProfileModifiers: [{name: string, edges: [ProfileModifierEdge], begin: ProfileModifierAnchor, end: ProfileModifierAnchor, ?projectionAngle: float}], ?renameProfileModifiers: [{modifierId: string, name: string}], ?stretchZones: {?horizontal: ProfileStretchZone, ?vertical: ProfileStretchZone, ?removeHorizontal: bool, ?removeVertical: bool}, ?nominalSize: ProfileNominalSize, ?addHotspots: [Coordinate2D]
+  profileDataArray[]: ?attributeId: AttributeId, ?index: string, name: string, ?sourceAttributeId: AttributeIdArrayItem, ?wallType: bool, ?beamType: bool, ?coluType: bool, ?handrailType: bool, ?otherGDLObjectType: bool, ?skinOverrides: [{skinId: string, ?buildingMaterialId: AttributeIdArrayItem, ?surfaceId: AttributeIdArrayItem, ?fillId: AttributeIdArrayItem, ?contourPen: int, ?contourLineTypeId: AttributeIdArrayItem, ?isCore: bool, ?isFinish: bool, ?visibleCutEndLines: bool, ?cutEndLinePen: int, ?cutEndLineTypeId: AttributeIdArrayItem, ?areaMethod: ProfileAreaMethod, ?edgeOverrides: [ProfileEdgeOverride]}], ?moveVertices: [{?region: {?xMin: float, ?xMax: float, ?yMin: float, ?yMax: float}, vector: Coordinate2D, ?skinIds: [string]}], ?newSkins: [ProfileSkinData], ?replaceSkins: bool, ?openingReferenceLines: [ProfileOpeningReferenceLine], ?newProfileModifiers: [ProfileModifierCreationData], ?renameProfileModifiers: [ProfileModifierRename], ?stretchZones: ProfileStretchZonesData, ?nominalSize: ProfileNominalSize, ?addHotspots: [Coordinate2D]
   → attributeIds: AttributeIdsOrErrors
 
 ### CreateBuildingMaterials
@@ -3356,8 +3771,13 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### RenameAttributes
 # Renames attributes of any type (layers, layer combinations, composites, surfaces, ...). Each attribute keeps its index, its id and its settings. A new name that another attribute of the same type already has is refused, and so is renaming the attributes Archicad does not allow to change (the built-in Archicad Layer, the Solid and Empty fills). (since 2.0.0)
-  attributes[]: attributeId: AttributeId, newName: string
+  attributes: [AttributeRename]
   → executionResults: ExecutionResults
+
+### DuplicateAttributes
+# Duplicates attributes of any type that can be created (layers, line types, fills, composites, surfaces, layer combinations, zone categories, profiles, pen tables, MEP systems, operation profiles, building materials), each given by attributeId or by attributeType and attributeIndex, under a new name. The copy gets every setting of the source with its extended definition (composite skins, profile geometry, fill pattern, layer combination and pen table items), its classification items, the values of its custom properties that are not the default, and from Archicad 26 its attribute folder. A new name that is empty or already used by an attribute of the same type is an error item, never a rename; pens and fonts cannot be created, so they are error items too. Archicad chooses the index of the copy (ReindexAttributes can move it) and gives it a new attribute id. What could not be copied (a classification item, a property value, the folder) is listed in the warnings of the copy. Returns one item per input attribute. (since 2.0.2)
+  attributes[]: ?attributeId: AttributeId, ?attributeType: AttributeType, ?attributeIndex: int, newName: string
+  → attributeIds: [{attributeId: AttributeId, ?warnings: [string]} | ErrorItem]
 
 ### ModifyLayers
 # Changes the given settings of existing layers: shown or hidden, locked, wireframe, the intersection group and the name. Only the given fields of a layer are changed; every other setting is kept, so unlike CreateLayers with overwriteExisting the whole layer need not be given. Archicad keeps the shown, locked and wireframe state of a layer per open window; like CreateLayers, this changes it in the current window. A name must not be empty or used by another layer, and the built-in Archicad Layer cannot be renamed. Each layer gets its own execution result. In a Teamwork project the LayerSettingsDialog lockable object set must be reserved first (see ReserveLockableObjectSet). (since 2.0.1)
@@ -3669,17 +4089,17 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetLibraryPartTypeDetails
 # Returns the type details of the given library parts (ACAPI_LibraryPart_GetDetails): full unique ID and its direct parent's, type, the detail flags of objects, lamps, labels and zones, the frame and orientation settings of doors and windows, and the element type and variation of the tool that places the library part. For their path, library, GUID, license and scripts see GetLibraryPartDetails. (since 2.0.0)
   libraryParts: [LibraryPartIdentifier]
-  → libraryParts: [{index: int, name: string, fileName: string, unId: string, parentUnId: string, typeId: LibraryPartType, isPlaceable: bool, isTemplate: bool, ?objectDetails: LibraryPartObjectDetails, ?doorWindowDetails: LibraryPartDoorWindowDetails, ?creatorElementType: ElementType, ?creatorVariation: string} | ErrorItem]
+  → libraryParts: [LibraryPartTypeDetails | ErrorItem]
 
 ### IsLibraryPartSubtypeOf
 # Checks for each of the given library parts whether the given ancestor is anywhere up its subtype hierarchy (e.g. whether a part is a kind of furniture), independent of its name. A library part is not a subtype of itself. With matchAncestorByMainId any revision of the ancestor matches. (since 2.0.0)
   libraryParts: [LibraryPartIdentifier], ancestor: LibraryPartIdentifier, ?matchAncestorByMainId: bool
-  → ancestorUnId: string, results: [{unId: string, isSubtypeOf: bool} | ErrorItem]
+  → ancestorUnId: string, results: [LibraryPartSubtypeCheck | ErrorItem]
 
 ### GetGDLParametersOfLibraryParts
 # Gets the default GDL parameters (name, display name, type, array dimensions, value, flags) of the given library parts by name, read from the library part without placing it or changing any defaults. The output is in the format of GetGDLParametersOfElements, without isLocked and possibleValues, which need a placed element. To read a part by its file name, as SetLibraryPartParameters writes it, use GetLibraryPartParameterValues. (since 2.0.0)
-  libraryParts[]: libraryPartName: string
-  → gdlParametersOfLibraryParts: [{?libPart: LibPartDetails, parameters: [{name: string, displayName: string, index: int, type: string, ?dimension1: int, ?dimension2: int, ?value: any, ?valueDescription: string, ?itemDescriptions: [string], flags: ["Hidden"|"HiddenFromScript"|"Disabled"|"Child"|"Unique"|"Fixed"|"BoldName"|"Open"]}]} | ErrorItem]
+  libraryParts: [LibraryPartGDLParameterQuery]
+  → gdlParametersOfLibraryParts: [LibraryPartGDLParameters | ErrorItem]
 
 ### GetMissingLibPartNames
 # Gets the library part name of the given placed Object, Lamp, Window or Door elements, even if the library containing the part is not loaded. Use it to find the parts of elements that are shown as dots because their library part is missing. (since 2.0.0)
@@ -3723,11 +4143,11 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetGDLDate
 # Gets the date GDL scripts see: year, month, day, hour, minute and second. (since 2.0.0)
-  → date: {year: int, month: int, day: int, hour: int, minute: int, second: int}
+  → date: GDLDate
 
 ### SetGDLDate
 # Sets the date GDL scripts see: year, month, day, hour, minute and second, as GetGDLDate returns them. Useful to test date-dependent library parts; set the value read with GetGDLDate back to restore it. (since 2.0.0)
-  date: {year: int, month: int, day: int, hour: int, minute: int, second: int}
+  date: GDLDate
   → ExecutionResult
 
 ### CheckLibraries
@@ -3749,9 +4169,9 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → executionResults: ExecutionResults
 
 ### GetLibraryPartPictures
-# Gets the preview picture and the GDL pictures of a loaded library part as base64 encoded PNGs, and from Archicad 29 also their dark user interface variants. Available from Archicad 28. (since 1.8.0)
+# Gets the preview picture and the GDL pictures of a loaded library part, given by its fileName or documentName as returned by GetAvailableLibraryParts, as base64 encoded PNGs, and from Archicad 29 also their dark user interface variants. A GDL picture section that cannot be read is left out and its error is returned next to the other pictures. Available from Archicad 28. (since 1.8.0)
   name: string
-  → ?previewPicture: string, ?darkPreviewPicture: string, gdlPictures: [string], ?darkGdlPictures: [string]
+  → ?previewPicture: string, ?darkPreviewPicture: string, ?gdlPictures: [string], ?gdlPicturesError: string, ?darkGdlPictures: [string], ?darkGdlPicturesError: string
 
 ### SetLibraryPartPictures
 # Deletes the preview picture, the GDL pictures (and from Archicad 29 their dark variants) or the 2D symbol of a loaded library part, or copies the 2D symbol from another library part. A library part that is not editable is refused and left unchanged. A part of the embedded library that Archicad does not report editable, as in a saved project, is changed in a temporary copy that then replaces it, keeping its main GUID, and the libraries are reloaded. Available from Archicad 28. (since 1.8.0)
@@ -3771,23 +4191,22 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### CreateLibraryPart
 # Creates a new library part file (.gsm) of the given loaded subtype, inheriting its parameters, and reports whether it is loaded with its index and names. Available from Archicad 28. (since 1.8.0)
   path: string, ancestorSubtype: string
-  → isLoaded: bool, ?libraryPart: {guid: string, index: int, documentName: string, fileName: string}
+  → isLoaded: bool, ?libraryPart: CreatedLibraryPart
 
 ### GetLibraryPartParameterValues
 # Returns the parameters of loaded library parts, given by their file name as GetAvailableLibraryParts returns it, with their default values and descriptions, in the format of GetGDLParametersOfElements: the read counterpart of SetLibraryPartParameters. Unlike GetGDLParametersOfLibraryParts, which finds a part by its name and also returns the index, flags and value descriptions of each parameter, it reads through the Library Manager. Available from Archicad 28. (since 2.0.0)
-  libraryParts[]: name: string
+  libraryParts: [LibraryPartParameterValuesByName]
   → libraryParts: [LibraryPartParameterValues | ErrorItem]
 
 ### UpdateLibraryPartSections
 # Replaces the text of existing sections (scripts, comment, keywords, copyright) of a loaded library part, found by its name. Each section is read back after the update, and the output has one execution result per section. (since 2.0.0)
-  name: string
-  sections[]: type: "MasterScript"|"2DScript"|"3DScript"|"ParameterScript"|"UIScript"|"Comment"|"Keywords"|"Copyright", ?subIdent: int, text: string
+  name: string, sections: [LibraryPartSectionUpdate]
   → executionResults: ExecutionResults
 
 ### GetLibraryPart2DPrimitives
 # Gets the lines, arcs and polygons (with their holes, and whether they are fills) of the 2D symbol of a loaded library part, drawn with its default parameters or with the parameters of a placed instance. (since 2.0.0)
   name: string, ?elementId: ElementId, ?gdlContext: int
-  → primitives: [{type: "Line"|"Arc"|"Polygon", ?begCoordinate: Coordinate2D, ?endCoordinate: Coordinate2D, ?origin: Coordinate2D, ?radius: float, ?begAngle: float, ?endAngle: float, ?isWhole: bool, ?isFill: bool, ?coordinates: [Coordinate2D], ?holes: [{coordinates: [Coordinate2D]}]}]
+  → primitives: [LibraryPart2DPrimitive]
 
 ### SetLibraryPartPictureImages
 # Sets the preview picture and the GDL pictures of a loaded library part from base64 encoded PNGs, and from Archicad 29 also their dark user interface variants. All pictures are set in one step; an invalid picture changes nothing. A library part that is not editable is refused and left unchanged. A part of the embedded library that Archicad does not report editable, as in a saved project, is changed in a temporary copy that then replaces it, keeping its main GUID, and the libraries are reloaded. Available from Archicad 28. (since 2.0.0)
@@ -3801,7 +4220,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetLibraryPartScripts
 # Gets the master, parameter, 2D, 3D and properties scripts of loaded library parts, given by name or by an element placed from them, with the unique ID of each part. A script section the part does not have is reported as not present. Password protected parts need their password. Available from Archicad 28. (since 2.0.0)
-  libraryParts: [{libraryPartName: string} | {elementId: ElementId}], ?scripts: [LibraryPartReadableScriptType], ?password: string
+  libraryParts: [LibraryPartScriptQueryByName | LibraryPartScriptQueryByElement], ?scripts: [LibraryPartReadableScriptType], ?password: string
   → libraryParts: [LibraryPartScriptsDetails | ErrorItem]
 
 ### GetLibraryPartFileInfo
@@ -3899,7 +4318,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetLockableObjectSetStatus
 # Returns the Teamwork reservation status of a non-element lockable object set and the users who hold it. (since 1.7.1)
   objectSetName: string
-  → status: "Free"|"Editable"|"Locked"|"NotAvailable"|"NotExist", ?conflicts: [User]
+  → status: LockableObjectSetStatus, ?conflicts: [User]
 
 ### ReserveHotlinkCacheManagement
 # Reserves the Hotlink and XRef management in Teamwork mode, which is needed before changing hotlink nodes. (since 1.7.1)
@@ -4002,11 +4421,11 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### CreateLayout
 # Creates Layouts and their backing master layouts. Archicad inserts a new layout at the first place of its subset, renumbering the sheets after it; previousNavigatorItemId or position 'last' places it after an existing sheet or at the end instead. A custom layout number does not leave the layout out of the numbering; layoutParameters.doNotIncludeInNumbering does. A layout that was created but could not be placed is returned with both its databaseId and the error. (since 1.5.4)
   layoutsData[]: ?masterLayoutName: string, ?masterNavigatorItemId: NavigatorItemId, layoutName: string, ?parentNavigatorItemId: NavigatorItemId, ?previousNavigatorItemId: NavigatorItemId, ?position: LayoutInsertionPosition, ?paperWidth: float, ?paperHeight: float, ?layoutParameters: {?horizontalSize: float, ?verticalSize: float, ?leftMargin: float, ?topMargin: float, ?rightMargin: float, ?bottomMargin: float, ?customLayoutNumber: string, ?customLayoutNumbering: bool, ?doNotIncludeInNumbering: bool, ?displayMasterLayoutBelow: bool}
-  → databases: [DatabaseIdArrayItem | ErrorItem | {databaseId: DatabaseId, error: Error}]
+  → databases: [DatabaseIdArrayItem | ErrorItem | CreatedLayoutWithPlacementError]
 
 ### CreateLayoutSubset
 # Creates Layout Book subsets. (since 1.5.4)
-  subsetsData[]: name: string, ?parentNavigatorItemId: NavigatorItemId, ?ownPrefix: string, ?customNumber: string, ?numberingStyle: "Undefined"|"abc"|"ABC"|"1"|"01"|"001"|"0001"|"noID", ?startAt: int, ?continueNumbering: bool, ?useUpperPrefix: bool, ?includeToIDSequence: bool, ?customNumbering: bool, ?addOwnPrefix: bool
+  subsetsData[]: name: string, ?parentNavigatorItemId: NavigatorItemId, ?ownPrefix: string, ?customNumber: string, ?numberingStyle: NumberingStyle, ?startAt: int, ?continueNumbering: bool, ?useUpperPrefix: bool, ?includeToIDSequence: bool, ?customNumbering: bool, ?addOwnPrefix: bool
   → navigatorItems: [NavigatorItemIdOrError]
 
 ### GetLayoutSubsetSettings
@@ -4016,8 +4435,8 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### ChangeLayoutSubsetSettings
 # Changes the settings of existing Layout Book subsets (name, ID prefix, numbering style, start at, ...), the fields of CreateLayoutSubset; the ones not given keep their value. The Archicad API can neither change the settings of a subset nor delete one, so a new subset is created with the changed settings right after the old one, and the old one's layouts and subsets are moved into it in their order; when a move fails, the ones moved before are moved back. The old subset is left empty, and its id is returned with the new one's: delete it in Archicad. These navigator functions are not undoable. (since 2.0.1)
-  subsets[]: navigatorItemId: NavigatorItemId, settings: LayoutSubsetSettingsData
-  → subsets: [{navigatorItemId: NavigatorItemId, oldNavigatorItemId: NavigatorItemId} | ErrorItem]
+  subsets: [LayoutSubsetSettingsChange]
+  → subsets: [ChangedLayoutSubset | ErrorItem]
 
 ### CreateDrawings
 # Creates Drawing elements on the specified or active layout from navigator items. (since 1.4.0)
@@ -4025,7 +4444,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → elements: ElementIdsOrErrors
 
 ### ChangeDrawingLink
-# Relinks a Drawing to a different source navigator item. Archicad has no in-place relink API, so this recreates the Drawing against the new source and deletes the original - the returned elementId is a NEW guid, not the input one. The Drawing Title marker's own position is not preserved (undocumented Archicad limitation). The new source view is made current before the Drawing is created (Archicad 27 or later), and the window and story that were active when the command started are restored afterwards; the view settings (zoom, layers, scale) shown in that window are not restored. (since 1.5.7) [AC27+]
+# Relinks a Drawing to a different source navigator item. Archicad has no in-place relink API, so this recreates the Drawing against the new source and deletes the original - the returned elementId is a NEW guid, not the input one. The Drawing Title marker's own position is not preserved (undocumented Archicad limitation). The new Drawing gets the old one's update type (Manual or Automatic). The new source view is made current before the Drawing is created (Archicad 27 or later), and the window and story that were active when the command started are restored afterwards; the view settings (zoom, layers, scale) shown in that window are not restored. (since 1.5.7) [AC27+]
   drawingsWithNewLinks[]: elementId: ElementId, navigatorItemId: NavigatorItemId, layoutDatabaseId: DatabaseId
   → elements: [ElementIdOrError]
 
@@ -4070,7 +4489,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   ?modelViewOptionIndex: int, ?viewOptions: ViewOptionsUpdate
 
 ### GetViewSettings
-# Gets the view settings of navigator items (since 1.1.4)
+# Gets the view settings of navigator items, including a view's own (custom) layer states (since 1.1.4)
   navigatorItemIds: NavigatorItemIds
   → viewSettings: [ViewSettingsOrError]
 
@@ -4093,7 +4512,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → renovationFilters: [RenovationFilterDetails], ?activeRenovationFilterId: GuidId
 
 ### SetActiveRenovationFilter
-# Sets the renovation filter of the current window (Document > Renovation > Renovation Filter), given by its renovationFilterId from GetRenovationFilters or by its name. Saved views keep their own filter: change that with SetViewSettings. (since 1.8.0)
+# Sets the renovation filter of the current window (Document > Renovation > Renovation Filter), given by its renovationFilterId from GetRenovationFilters or by its name. Saved views keep their own filter: change that with SetViewSettings. A section, elevation, interior elevation or 3D document that is not set to Auto-rebuild Model is refused, because Archicad would ask about it in a dialog a JSON command cannot answer. (since 1.8.0)
   ?renovationFilterId: GuidId, ?name: string
   → ExecutionResult
 
@@ -4279,8 +4698,8 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → ExecutionResult
 
 ### CreateSections
-# Creates Section elements on the floor plan. A section looks to the left of its start to end direction, with its depth line that far on that side. GetDetailsOfElements reads the geometry of existing sections back. The floor plan must be the active window: creation fails while a Section or Elevation window is active. (since 1.5.0)
-  sectionsData[]: startCoordinate: Coordinate2D, endCoordinate: Coordinate2D, ?depth: float, ?name: string, ?id: string, ?favoriteName: string, ?floorIndex: int, ?details: SectionElevationSettableDetails
+# Creates Section elements on the floor plan, from any window. A section line is straight (startCoordinate, endCoordinate) or staggered (mainCoordinates, an even number of points, more than two, with right-angled breaks). A section looks to the left of its first segment, with its depth line that far on that side. GetDetailsOfElements reads the geometry of existing sections back. (since 1.5.0)
+  sectionsData[]: ?startCoordinate: Coordinate2D, ?endCoordinate: Coordinate2D, ?mainCoordinates: [Coordinate2D], ?depth: float, ?name: string, ?id: string, ?favoriteName: string, ?floorIndex: int, ?details: SectionElevationSettableDetails
   → elements: ElementIdsOrErrors
 
 ### ModifySections
@@ -4305,12 +4724,12 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### SetSectionsAndElevationsDetails
 # Sets settings of the given Section and Elevation elements: pens, line types, horizontal and vertical range, model effects, story handles and markers. The name and the reference ID are changed with ModifySections. (since 2.0.0)
-  elementsWithDetails[]: elementId: ElementId, details: SectionElevationSettableDetails
+  elementsWithDetails: [SectionOrElevationDetailsUpdate]
   → executionResults: ExecutionResults
 
 ### SetInteriorElevationsDetails
 # Sets settings of the given Interior Elevation elements: the stories they are shown on, the common marker's visibility, pen, font and sizes, and for each segment, chosen by its index in GetDetailsOfElements' segments, its name, reference ID and the segment settings of SetSectionsAndElevationsDetails. The element keeps its GUID and its segments keep their viewpoints. A bad segment entry changes nothing on that element, and a change Archicad does not keep (read back after the change) fails the item with the fields it did not apply. (since 2.0.1)
-  interiorElevationsWithDetails[]: elementId: ElementId, details: InteriorElevationSettableDetails
+  interiorElevationsWithDetails: [InteriorElevationWithDetails]
   → executionResults: ExecutionResults
 
 ### MoveNavigatorItem
@@ -4319,7 +4738,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → ExecutionResult
 
 ### RenameNavigatorItem
-# Renames a navigator item or changes its ID. Renaming the Layout Book item of a placed Drawing also sets the custom name of the Drawing. newId sets the custom layout number of a layout and the custom ID of any other item. For a Project Map section, elevation, detail or worksheet the name and ID of the element behind the viewpoint are changed, for an interior elevation those of the segment the item stands for; the change is undone when the item does not show the new name. The name and ID of other Project Map items (stories, schedules, ...) cannot be changed. Fails when Archicad refuses the change or does not apply the new name or ID. With customName false the item drops its custom name and follows its Project Map source again. (since 1.5.4)
+# Renames a navigator item or changes its ID. Renaming the Layout Book item of a placed Drawing also sets the custom name of the Drawing. newId sets the custom layout number of a layout and the custom ID of any other item. For a Project Map section, elevation, detail or worksheet the name and ID of the element behind the viewpoint are changed, for an interior elevation those of the segment the item stands for; the change is undone when the item does not show the new name. The name and ID of other Project Map items (stories, schedules, ...) cannot be changed. A publisher set cannot be renamed (Archicad's API only reads publisher sets), so a new name or ID for the root item of a publisher set is refused. Fails when Archicad refuses the change or does not apply the new name or ID. With customName false the item drops its custom name and follows its Project Map source again. (since 1.5.4)
   navigatorItemId: NavigatorItemId, ?newName: string, ?newId: string, ?customName: bool
   → ExecutionResult
 
@@ -4335,7 +4754,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetSchedules
 # Returns the Interactive Schedules of the Project Map: navigator item id, name, ID and the folders they are in. Archicad's API does not give the rows of a schedule nor export it; to export one, put it in a publisher set with a spreadsheet format in Archicad and run PublishPublisherSet. (since 2.0.0)
-  → schedules: [{navigatorItemId: NavigatorItemId, name: string, uiId: string, folderPath: [string]}]
+  → schedules: [ScheduleSummary]
 
 ### GetNavigatorParentItems
 # Returns the parent of each given navigator item: the folder, subset or layout book item it is in. The root of a map has no parent and gets an error. (since 1.7.3)
@@ -4349,22 +4768,22 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetAddOnViewpointRoots
 # Returns the roots of the add-on viewpoints: the Project Map items created through the Archicad API by an add-on, as Archicad lists them to Tapir. Available from Archicad 27. (since 1.8.0)
-  → viewpointIds: [{viewpointId: {guid: Guid}}]
+  → viewpointIds: [AddOnViewpointIdArrayItem]
 
 ### GetAddOnViewpointChildren
 # Returns the direct children of an add-on viewpoint root or group. Available from Archicad 27. (since 1.8.0)
-  viewpointId: {guid: Guid}
-  → viewpointIds: [{viewpointId: {guid: Guid}}]
+  viewpointId: AddOnViewpointId
+  → viewpointIds: [AddOnViewpointIdArrayItem]
 
 ### GetAddOnViewpoints
 # Returns the details of the given add-on viewpoint items: their parent, type (Root, Group or Leaf), ID, name, view settings flags and attached data (base64 encoded). The output is aligned with the input array; an item that cannot be read gets an error. Available from Archicad 27. (since 1.8.0)
-  viewpointIds[]: viewpointId: {guid: Guid}
+  viewpointIds: [AddOnViewpointIdArrayItem]
   → viewpoints: [AddOnViewpointDetails | ErrorItem]
 
 ### CreateAddOnViewpoints
 # Creates add-on viewpoint roots, groups and leaf nodes in the Project Map, with their ID, name, view settings flags (leaf nodes only) and attached data (base64 encoded). A group or a leaf node is created in the given parent root or group. Returns the identifier of each new item, or an error for an item that could not be created. Roots and groups can't be created in a Teamwork project. Available from Archicad 27. (since 1.8.0)
-  viewpoints[]: itemType: AddOnViewpointType, ?parentViewpointId: {guid: Guid}, ?displayId: string, ?displayName: string, ?viewSettingsFlags: int, ?data: string
-  → viewpoints: [{viewpointId: {guid: Guid}} | ErrorItem]
+  viewpoints[]: itemType: AddOnViewpointType, ?parentViewpointId: AddOnViewpointId, ?displayId: string, ?displayName: string, ?viewSettingsFlags: int, ?data: string
+  → viewpoints: [AddOnViewpointIdArrayItem | ErrorItem]
 
 ### ChangeAddOnViewpoints
 # Changes the ID, name, view settings flags or attached data (base64 encoded) of the given add-on viewpoint items; only the given fields are changed. Roots and groups can't be changed in a Teamwork project. Available from Archicad 27. (since 1.8.0)
@@ -4457,11 +4876,11 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetRevisionIssues
 # Retrieves all issues. (since 1.2.0)
-  → revisionIssues: [RevisionIssue], ?customScheme: [{customSchemeKey: Guid, customSchemeName: string}]
+  → revisionIssues: [RevisionIssue], ?customScheme: [RevisionIssueCustomSchemeItem]
 
 ### ModifyRevisionIssues
 # Modifies the ID, the short description and the custom scheme data of the given revision issues. Only the given fields are changed. Issued revision issues may refuse the change. (since 1.8.0)
-  revisionIssues[]: revisionIssueId: RevisionIssueId, ?id: string, ?description: string, ?customSchemeData: [{?customSchemeKey: Guid, ?customSchemeName: string, customSchemeValue: string}]
+  revisionIssues[]: revisionIssueId: RevisionIssueId, ?id: string, ?description: string, ?customSchemeData: [RevisionIssueCustomSchemeValue]
   → executionResults: ExecutionResults
 
 ### GetRevisionChanges
@@ -4542,7 +4961,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### ActivateDesignOptionsInCombinations
 # Activates one design option in each of the given combinations, without listing all active design options of the combination. Available from Archicad 29. (since 1.8.0)
-  designOptionsToActivate[]: designOptionCombinationId: DesignOptionCombinationId, designOptionId: DesignOptionId
+  designOptionsToActivate: [DesignOptionActivation]
   → executionResults: ExecutionResults
 
 ### DeactivateDesignOptionsInCombinations
@@ -4562,17 +4981,17 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### RenameDesignOptions
 # Changes the name and/or the string id of the given design options. Available from Archicad 29. (since 1.7.2)
-  designOptions[]: designOptionId: DesignOptionId, ?name: string, ?id: string
+  designOptions: [DesignOptionRename]
   → executionResults: ExecutionResults
 
 ### RenameDesignOptionSets
 # Changes the name of the given design option sets. Available from Archicad 29. (since 1.7.2)
-  designOptionSets[]: designOptionSetId: DesignOptionSetId, name: string
+  designOptionSets: [DesignOptionSetRename]
   → executionResults: ExecutionResults
 
 ### RenameDesignOptionCombinations
 # Changes the name of the given design option combinations. Available from Archicad 29. (since 1.7.2)
-  designOptionCombinations[]: designOptionCombinationId: DesignOptionCombinationId, name: string
+  designOptionCombinations: [DesignOptionCombinationRename]
   → executionResults: ExecutionResults
 
 ### DeleteDesignOptions
@@ -4592,12 +5011,12 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetHotlinkDesignOptionTables
 # Retrieves the design option table of the given hotlink nodes and placed hotlink instances: the filter mode (main model only, by options or by combination), the design option sets, options and combinations of the hotlinked module and which of them are active. Available from Archicad 29. (since 2.0.0)
-  hotlinks: [{hotlinkNodeId: HotlinkNodeId} | {elementId: ElementId}]
-  → hotlinkDesignOptionTables: [{hotlinkNodeId: HotlinkNodeId, filterMode: "MainModelOnly"|"FilterByOptions"|"FilterByCombination"|"Unknown", designOptionCombinations: [string], ?activeDesignOptionCombination: string, designOptionSets: [{name: string, designOptions: [string], ?activeDesignOption: string}]} | ErrorItem]
+  hotlinks: [HotlinkDesignOptionsByNode | HotlinkDesignOptionsByElement]
+  → hotlinkDesignOptionTables: [HotlinkDesignOptionTable | ErrorItem]
 
 ### SetHotlinkDesignOptionTables
 # Sets the filter mode, the active combination and the active option of sets in the design option table of the given placed hotlink instances. Available from Archicad 29. (since 2.0.0)
-  hotlinkInstances[]: elementId: ElementId, ?filterMode: "MainModelOnly"|"FilterByOptions"|"FilterByCombination", ?activeDesignOptionCombination: string, ?activeDesignOptions: [{setName: string, designOptionName: string}]
+  hotlinkInstances: [HotlinkDesignOptionTableUpdate]
   → executionResults: ExecutionResults
 
 ### SetDefaultDesignOption
@@ -4611,18 +5030,18 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### ReorderDesignOptionSets
 # Moves the given design option sets before another set or to the end of the list. Available from Archicad 29. (since 1.8.0)
-  designOptionSets[]: designOptionSetId: DesignOptionSetId, ?beforeDesignOptionSetId: DesignOptionSetId
+  designOptionSets: [DesignOptionSetMove]
   → executionResults: ExecutionResults
 
 ### ReorderDesignOptionsInSet
 # Moves the given design options before another design option of the same set or to the end of their set. Available from Archicad 29. (since 1.8.0)
-  designOptions[]: designOptionId: DesignOptionId, ?beforeDesignOptionId: DesignOptionId
+  designOptions: [DesignOptionMove]
   → executionResults: ExecutionResults
 
 ### CanMoveElementsToDesignOptions
 # Checks whether the given elements can be moved to another design option or to the main model, with the reason when they cannot. Available from Archicad 29. (since 1.8.0)
   elements: Elements
-  → canMoveElements: [{elementId: ElementId, canMove: bool, ?error: Error}]
+  → canMoveElements: [DesignOptionMoveCapability]
 
 ### DuplicateDesignOptionCombinations
 # Duplicates the given design option combinations and returns the identifiers of the new combinations. Available from Archicad 29. (since 1.7.3)
@@ -4632,7 +5051,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetDesignOptionCombinationOfViews
 # Retrieves which design option combination the given views show: only the main model, a combination, a custom set of design options or a deleted combination. Available from Archicad 27. (since 2.0.0)
   navigatorItemIds: NavigatorItemIds
-  → designOptionCombinationOfViews: [{navigatorItemId: NavigatorItemId, status: "MainModelOnly"|"Standard"|"Custom"|"Missing", name: string, ?designOptionCombinationId: DesignOptionCombinationId} | ErrorItem]
+  → designOptionCombinationOfViews: [ViewDesignOptionCombination | ErrorItem]
 
 ### SetDesignOptionCombinationOfViews
 # Sets the design option combination the given views show, or makes them show only the main model. Available from Archicad 27. (since 2.0.0)
@@ -4641,8 +5060,8 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetHotlinkDesignOptionTableDetails
 # Reads the design option table of hotlink nodes: the design option sets, options and combinations of the hotlinked source file, and which of them the node shows. Available from Archicad 29. (since 1.8.0)
-  hotlinkNodes[]: hotlinkNodeId: HotlinkNodeId
-  → hotlinkDesignOptionTables: [{nodeGuid: GuidId, filterMode: "MainModelOnly"|"FilterByOptions"|"FilterByCombination", sets: [{name: string, options: [string], ?activeOption: string}], combinations: [string], ?activeCombination: string} | ErrorItem]
+  hotlinkNodes: [HotlinkNodeReference]
+  → hotlinkDesignOptionTables: [HotlinkDesignOptionTableDetails | ErrorItem]
 
 ## Keynote Commands
 
@@ -4738,7 +5157,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### StoreModulData
 # Creates or overwrites module data: text (for example JSON) saved in the project under a name, with an optional data version. Prefix the names with the name of your tool (for example 'my-tool/settings') so scripts do not overwrite each other's data. Storing module data is not an undoable step. (since 2.0.0)
-  modulData[]: name: string, content: string, ?dataVersion: int
+  modulData: [ModuleDataEntry]
   → executionResults: ExecutionResults
 
 ### DeleteModulData
@@ -4754,7 +5173,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → elements: [MEPElement]
 
 ### GetMEPRoutingElements
-# Retrieves the details of the given MEP routing elements: domain, MEP system, offset from the home story, branch preference table, the ports logically connected at the route's beginning and end, the floor plan display settings (cut plane position, floor plan display option, show projection and on-story visibility, from Archicad 29), route polyline, segments with cross section data (shape, size, preference table and reference id), begin and end nodes, anchor, reference line offsets, wall thickness, flange size, connection style, insulation thickness and rigid segments, and nodes with their incoming and outgoing segments, preferred transition placement, elbows and transitions, and the node positions with the key ModifyMEPRoutingElements writes them with. Available from Archicad 28. (since 1.5.6)
+# Retrieves the details of the given MEP routing elements: domain, MEP system, offset from the home story, branch preference table, the ports logically connected at the route's beginning and end, the floor plan display settings (cut plane position, floor plan display option, show projection and on-story visibility, from Archicad 29), route polyline, segments with cross section data (shape, size, preference table and reference id), begin and end nodes, anchor, reference line offsets, wall thickness, flange size, connection style, insulation thickness and rigid segments, and nodes with their incoming and outgoing segments, preferred transition placement, elbows and transitions, and the node positions with the key ModifyMEPRoutingElements writes them with. Each rigid segment, elbow and transition comes with the centres of its two drawn ends (beginPosition and endPosition: the positions of its ports, ordered along the route), which show where it is drawn even where that is off the polyline. Available from Archicad 28. (since 1.5.6)
   elements: Elements
   → routingElements: MEPRoutingElementDetailsOrErrors
 
@@ -4779,14 +5198,14 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → elements: ElementIdsOrErrors
 
 ### ModifyMEPRoutingElements
-# Modifies the given MEP routing elements: MEP system, branch preference table, floor plan display settings (cut plane position, floor plan display option, show projection and on-story visibility, from Archicad 29), cross section data (shape, size, preference table and reference id), anchor, reference line offsets, wall thickness, flange size and connection style of all segments, preferred transition placement of all nodes, insulation thickness of the whole route (segments, elbows and transitions), and node positions. Available from Archicad 28. (since 1.5.6)
+# Modifies the given MEP routing elements: MEP system, branch preference table, floor plan display settings (cut plane position, floor plan display option, show projection and on-story visibility, from Archicad 29), cross section data (shape, size, preference table and reference id), anchor, reference line offsets, wall thickness, flange size and connection style of all segments, preferred transition placement of all nodes, insulation thickness of the whole route (segments, elbows and transitions), node positions, and the home story of the route and its parts (floorIndex), keeping the nodes where they are. Available from Archicad 28. (since 1.5.6)
   routingElementsData: [MEPRoutingElementModificationData]
   → executionResults: ExecutionResults
 
 ### RebuildMEPRoutingElements
 # Rebuilds the given MEP routing elements along new node coordinates or along their current polyline: this adds or removes nodes (bend points), leaves out with removeCollinearNodes the nodes where the route goes straight on (as Purge Unused MEP Nodes does), and with resetCustomSegments resets customized segments and nodes (as Reset Custom Segments does). Each route is deleted and placed again from its own settings, under its own guid when Archicad allows it and else under a new one, which the response gives. Every segment, node and fitting gets a new guid (see guidMap); labels, dimensions and other things attached to them are not carried over. Use ModifyMEPRoutingElements nodePositions instead when the node count stays the same: it keeps every guid. Kept: each new segment gets the size (shape, width, height, reference id) and the preference table, anchor, reference line offsets, wall thickness, connection style, flange size and rigid segment settings (insulation) of the old segment it lies along most, and each new node the transition placement and elbow and transition settings of the old node at its position (a new segment along old segments of different sizes gets those of the one it overlaps most, with a warning; a segment along no old segment, such as a new end, those of its nearest neighbour along the route); the route's layer, home story, renovation status (given to every part), element ID, classifications and the property values set on it; and its connections at both ends. Not kept: the guids of the segments, rigid segments, nodes, elbows and transitions; the element IDs, classifications, property values and own renovation status of single parts; and the route's design option, which is not set. Refused, with nothing changed: a route that ends at a tee (Branch) or has a take-off on a segment, which Archicad deletes with the route. What could not be carried over is listed in the item's warnings. Nothing is changed when the nodes make a segment without length or the route cannot be deleted. Available from Archicad 28. (since 2.0.1)
-  routingElements[]: routingElementId: ElementId, ?nodeCoordinates: [Coordinate3D], ?removeCollinearNodes: bool, ?resetCustomSegments: bool
-  → elements: [{elementId: ElementId, guidMap: [{kind: "Segment"|"RigidSegment"|"Node"|"Elbow"|"Transition", ?oldGuid: Guid, ?newGuid: Guid}], ?warnings: [string]} | ErrorItem]
+  routingElements: [MEPRoutingElementRebuildData]
+  → elements: [RebuiltMEPRoutingElement | ErrorItem]
 
 ### ModifyMEPPorts
 # Modifies the given MEP ports (as returned by GetMEPPorts): shape, width, height (not of piping ports), connection style (from Archicad 30), the flow direction of piping and ventilation ports, and the outer diameter and nominal size (from Archicad 30) of piping ports. Only the given fields are changed. Available from Archicad 28. (since 1.8.0)
@@ -4810,8 +5229,8 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### ModifyMEPPreferenceTables
 # Modifies the MEP preference tables of a domain, in the shape GetMEPPreferenceTables returns them: adds tables, changes their names, segmentation lengths (from Archicad 29) and row values and descriptions, deletes or empties rows, adds rows to the rectangular duct and cable carrier tables, deletes tables, deletes reference ids from the reference set, and adds and deletes angles of the angle set (from Archicad 29). Each table is changed in one undoable step. Available from Archicad 28. (since 1.8.0)
-  domain: MEPPreferenceTableDomain, ?tablesToAdd: [MEPPreferenceTableAddition], ?tables: [MEPPreferenceTableChange], ?tablesToDelete: [string], ?referenceIdsToDelete: [int], ?anglesToAdd: [float], ?anglesToDelete: [float]
-  → addedTables: [{guid: string} | FailedExecutionResult], tables: ExecutionResults, deletedTables: ExecutionResults, ?referenceSet: ExecutionResult, ?addedAngles: ExecutionResult, ?angleSet: ExecutionResult
+  domain: MEPPreferenceTableDomain, ?tablesToAdd: [MEPPreferenceTableAddition], ?tables: [MEPPreferenceTableChange], ?tablesToDelete: [string], ?referenceIdsToDelete: [MEPReferenceId], ?anglesToAdd: [float], ?anglesToDelete: [float]
+  → addedTables: [MEPAddedPreferenceTableId | FailedExecutionResult], tables: ExecutionResults, deletedTables: ExecutionResults, ?referenceSet: ExecutionResult, ?addedAngles: ExecutionResult, ?angleSet: ExecutionResult
 
 ### GetMEPSystemGroups
 # Gets the MEP system groups of the project with their physical systems: name, editable flag, root element and MEP system. Available from Archicad 29. (since 1.7.2)
@@ -4943,7 +5362,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### ModifyElectricalProjectSettings
 # Modifies the electrical project settings: sets the default voltage and clears, adds or removes wiring types and load classifications. Available from Archicad 30. (since 1.7.2)
-  ?voltage: float, ?clearWiringTypes: bool, ?clearLoadClassifications: bool, ?wiringTypesToAdd: [{name: string, crossSectionalArea: float}], ?wiringTypesToRemove: [string], ?loadClassificationsToAdd: [{name: string, demandFactor: float}], ?loadClassificationsToRemove: [string]
+  ?voltage: float, ?clearWiringTypes: bool, ?clearLoadClassifications: bool, ?wiringTypesToAdd: [ElectricalWiringType], ?wiringTypesToRemove: [string], ?loadClassificationsToAdd: [ElectricalLoadClassification], ?loadClassificationsToRemove: [string]
   → ExecutionResult
 
 ### GetMEPElementDetails
@@ -4956,7 +5375,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetMEPPreferenceTableRows
 # Gets rows of a segment, branch, elbow or (from Archicad 29) transition preference table by their key (the reference ids and, for branch and elbow rows from Archicad 29, the angle): whether the row is valid and its values (diameters, wall thickness, radius, length, angle, branch offset, connection length, description), and whether the table exists. Rectangular duct and cable carrier segment tables only give whether they exist, as their rows have no key. On Archicad 27, which has one kind of preference table, a row is found by its shape and index and has a value and a description; the table's name and number of rows per shape are returned too. Available from Archicad 27. (since 1.8.0)
   tableId: MEPPreferenceTableId, keys: [MEPPreferenceRowKey]
-  → exists: bool, ?name: string, ?sizes: {?Circular: int, ?Rectangular: int}, rows: [MEPPreferenceRowDetails | ErrorItem]
+  → exists: bool, ?name: string, ?sizes: MEPPreferenceTableSizes, rows: [MEPPreferenceRowDetails | ErrorItem]
 
 ### SetMEPPreferenceTableRows
 # Sets the given values of rows of a segment, branch, elbow or (from Archicad 29) transition preference table, found by their key (the reference ids and, for branch and elbow rows from Archicad 29, the angle). Only the given values are changed, in one undo step. On Archicad 27 a row is found by its shape and index, its value and description are set, and its index after the call is returned; the keys give the indices before the call. Available from Archicad 27. (since 1.8.0)
@@ -5025,7 +5444,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetAnalyticalMemberTypesOfElements
 # Retrieves the analytical member type (Beam, Column, Roof, Slab, Wall or Unknown) of the given elements from the Complementary Project, the structural analysis project exchanged with Archicad. Without a Complementary Project every element reads Unknown. An element that does not exist gets an error item. (since 1.8.0)
   elements: Elements
-  → memberTypesOfElements: [{memberType: AnalyticalMemberType} | ErrorItem]
+  → memberTypesOfElements: [AnalyticalMemberTypeResult | ErrorItem]
 
 ### GetAnalyticalLoadGroups
 # Retrieves the structural analysis load groups of the project, or the ones given by their ids, with all their fields. (since 1.8.0)
@@ -5090,7 +5509,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetAnalyticalReleases
 # Retrieves the releases of the given analytical members. Available from Archicad 26. (since 1.8.0)
   ?analyticalModelId: GuidId, elements: Elements
-  → releases: [{release: AnalyticalRelease} | ErrorItem]
+  → releases: [AnalyticalReleaseResult | ErrorItem]
 
 ### SetAnalyticalReleases
 # Replaces the releases of the given analytical members, in one undo step. Available from Archicad 26. (since 1.8.0)
@@ -5110,12 +5529,12 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### GetLCSOfAnalyticalMembers
 # Retrieves the local coordinate system of the given analytical member parts, optionally in their intersection with another member part. Available from Archicad 26. (since 1.8.0)
   memberParts: [AnalyticalMemberCoordinateSystemRequest]
-  → localCoordinateSystems: [{localCoordinateSystem: AnalyticalCoordinateSystem} | ErrorItem]
+  → localCoordinateSystems: [AnalyticalMemberCoordinateSystem | ErrorItem]
 
 ### GetAnalyticalMemberPartGeometries
 # Retrieves the node of the given analytical member vertices and the curve of the given member edges. Available from Archicad 26. (since 1.8.0)
   ?analyticalModelId: GuidId, memberPartRefs: [AnalyticalMemberPartRef]
-  → geometries: [{node: AnalyticalNode} | {curve: AnalyticalCurve} | ErrorItem]
+  → geometries: [AnalyticalMemberPartNode | AnalyticalMemberPartCurve | ErrorItem]
 
 ### GetAnalyticalSupports
 # Retrieves the settings, the supported member part and the geometry of the given analytical supports. Available from Archicad 26. (since 1.8.0)
@@ -5140,7 +5559,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### ConvertAnalyticalLinksToNonShortest
 # Converts the given shortest analytical links (associative to a curve member or a surface member edge) to links connected to a fixed coordinate, in one undo step, and returns the converted links. Available from Archicad 26. (since 1.8.0)
   ?analyticalModelId: GuidId, elements: Elements
-  → links: [{link: AnalyticalLink} | ErrorItem]
+  → links: [ConvertedAnalyticalLink | ErrorItem]
 
 ### GetAnalyticalLoads
 # Retrieves the settings, the loaded member part, the custom data (the curve of an edge load, the contour of a surface load) and the geometry of the given analytical point, edge and surface loads. Available from Archicad 26. (since 1.8.0)
@@ -5149,7 +5568,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### CreateAnalyticalLoads
 # Creates analytical point, edge and surface loads from their settings, loaded member part and custom data, as GetAnalyticalLoads returns them, in one undo step. Available from Archicad 26. (since 1.8.0)
-  loads: [{pointLoad: AnalyticalPointLoad} | {edgeLoad: AnalyticalEdgeLoad, customData: AnalyticalEdgeLoadCustomData} | {surfaceLoad: AnalyticalSurfaceLoad, customData: AnalyticalSurfaceLoadCustomData}]
+  loads: [AnalyticalPointLoadData | AnalyticalEdgeLoadData | AnalyticalSurfaceLoadData]
   → elements: ElementIdsOrErrors
 
 ### CreateElementsFromAnalyticalMembers
@@ -5160,7 +5579,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ## Solid Element Operation Commands
 
 ### CreateSolidElementLinks
-# Creates solid element operation links between target and operator elements. (since 1.5.4)
+# Creates solid element operation links between target and operator elements. An MEP route is linked by its routing element (the whole route, with its elbows, is the operator) or by one of its rigid segments; a routing segment has no 3D body of its own and is refused. The cut is in the target's 3D model (Get3DGeometryOfElements); the floor plan symbol of a Slab does not show it, unlike a hole of its polygon. (since 1.5.4)
   solidLinks: [SolidLinkData]
   → executionResults: ExecutionResults
 
@@ -5177,7 +5596,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### CreateSolidOperations
 # Runs a solid operation (subtraction, intersection, addition) on two morphs and returns the resulting morphs, one item per operation. Unlike CreateSolidElementLinks this is not a link: the target and the operator morph are replaced by the result. Morphs only; the operations run in one undo step. (since 1.8.0)
   operations[]: targetId: ElementId, operatorId: ElementId, operation: SolidOperationType
-  → results: [{elements: Elements} | ErrorItem]
+  → results: [SolidOperationResult | ErrorItem]
 
 ### TrimElements
 # Trims construction elements with a roof or shell: the roofs and shells in the list, or one given trimming element with a trim type. With several roofs or shells in the list Archicad decides which of them trims which element (they may also trim each other), so not every element is necessarily trimmed by each; to trim each element with each roof or shell, call it once per roof or shell with trimmingElement, and check the result with GetElementTrims. (since 1.5.9)
@@ -5206,7 +5625,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### UnmergeElements
 # Removes the merge between the two elements of each given pair. Undoable; one execution result per pair. (since 1.8.0)
-  elementPairs[]: elementId1: ElementId, elementId2: ElementId
+  elementPairs: [ElementUnmergePair]
   → executionResults: ExecutionResults
 
 ### GetMergedElements
@@ -5219,7 +5638,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### ShowScriptUI
 # Shows the given HTML content in a native Archicad palette (a tkinter alternative for Python scripts) and returns the uiId of its window. Each script can have its own window, picked by uiId or scriptId; without them the first window is used. (since 1.5.5)
   htmlContent: string, ?width: int, ?height: int, ?title: string, ?resizable: bool, ?zoomEnabled: bool, ?zoomLevel: float, ?scrollBarsVisible: bool, ?contextMenuEnabled: bool, ?navigationDisabled: bool, ?allowSelfSignedCertificates: bool, ?clearCookies: bool, ?autoHeight: bool, ?uiId: int, ?scriptId: string
-  → {success: true, uiId: int} | FailedExecutionResult
+  → ScriptUIShown | FailedExecutionResult
 
 ### GetScriptUIResult
 # Retrieves and clears the result last submitted from a Script UI window's page (via window.ACAPI.SubmitResult), if any, and reports whether the window is still open, so a waiting script can stop when the user closes it. The window is picked by uiId or scriptId; without them the first window is used. (since 1.5.5)
@@ -5233,7 +5652,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### PickLibraryPart
 # Opens Archicad's Object, Lamp, Window or Door Settings dialog, optionally limited to a library part subtype, lets the user pick a library part and set its parameters, and returns the chosen library part with its GDL parameters, or that the user cancelled. Places nothing. (since 2.0.0)
-  ?elementType: "Object"|"Lamp"|"Window"|"Door", ?subtypeUnID: string
+  ?elementType: LibraryPartPickerElementType, ?subtypeUnID: string
   → cancelled: bool, ?libPart: LibPartDetails, ?subtypeUnID: string, ?parameters: [StoredGDLParameter]
 
 ### PickLibraryPartFile
@@ -5252,7 +5671,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### PickLibraryPartSaveLocation
 # Opens Archicad's Save Library Part dialog (object, door or window), waits for the user and returns the location chosen to save the library part to, or reports that the user cancelled. Nothing is saved. (since 2.0.0)
-  ?defaultPath: string, ?libraryPartType: "Object"|"Door"|"Window", ?browseForFolder: bool, ?title: string
+  ?defaultPath: string, ?libraryPartType: LibraryPartSaveLocationType, ?browseForFolder: bool, ?title: string
   → cancelled: bool, ?path: string
 
 ### PickLibraryFolder
@@ -5267,12 +5686,12 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### PickAttribute
 # Opens a small dialog with Archicad's attribute picker for the given attribute type (layer, building material, composite, profile or surface; fill and line from Archicad 27), waits for the user and returns the chosen attribute, or cancelled. Available from Archicad 26. (since 2.0.0)
-  attributeType: "Layer"|"BuildingMaterial"|"Composite"|"Profile"|"Surface"|"Fill"|"Line", ?attributeId: AttributeId, ?title: string
+  attributeType: PickableAttributeType, ?attributeId: AttributeId, ?title: string
   → cancelled: bool, ?attributeType: AttributeType, ?attributeId: AttributeId
 
 ### PickAttributeFolder
 # Opens a small dialog with Archicad's attribute folder picker for the given attribute type, waits for the user and returns the chosen folder as its path from the root folder, or cancelled. Available from Archicad 26. (since 2.0.0)
-  attributeType: "Layer"|"BuildingMaterial"|"Composite"|"Profile"|"Surface"|"Fill"|"Line", ?title: string
+  attributeType: PickableAttributeType, ?title: string
   → cancelled: bool, ?attributeFolder: AttributeFolder
 
 ## Developer Commands
