@@ -2,6 +2,16 @@
 
 SemVer; `metadata.version` in the SKILL.md frontmatter mirrors the current version.
 
+## [4.4.0] — 2026-12-03
+
+Synced to Tapir **2.1.0** (836 commands, none new), installed on AC26, AC28 and AC30 (GER);
+load verified live (version, loaded module, `GetZoneStampOfDefaults` on all three).
+
+- Golden rule: the 2.0.2 crash on malformed items is fixed in 2.1.0 (#3211); the schema
+  regressions of #3223 remain in 2.1.0 (fix #3224 after the release).
+- Full catalog regenerated from the 2.1.0 tag; `ac_lookup.py` defaults to 2.1.0.
+- New optional keys of 2.1.0 listed in `tapir-verified-command-schemas.md` (not exercised live).
+
 ## [4.3.0] — 2026-12-01
 
 - Catalog AC26/AC28 against 2.0.1: crash confirmed on AC26/AC28, four schema regressions

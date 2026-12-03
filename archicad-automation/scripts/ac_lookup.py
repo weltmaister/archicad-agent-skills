@@ -2,13 +2,13 @@
 """Look things up before writing Archicad automation: Tapir commands, Archicad API limits and the
 official Graphisoft Archicad Help of the version and language in use.
 
-    python ac_lookup.py cmd <name|regex> [--tapir 2.0.2]     schema, "since", verified notes
-    python ac_lookup.py find <words> [--tapir 2.0.2]         commands whose name/description match
+    python ac_lookup.py cmd <name|regex> [--tapir 2.1.0]     schema, "since", verified notes
+    python ac_lookup.py find <words> [--tapir 2.1.0]         commands whose name/description match
     python ac_lookup.py limits <words>                        rows of Tapir's "API limits" page
     python ac_lookup.py help <words> --ac 28 [--lang GER] [-n 5] [--full]
                                                              best Help pages (title, link, excerpt)
     python ac_lookup.py build-help --ac 28 [--lang GER]       (re)build the local Help index
-    python ac_lookup.py sources [--tapir 2.0.2]              refresh commands.json / limits for a release
+    python ac_lookup.py sources [--tapir 2.1.0]              refresh commands.json / limits for a release
     python ac_lookup.py fields <type|all> [path-regex] [--status generic] [--refresh]
                                                              which API fields a Tapir command has a key
                                                              for, which only Get/SetElementFields reach
@@ -344,7 +344,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in ("cmd", "find", "limits"):
-        s = sub.add_parser(name); s.add_argument("query"); s.add_argument("--tapir", default="2.0.2")
+        s = sub.add_parser(name); s.add_argument("query"); s.add_argument("--tapir", default="2.1.0")
         s.add_argument("-n", type=int, default=10); s.add_argument("--full", action="store_true")
     for name in ("help", "build-help"):
         s = sub.add_parser(name)
@@ -352,7 +352,7 @@ def main():
             s.add_argument("query"); s.add_argument("-n", type=int, default=5)
             s.add_argument("--full", action="store_true"); s.add_argument("--any", action="store_true")
         s.add_argument("--ac", required=True); s.add_argument("--lang", default="GER")
-    s = sub.add_parser("sources"); s.add_argument("--tapir", default="2.0.2")
+    s = sub.add_parser("sources"); s.add_argument("--tapir", default="2.1.0")
     s = sub.add_parser("fields"); s.add_argument("type"); s.add_argument("path", nargs="?")
     s.add_argument("--status"); s.add_argument("-n", type=int, default=60); s.add_argument("--refresh", action="store_true")
     a = p.parse_args()

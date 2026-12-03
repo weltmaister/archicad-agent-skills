@@ -281,6 +281,24 @@ These fields exist since release 1.5.4; older releases return `4002`. **Verified
 - **`GetDetailsOfElements` → `floorPlanPolygons`** (#437): optional per-element output — the cut-fill contour polygons as drawn in the floor plan, works for elements on any story (`allStories`) without switching the active view. Useful for outline extraction / overlay proofs.
 - **`ChangeWindow` → `storyIndex`** (#437): documented to switch the active story by index with `windowType:'FloorPlan'`, but a silent no-op on every release up to 1.6.0. **Works since 1.7.0** (#752, see the 1.7.0 section). `ChangeWindow {navigatorItemId}` is AC27+ only; AC25/AC26 reject it.
 
+## Release 2.1.0 (2026-12-03, no new commands, 836 → 836)
+
+Installed 2026-12-03 on AC26 (7004), AC28 (7006) and AC30 (3001), all GER: SHA-256 equals the
+release digest, `GetAddOnVersion` answers 2.1.0, the loaded module is the installed `.apx`, and
+`GetZoneStampOfDefaults` answers on all three. The catalog was **not** re-run yet.
+
+- **Crash fix #3211 is in** (the six inline `oneOf` input schemas, see the 2.0.2 section below).
+- **#3223 is not fixed in 2.1.0** (fix #3224 came after the release): the 2.0.2 schema regressions
+  listed below (`SetGDLDate`, `ModifyRoofs`/`ModifyShells` trimming body, module data) remain.
+- New optional keys (from the 2.1.0 schemas, not exercised live): `CreateBeams`/`ModifyBeams`
+  `begCut`/`endCut` (`BeamEndCut {cutType: Horizontal|Vertical|Custom, ?customAngle}`);
+  `ModifyAssociativeDimensions` `witnessPointCoordinates [{index, coordinate}]`;
+  `CreateLevelDimensions` `databaseId`; `ModifySections` `mainCoordinates` (staggered section
+  line); `DeleteElements` response `deletedDependentElements`; `Set/MarkerParametersOfElements`
+  and `SetMarkerLibraryPartOfElements` report `refused`; `ElementProfileValue`
+  `measuredOnProfileAttribute`; `StairBaseLineVertex` `symmetricalLandingOffset`;
+  `Coordinate3D.z` is optional; `AssociativeWitnessPoint` gains `vertexIndex` and more.
+
 ## New since release 2.0.2 (2026-11-30, 5 new commands, 831 → 836)
 
 Installed 2026-12-01 on AC26 (7004), AC28 (7006) and AC30 (3001), all GER: `GetAddOnVersion`

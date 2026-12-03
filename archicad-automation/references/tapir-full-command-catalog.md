@@ -1,6 +1,6 @@
-# Tapir Archicad Commands v2.0.2
+# Tapir Archicad Commands v2.1.0
 
-Generated from Tapir 2.0.2's command reference (836 commands) by
+Generated from Tapir 2.1.0's command reference (836 commands) by
 `tools/generate_tapir_catalog.py`. Signatures are the add-on's own schemas; the `# ...` lines
 under a description are verified notes and warnings carried over from live use. Field names,
 required fields and version gates that matter in practice are in
@@ -171,7 +171,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **AssemblySegmentLengthModification**: {?lengthType: AssemblySegmentLengthTypeInput, ?fixedLength: float, ?lengthProportion: float}
 - **AssemblySegmentLengthType**: "Fixed"|"Proportional"|"Unknown"
 - **AssemblySegmentLengthTypeInput**: "Fixed"|"Proportional"
-- **AssociativeWitnessPoint**: {?elementId: ElementId, ?coordinate: Coordinate2D, ?line: bool, ?inIndex: int, ?special: int, ?nodeType: int, ?nodeStatus: int, ?nodeId: float}
+- **AssociativeWitnessPoint**: {?elementId: ElementId, ?coordinate: Coordinate2D, ?line: bool, ?inIndex: int, ?special: int, ?nodeType: int, ?nodeStatus: int, ?nodeId: float, ?vertexIndex: int, ?contourIndex: int}
 - **AttributeBuiltInPropertyValues**: {attributeId: AttributeId, properties: [BuiltInPropertyValue]}
 - **AttributeClassification**: {attributeId: AttributeId, classificationId: ClassificationId}
 - **AttributeClassifications**: {classificationIds: [ClassificationId]}
@@ -214,7 +214,8 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **AxonometryProjectionType**: "YZ"|"XZ"|"XY"|"Frontal"|"Monometric"|"Isometric"|"Dimetric"|"Bottom"|"FrontalBottom"|"MonometricBottom"|"IsometricBottom"|"DimetricBottom"|"Parallel"|"Custom"|"Unknown"
 - **BasicDefaultValue**: {basicDefaultValue: PropertyValueDetails}
 - **BeamAnchorPoint**: "TopLeft"|"TopCenter"|"TopRight"|"MiddleLeft"|"Center"|"MiddleRight"|"BottomLeft"|"BottomCenter"|"BottomRight"
-- **BeamDetails**: {begCoordinate: Coordinate2D, endCoordinate: Coordinate2D, zCoordinate: float, level: float, offset: float, slantAngle: float, arcAngle: float, verticalCurveHeight: float, ?beamShape: "Straight"|"HorizontallyCurved"|"VerticallyCurved", ?isSlanted: bool, ?isFlipped: bool, ?profileAngle: float, ?anchorPoint: BeamAnchorPoint, ?visibility: StoryVisibility, ?isAutoOnStoryVisibility: bool, ?displayOption: DisplayOption, ?viewDepthLimitation: ViewDepthLimitation, ?uncutProjectionMode: ElemProjectionMode, ?overheadProjectionMode: ElemProjectionMode, ?showContourLines: BeamVisibleLines, ?showReferenceAxis: BeamVisibleLines, ?cutContourLinePen: int, ?cutContourLineTypeId: AttributeId, ?belowViewLinePen: int, ?belowViewLineTypeId: AttributeId, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?hiddenLinePen: int, ?hiddenLineTypeId: AttributeId, ?referenceLinePen: int, ?referenceLineTypeId: AttributeId, ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?coverFill: CoverFill, ?holes: [BeamHole], ?width: float, ?height: float, ?circleBased: bool, ?isWidthAndHeightLinked: bool, ?buildingMaterialId: AttributeId, ?profileId: AttributeId, ?segments: [BeamSegmentSurfaces]}
+- **BeamDetails**: {begCoordinate: Coordinate2D, endCoordinate: Coordinate2D, zCoordinate: float, level: float, offset: float, slantAngle: float, arcAngle: float, verticalCurveHeight: float, ?beamShape: "Straight"|"HorizontallyCurved"|"VerticallyCurved", ?isSlanted: bool, ?isFlipped: bool, ?profileAngle: float, ?anchorPoint: BeamAnchorPoint, ?visibility: StoryVisibility, ?isAutoOnStoryVisibility: bool, ?displayOption: DisplayOption, ?viewDepthLimitation: ViewDepthLimitation, ?uncutProjectionMode: ElemProjectionMode, ?overheadProjectionMode: ElemProjectionMode, ?showContourLines: BeamVisibleLines, ?showReferenceAxis: BeamVisibleLines, ?cutContourLinePen: int, ?cutContourLineTypeId: AttributeId, ?belowViewLinePen: int, ?belowViewLineTypeId: AttributeId, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?hiddenLinePen: int, ?hiddenLineTypeId: AttributeId, ?referenceLinePen: int, ?referenceLineTypeId: AttributeId, ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?coverFill: CoverFill, ?holes: [BeamHole], ?width: float, ?height: float, ?circleBased: bool, ?isWidthAndHeightLinked: bool, ?buildingMaterialId: AttributeId, ?profileId: AttributeId, ?begCut: BeamEndCut, ?endCut: BeamEndCut, ?segments: [BeamSegmentSurfaces]}
+- **BeamEndCut**: {cutType: "Horizontal"|"Vertical"|"Custom", ?customAngle: float}
 - **BeamHole**: {holeId: float, type: BeamHoleType, ?showContour: bool, centerX: float, centerZ: float, width: float, ?height: float}
 - **BeamHoleModification**: {type: BeamHoleType, ?showContour: bool, centerX: float, centerZ: float, width: float, ?height: float}
 - **BeamHoleType**: "Rectangular"|"Circular"
@@ -320,7 +321,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ConvertedUnitValue**: {convertedValue: string, extraAccuracy: string, unit: string}
 - **ConvexPolygon**: {vertices: [Coordinate3D]}
 - **Coordinate2D**: {x: float, y: float}
-- **Coordinate3D**: {x: float, y: float, z: float}
+- **Coordinate3D**: {x: float, y: float, ?z: float}
 - **CoordinateSystem3D**: {?origin: Coordinate3D, ?xAxis: Coordinate3D, ?yAxis: Coordinate3D, ?zAxis: Coordinate3D}
 - **CoordinateWitnessPoint**: {?coordinate: Coordinate2D, ?coordinate3D: Coordinate3D, ?dimensionPosition: Coordinate2D, ?dimensionValue: float, ?witnessForm: "None"|"Small"|"Large"|"Fix"|"Unknown", ?witnessVal: float, ?baseElementId: ElementId, ?line: bool, ?inIndex: int, ?special: int, ?nodeType: int, ?nodeStatus: int, ?nodeId: float, ?textHeight: float, ?textPen: int, ?textFrame: bool, ?textStyle: DimensionTextStyle, ?content: "MeasuredValue"|"CustomText", ?customText: string, ?superscript: bool, ?textPositionFixed: bool, ?textPosition: Coordinate2D}
 - **CopiedLibraryPart**: {libraryPartName: string, ?unID: string, path: string}
@@ -549,7 +550,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **ElementNotSplit**: {notCut: bool}
 - **ElementOrGroupId**: ElementIdArrayItem | GroupIdArrayItem
 - **ElementOrGroupIds**: [ElementOrGroupId]
-- **ElementProfileValue**: {?segmentIndex: int, ?profileId: AttributeIdArrayItem, width: float, height: float, profileModifiers: [ProfileModifier], ?modifiersIncludeStretch: bool}
+- **ElementProfileValue**: {?segmentIndex: int, ?profileId: AttributeIdArrayItem, width: float, height: float, profileModifiers: [ProfileModifier], ?modifiersIncludeStretch: bool, ?measuredOnProfileAttribute: bool}
 - **ElementProfileValues**: {elementId: ElementId, profiles: [ElementProfileValue]}
 - **ElementProfileValuesOrError**: ElementProfileValues | ErrorItem
 - **ElementPropertyEditabilityResult**: {propertyEditabilities: [ElementPropertyEditabilityStatus | ErrorItem]}
@@ -1055,7 +1056,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **NavigatorItemArrayItem**: {navigatorItem: NavigatorItem}
 - **NavigatorItemId**: {guid: Guid}
 - **NavigatorItemIdArrayItem**: {navigatorItemId: NavigatorItemId}
-- **NavigatorItemIdOrDatabaseIdAndWindowType**: NavigatorItemIdArrayItem | DatabaseIdAndWindowType
+- **NavigatorItemIdOrDatabaseIdAndWindowType**: {navigatorItemId: NavigatorItemId, ?windowType: WindowType, ?databaseId: DatabaseId, ?storyIndex: int} | DatabaseIdAndWindowType
 - **NavigatorItemIdOrError**: NavigatorItemIdArrayItem | ErrorItem
 - **NavigatorItemIds**: [NavigatorItemIdArrayItem]
 - **NavigatorItemType**: "UndefinedItem"|"ProjectItem"|"StoryItem"|"SectionItem"|"DetailDrawingItem"|"PerspectiveItem"|"AxonometryItem"|"ListItem"|"ScheduleItem"|"TocItem"|"CameraItem"|"CameraSetItem"|"InfoItem"|"HelpItem"|"LayoutItem"|"MasterLayoutItem"|"BookItem"|"MasterFolderItem"|"SubSetItem"|"TextListItem"|"ElevationItem"|"InteriorElevationItem"|"WorksheetDrawingItem"|"DocumentFrom3DItem"|"FolderItem"|"DrawingItem"|"UnknownItem"
@@ -1352,7 +1353,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **SplineSettings**: {?roomSeparator: bool, ?linePenIndex: int, ?lineTypeId: AttributeId, ?startArrow: LineArrowhead, ?endArrow: LineArrowhead, ?linkedArrowAttributes: LinkedArrowAttributes}
 - **SplitElementParts**: {elements: Elements}
 - **StairBaseLineEdge**: {segmentType: StairBaselineSegmentType}
-- **StairBaseLineVertex**: {turnType: "None"|"Landing"|"Winder"|"DividedLanding", ?minLandingStartEdgeOffset: float, ?minLandingEndEdgeOffset: float, ?winderStepNumBackward: int, ?winderStepNumForward: int, ?numOfWindersType: StairWinderNumType, ?winderType: StairWinderType, ?innerWidthOffsetType: StairInnerWidthOffsetType, ?dividedLandingNumOfWindersType: StairDividedLandingWinderNumType, ?dividedLandingFixedNumOfSteps: int}
+- **StairBaseLineVertex**: {turnType: "None"|"Landing"|"Winder"|"DividedLanding", ?minLandingStartEdgeOffset: float, ?minLandingEndEdgeOffset: float, ?winderStepNumBackward: int, ?winderStepNumForward: int, ?numOfWindersType: StairWinderNumType, ?winderType: StairWinderType, ?innerWidthOffsetType: StairInnerWidthOffsetType, ?dividedLandingNumOfWindersType: StairDividedLandingWinderNumType, ?dividedLandingFixedNumOfSteps: int, ?symmetricalLandingOffset: bool}
 - **StairBaselineData**: {baseLinePoints: [Coordinate2D], ?baseLineArcs: [PolyArc], zCoordinate: float, ?floorIndex: int, ?totalHeight: float, ?flightWidth: float, ?stepNum: int, ?riserHeight: float, ?treadDepth: float, ?finishVisible: bool}
 - **StairBaselineEdgeDetails**: {segmentType: StairBaselineSegmentTypeOrUnknown}
 - **StairBaselinePositionOrUnknown**: "Left"|"Right"|"Center"|"Auto"|"Unknown"
@@ -1361,7 +1362,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 - **StairBaselineSolution**: {solution: StairBaselineSolutionState, baseLinePoints: [Coordinate2D], ?baseLineArcs: [PolyArc], totalHeight: float, flightWidth: float, stepNum: int, riserHeight: float, treadDepth: float, rules: StairRules}
 - **StairBaselineSolutionState**: "Correct"|"Solved"|"NotSolved"
 - **StairBaselineTurnTypeOrUnknown**: "None"|"Landing"|"Winder"|"DividedLanding"|"Unknown"
-- **StairBaselineVertexDetails**: {turnType: StairBaselineTurnTypeOrUnknown, landingStartEdgeOffset: float, landingEndEdgeOffset: float, minLandingStartEdgeOffset: float, minLandingEndEdgeOffset: float, ?winderStepNumBackward: int, ?winderStepNumForward: int, ?numOfWindersType: StairWinderNumType, ?winderType: StairWinderType, ?innerWidthOffsetType: StairInnerWidthOffsetType, ?dividedLandingNumOfWindersType: StairDividedLandingWinderNumType, ?dividedLandingFixedNumOfSteps: int}
+- **StairBaselineVertexDetails**: {turnType: StairBaselineTurnTypeOrUnknown, landingStartEdgeOffset: float, landingEndEdgeOffset: float, minLandingStartEdgeOffset: float, minLandingEndEdgeOffset: float, ?winderStepNumBackward: int, ?winderStepNumForward: int, ?numOfWindersType: StairWinderNumType, ?winderType: StairWinderType, ?innerWidthOffsetType: StairInnerWidthOffsetType, ?dividedLandingNumOfWindersType: StairDividedLandingWinderNumType, ?dividedLandingFixedNumOfSteps: int, ?symmetricalLandingOffset: bool}
 - **StairBoundary**: {isCustom: bool, points: [Coordinate2D], arcs: [PolyArc], edges: [StairBoundaryEdge]}
 - **StairBoundaryEdge**: {visible: bool}
 - **StairBreakLineAngleType**: "AngleToVertical"|"AngleToHorizontal"|"NumberOfGoings"|"Unknown"
@@ -2222,7 +2223,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → snapPointsOfElements: [{snapPoints: [{coordinate: Coordinate3D, neigId: int, inIndex: int}]} | ErrorItem]
 
 ### GetPolygonVertexIdsOfElements
-# Gets the polygon vertices of the given elements that have a polygon with vertex IDs (Slabs, Zones, Roofs, Meshes, Fills and others): for each point of the outline and of each hole, in the order GetDetailsOfElements returns them, its coordinate, its index in the element's polygon (inIndex), the vertex ID Archicad stores for it and the edge ID of the edge that starts at it. These are the inIndex and nodeId a witness point of CreateAssociativeDimensions needs to attach to a vertex (vertexId) or an edge (edgeId) of the polygon; the IDs are kept when vertices are inserted or deleted, so they cannot be worked out from the order of the points. The output is aligned with the input array of elements. (since 2.0.2)
+# Gets the polygon vertices of the given elements that have a polygon with vertex IDs (Slabs, Zones, Roofs, Meshes, Fills and others): for each point of the outline and of each hole, in the order GetDetailsOfElements returns them, its coordinate, its index in the element's polygon (inIndex), the vertex ID Archicad stores for it and the edge ID of the edge that starts at it. These are the inIndex and nodeId a witness point of CreateAssociativeDimensions needs to attach to a vertex of the polygon, or with line true to the edge that starts at it (both by the vertexId); the IDs are kept when vertices are inserted or deleted, so they cannot be worked out from the order of the points. The output is aligned with the input array of elements. (since 2.0.2)
   elements: Elements
   → polygonVertexIdsOfElements: [{contours: [{points: [{coordinate: Coordinate2D, inIndex: int, vertexId: int, ?edgeId: int}]}]} | ErrorItem]
 
@@ -2432,12 +2433,12 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetLinkedPropertyObjectsOfElements
 # Gets how property objects (the library parts of the old listing system) are linked to the given elements, or to the element defaults of the given element types: whether the property objects matching their criteria are linked, which of them match, and which one is assigned individually, each with the library part's index (the same as the index returned by GetAvailableLibraryParts), name and guid. The output is aligned with the input array of elements. (since 1.8.0)
-  elements: [ElementIdArrayItem | PropertyObjectToolDefault]
+  elements: [{elementId: ElementId} | {elementType: ElementType}]
   → linkedPropertyObjectsOfElements: [ElementLinkedPropertyObjects | ErrorItem]
 
 ### SetLinkedPropertyObjectsOfElements
 # Sets how property objects (the library parts of the old listing system) are linked to the given elements, or to the element defaults of the given element types: whether the property objects matching their criteria are linked, and which one is assigned individually (0 removes the individual assignment). A link that is not given stays unchanged. All changes are made in one undoable step. (since 1.8.0)
-  elementsWithLinkedPropertyObjects: [LinkedPropertyObjectsByElement | LinkedPropertyObjectsByToolDefault]
+  elementsWithLinkedPropertyObjects: [{elementId: ElementId, ?linkByCriteria: bool, ?individualLibraryPartIndex: int} | {elementType: ElementType, ?linkByCriteria: bool, ?individualLibraryPartIndex: int}]
   → executionResults: ExecutionResults
 
 ### UpdateZones
@@ -2522,7 +2523,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 ### DeleteElements
 # Deletes elements, each in the database that contains it (the floor plan, a section, a worksheet, a layout, ...), whichever window is the current one; the current window stays. The zones of the call are deleted before all the other elements, so an automatic zone deleted together with its bounding walls is gone before its boundary is; deleting the boundary of an automatic zone without the zone itself can open Archicad's modal 'No closed polygon found' dialog, which blocks the command until someone clicks it in Archicad. Returns an execution result for each input element: an element that could not be deleted (for example because its layer is locked) or a guid that is not in the project gets a failed execution result instead of being skipped silently, and does not stop the other elements from being deleted. With dryRun true nothing is deleted and no undo step is created: the response has dryRun set to true, and each element that passes the checks made before deleting gets wouldDelete, so a script can preview a deletion before making it. (since 1.2.1)
   elements: Elements, ?dryRun: DryRun
-  → ?dryRun: DryRunFlag, executionResults: DeletionExecutionResults
+  → ?dryRun: DryRunFlag, executionResults: DeletionExecutionResults, ?deletedDependentElements: Elements
 
 ### DeleteSelectedElements
 # Deletes the currently selected elements in one undo step, the same as pressing the Delete key. With dryRun true nothing is deleted and no undo step is created: the response has dryRun set to true and lists the selected elements, with wouldDelete when there is at least one, or fails when one of them cannot be edited (Archicad then deletes none of them). (since 1.7.3)
@@ -2561,7 +2562,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → markerParametersOfElements: [{?libPart: LibPartDetails, parameters: [StoredGDLParameter]} | ErrorItem]
 
 ### SetMarkerParametersOfElements
-# Sets the given GDL parameters of the marker of the given Window, Door and Change Marker elements (the marker head of a Change Marker). The element's own settings and the other marker parameters are left as they are. (since 1.7.1)
+# Sets the given GDL parameters of the marker of the given Window, Door and Change Marker elements (the marker head of a Change Marker). The element's own settings and the other marker parameters are left as they are. An element from a hotlinked module is refused: its marker can only be changed in the module's source file. (since 1.7.1)
   elementsWithMarkerParameters[]: elementId: ElementId, markerParameters: [{name: string, value: any} | {index: int, value: any}]
   → executionResults: ExecutionResults
 
@@ -2600,7 +2601,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → hotspotsOfElements: [ElementHotspots | ErrorItem]
 
 ### SetMarkerLibraryPartOfElements
-# Changes which library part the marker of the given Window and Door elements uses, given by its name (find the available ones with GetAvailableLibraryParts); only a marker library part for the opening's type is accepted. The marker gets the new library part's default parameters, which SetMarkerParametersOfElements can change afterwards; the opening's own settings are left as they are. (since 2.0.0)
+# Changes which library part the marker of the given Window and Door elements uses, given by its name (find the available ones with GetAvailableLibraryParts); only a marker library part for the opening's type is accepted. A Window or Door without a marker gets one, with this library part and the other marker settings of the tool's defaults; an error is returned when Archicad does not add it. The marker gets the new library part's default parameters, which SetMarkerParametersOfElements can change afterwards; the opening's own settings are left as they are. An element from a hotlinked module is refused: its marker can only be changed in the module's source file. (since 2.0.0)
   elementsWithMarkerLibraryPart[]: elementId: ElementId, libraryPartName: string
   → executionResults: ExecutionResults
 
@@ -2620,8 +2621,8 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → elements: ElementIdsOrErrors
 
 ### CreateBeams
-# Creates Beam elements based on the given parameters. Takes the same cut fill pens, cover fill and holes as ModifyBeams, besides the position, shape, slant and cross section; settings not given come from the Beam tool defaults or the favorite. Both commands take the same segments array, which sets the cross section, taper, length and surfaces of single segments. Not written by either command: the cut fill pens before Archicad 27. (since 1.4.0)
-  beamsData[]: ?favoriteName: string, ?id: string, ?layerIndex: int, begCoordinate: Coordinate2D, endCoordinate: Coordinate2D, ?floorIndex: int, zCoordinate: float, ?offset: float, ?slantAngle: float, ?isSlanted: bool, ?profileAngle: float, ?arcAngle: float, ?verticalCurveHeight: float, ?width: float, ?height: float, ?anchorPoint: BeamAnchorPoint, ?circleBased: bool, ?isWidthAndHeightLinked: bool, ?buildingMaterialId: AttributeId, ?profileId: AttributeId, ?segmentCount: int, ?segments: [BeamSegmentModification], ?holes: [BeamHoleModification], ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?coverFill: CoverFill
+# Creates Beam elements based on the given parameters. Takes the same cut fill pens, cover fill and holes as ModifyBeams, besides the position, shape, slant and cross section; settings not given come from the Beam tool defaults or the favorite. Both commands take the same segments array, which sets the cross section, taper, length and surfaces of single segments, and the same begCut and endCut, the cut at each end of the beam (horizontal, vertical or at a custom angle), which are read back. Not written by either command: the cut fill pens before Archicad 27. (since 1.4.0)
+  beamsData[]: ?favoriteName: string, ?id: string, ?layerIndex: int, begCoordinate: Coordinate2D, endCoordinate: Coordinate2D, ?floorIndex: int, zCoordinate: float, ?offset: float, ?slantAngle: float, ?isSlanted: bool, ?profileAngle: float, ?arcAngle: float, ?verticalCurveHeight: float, ?width: float, ?height: float, ?anchorPoint: BeamAnchorPoint, ?circleBased: bool, ?isWidthAndHeightLinked: bool, ?buildingMaterialId: AttributeId, ?profileId: AttributeId, ?segmentCount: int, ?segments: [BeamSegmentModification], ?begCut: BeamEndCut, ?endCut: BeamEndCut, ?holes: [BeamHoleModification], ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?coverFill: CoverFill
   → elements: ElementIdsOrErrors
 
 ### CreateStairs
@@ -2755,8 +2756,8 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → elements: ElementIdsOrErrors
 
 ### ModifyAssociativeDimensions
-# Changes the settings of existing linear dimensions (the Dimension tool's elements, also in sections): the dimension type, the elevation origin and elevation marker, the line pen, the marker type, pen and size, the text placement method, the text height, pen, frame, font and style (bold, italic, underline), the text box of the texts (textBox, DimensionNote: angle, background, frame, alignment and leader line style), the drawing order of the texts' fill (textFillOrder, from Archicad 27), the witness line form and value, the witness extension line and the clipping of the dimension and witness lines (witnessExtensionLine, clipDimensionLine, clipWitnessLine, from Archicad 30), the opening heights and the layered element dimensioning, with the same keys as the dimension creation commands. The text and witness line settings are applied to every witness point. witnessPointTexts sets the text of single witness points: the measured value or a custom text (which can contain the measured value), superscript, the text position and the reset to the automatic text position; GetDetailsOfElements reads them back with the same keys. The dimension is read back, and a setting Archicad did not keep fails the item. Not written: the witness points, the dimension line position and direction (use MoveElements). (since 2.0.0)
-  dimensionsWithDetails[]: elementId: ElementId, ?witnessPointTexts: [DimensionWitnessPointText], ?textHeight: float, ?textPen: int, ?textFrame: bool, ?textStyle: DimensionTextStyle, ?appearance: "Linear"|"Cumulative"|"Baseline"|"Elevation", ?elevationOrigin: DimensionOrigin, ?elevationMarker: DimensionElevationMarker, ?linePen: int, ?marker: DimensionMarker, ?textPlacement: DimensionTextPlacement, ?defaultWitnessForm: "None"|"Small"|"Large"|"Fix", ?defaultWitnessVal: float, ?staticDimension: bool, ?onlyDimensionText: bool, ?openingHeightsInChain: bool, ?openingHeightsNominal: bool, ?layeredElementDimensions: LayeredElementDimensions, ?textBox: DimensionNote, ?textFillOrder: "UnderDimensionLine"|"AboveDimensionLine", ?clipDimensionLine: bool, ?clipWitnessLine: bool, ?witnessExtensionLine: DimensionWitnessExtensionLine
+# Changes the settings of existing linear dimensions (the Dimension tool's elements, also in sections): the dimension type, the elevation origin and elevation marker, the line pen, the marker type, pen and size, the text placement method, the text height, pen, frame, font and style (bold, italic, underline), the text box of the texts (textBox, DimensionNote: angle, background, frame, alignment and leader line style), the drawing order of the texts' fill (textFillOrder, from Archicad 27), the witness line form and value, the witness extension line and the clipping of the dimension and witness lines (witnessExtensionLine, clipDimensionLine, clipWitnessLine, from Archicad 30), the opening heights and the layered element dimensioning, with the same keys as the dimension creation commands. The text and witness line settings are applied to every witness point. witnessPointTexts sets the text of single witness points: the measured value or a custom text (which can contain the measured value), superscript, the text position and the reset to the automatic text position; GetDetailsOfElements reads them back with the same keys. witnessPointCoordinates moves single static witness points (not attached to an element), while the other points of the chain stay. The dimension is read back, and a setting Archicad did not keep fails the item. Not written: the witness points attached to elements, the dimension line position and direction (use MoveElements). (since 2.0.0)
+  dimensionsWithDetails[]: elementId: ElementId, ?witnessPointTexts: [DimensionWitnessPointText], ?witnessPointCoordinates: [{index: int, coordinate: Coordinate2D}], ?textHeight: float, ?textPen: int, ?textFrame: bool, ?textStyle: DimensionTextStyle, ?appearance: "Linear"|"Cumulative"|"Baseline"|"Elevation", ?elevationOrigin: DimensionOrigin, ?elevationMarker: DimensionElevationMarker, ?linePen: int, ?marker: DimensionMarker, ?textPlacement: DimensionTextPlacement, ?defaultWitnessForm: "None"|"Small"|"Large"|"Fix", ?defaultWitnessVal: float, ?staticDimension: bool, ?onlyDimensionText: bool, ?openingHeightsInChain: bool, ?openingHeightsNominal: bool, ?layeredElementDimensions: LayeredElementDimensions, ?textBox: DimensionNote, ?textFillOrder: "UnderDimensionLine"|"AboveDimensionLine", ?clipDimensionLine: bool, ?clipWitnessLine: bool, ?witnessExtensionLine: DimensionWitnessExtensionLine
   → executionResults: ExecutionResults
 
 ### GetDimensionData
@@ -2878,7 +2879,8 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → elements: ElementIdsOrErrors
 
 ### CreateLevelDimensions
-# Creates Level Dimension elements (the Level Dimension tool) based on the given parameters. With a parentElementId the dimension is associative: it shows the height of the parent element (Mesh, Slab, Roof ...) at its position and follows the element when it changes. The text box of each text (textBox and secondTextBox, DimensionNote: angle, background and frame with their pens) is read back, and a new dimension that did not keep one fails with the settings named and is deleted again. (since 1.7.2)
+# Creates Level Dimension elements (the Level Dimension tool) based on the given parameters. With a parentElementId the dimension is associative: it shows the height of the parent element (Mesh, Slab, Roof ...) at its position and follows the element when it changes. With databaseId the dimensions are created in that floor plan, worksheet or detail without changing the front window; a section, elevation, 3D Document or layout (given or active) is refused, as Archicad has no Level Dimensions there. The text box of each text (textBox and secondTextBox, DimensionNote: angle, background and frame with their pens) is read back, and a new dimension that did not keep one fails with the settings named and is deleted again. (since 1.7.2)
+  ?databaseId: DatabaseId
   levelDimensionsData[]: ?favoriteName: string, ?id: string, position: Coordinate2D, ?parentElementId: ElementId, ?level: float, ?floorIndex: int, ?layerIndex: int, ?pen: int, ?textHeight: float, ?textPen: int, ?dimForm: int, ?needPlus: bool, ?markerSize: float, ?angle: float, ?origin: DimensionOrigin, ?fontName: string, ?fontIndex: int, ?bold: bool, ?italic: bool, ?underline: bool, ?hideWithBaseElem: bool, ?textContent: "Measured"|"Custom", ?customText: string, ?secondTextContent: "Measured"|"Custom", ?secondCustomText: string, ?textBox: DimensionNote, ?secondTextBox: DimensionNote
   → elements: ElementIdsOrErrors
 
@@ -2915,8 +2917,8 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → executionResults: ExecutionResults
 
 ### ModifyBeams
-# Modifies Beam elements based on the given parameters. CreateBeams takes the same cut fill pens, cover fill and holes, and the same absolute zCoordinate of the reference line (with an optional floorIndex), and the same segments array, which changes the cross section, taper, length and the left, top, right, bottom, ends and extrusion surfaces of single segments (the surfaces in the shape GetDetailsOfElements returns them) and leaves the others as they are. Also writes the floor plan display settings GetDetailsOfElements reads, under the same names: story visibility, display option, view depth, uncut and overhead projection modes, whether the contour lines and the reference axis are shown, and the pens and line types of the cut contour, uncut, overhead, hidden and reference lines; each is read back after the change, and one Archicad did not take fails the item. verticalCurveHeight, beamShape, isWidthAndHeightLinked and circleBased are read back too: one Archicad did not apply (a curve height on a beam that is not VerticallyCurved, HorizontallyCurved without a non-zero arcAngle, the two cross section flags on a beam with a custom profile) leaves the item a success with a warning naming the field, the value sent and read back and the condition. Not written: the cut fill pens before Archicad 27. (since 1.4.0)
-  beamsWithDetails[]: elementId: ElementId, ?begCoordinate: Coordinate2D, ?endCoordinate: Coordinate2D, ?zCoordinate: float, ?floorIndex: int, ?level: float, ?offset: float, ?slantAngle: float, ?arcAngle: float, ?verticalCurveHeight: float, ?beamShape: "Straight"|"HorizontallyCurved"|"VerticallyCurved", ?isSlanted: bool, ?isFlipped: bool, ?profileAngle: float, ?anchorPoint: BeamAnchorPoint, ?width: float, ?height: float, ?isWidthAndHeightLinked: bool, ?circleBased: bool, ?buildingMaterialId: AttributeId, ?profileId: AttributeId, ?holes: [BeamHoleModification], ?segments: [BeamSegmentModification], ?visibility: StoryVisibility, ?isAutoOnStoryVisibility: bool, ?displayOption: DisplayOption, ?viewDepthLimitation: ViewDepthLimitation, ?uncutProjectionMode: ElemProjectionMode, ?overheadProjectionMode: ElemProjectionMode, ?showContourLines: BeamVisibleLines, ?showReferenceAxis: BeamVisibleLines, ?cutContourLinePen: int, ?cutContourLineTypeId: AttributeId, ?belowViewLinePen: int, ?belowViewLineTypeId: AttributeId, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?hiddenLinePen: int, ?hiddenLineTypeId: AttributeId, ?referenceLinePen: int, ?referenceLineTypeId: AttributeId, ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?coverFill: CoverFill
+# Modifies Beam elements based on the given parameters. CreateBeams takes the same cut fill pens, cover fill and holes, and the same absolute zCoordinate of the reference line (with an optional floorIndex), and the same segments array, which changes the cross section, taper, length and the left, top, right, bottom, ends and extrusion surfaces of single segments (the surfaces in the shape GetDetailsOfElements returns them) and leaves the others as they are, and the same begCut and endCut, the cut at each end of the beam (horizontal, vertical or at a custom angle), read back after the change: one Archicad did not keep fails the item. Also writes the floor plan display settings GetDetailsOfElements reads, under the same names: story visibility, display option, view depth, uncut and overhead projection modes, whether the contour lines and the reference axis are shown, and the pens and line types of the cut contour, uncut, overhead, hidden and reference lines; each is read back after the change, and one Archicad did not take fails the item. verticalCurveHeight, beamShape, isWidthAndHeightLinked and circleBased are read back too: one Archicad did not apply (a curve height on a beam that is not VerticallyCurved, HorizontallyCurved without a non-zero arcAngle, the two cross section flags on a beam with a custom profile) leaves the item a success with a warning naming the field, the value sent and read back and the condition. Not written: the cut fill pens before Archicad 27. (since 1.4.0)
+  beamsWithDetails[]: elementId: ElementId, ?begCoordinate: Coordinate2D, ?endCoordinate: Coordinate2D, ?zCoordinate: float, ?floorIndex: int, ?level: float, ?offset: float, ?slantAngle: float, ?arcAngle: float, ?verticalCurveHeight: float, ?beamShape: "Straight"|"HorizontallyCurved"|"VerticallyCurved", ?isSlanted: bool, ?isFlipped: bool, ?profileAngle: float, ?anchorPoint: BeamAnchorPoint, ?width: float, ?height: float, ?isWidthAndHeightLinked: bool, ?circleBased: bool, ?buildingMaterialId: AttributeId, ?profileId: AttributeId, ?holes: [BeamHoleModification], ?segments: [BeamSegmentModification], ?begCut: BeamEndCut, ?endCut: BeamEndCut, ?visibility: StoryVisibility, ?isAutoOnStoryVisibility: bool, ?displayOption: DisplayOption, ?viewDepthLimitation: ViewDepthLimitation, ?uncutProjectionMode: ElemProjectionMode, ?overheadProjectionMode: ElemProjectionMode, ?showContourLines: BeamVisibleLines, ?showReferenceAxis: BeamVisibleLines, ?cutContourLinePen: int, ?cutContourLineTypeId: AttributeId, ?belowViewLinePen: int, ?belowViewLineTypeId: AttributeId, ?aboveViewLinePen: int, ?aboveViewLineTypeId: AttributeId, ?hiddenLinePen: int, ?hiddenLineTypeId: AttributeId, ?referenceLinePen: int, ?referenceLineTypeId: AttributeId, ?cutFillPen: OverriddenPen, ?cutFillBackgroundPen: OverriddenPen, ?coverFill: CoverFill
   → executionResults: ExecutionResultsWithWarnings
 
 ### ModifySlabs
@@ -3021,7 +3023,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → results: RecreatedElementsOrErrors
 
 ### RecreateRailings
-# Recreates Railing elements on a new reference line - with more or fewer nodes and segments, in 2D as CreateRailings takes it or with an elevation per node and arcs as CreateRailingsFromPolyline takes it - because the Archicad API cannot change the reference line of an existing railing. The new railing is created with the old one as templateElementId, so it gets its node and segment settings, posts, rails, handrails, toprails, panels and balusters, story visibility, pens, layer, home story and bottom offset; it also gets its Element ID, renovation status, classifications, element categories, property values, solid element operations and trims, and the old railing is then deleted. Each railing is recreated in its own undo step, and when any step fails nothing is changed for that railing. The result lists what could not be carried over (labels, dimensions, group). Settings given to single segments, nodes or posts of the old railing are not carried over: the new ones are generated from the railing's defaults, as when it is drawn again in Archicad. (since 2.0.1)
+# Recreates Railing elements on a new reference line - with more or fewer nodes and segments, in 2D as CreateRailings takes it or with an elevation per node and arcs as CreateRailingsFromPolyline takes it - because the Archicad API cannot change the reference line of an existing railing. The new railing is created with the old one as templateElementId, so it gets its node and segment settings, posts, rails, handrails, toprails, panels and balusters, story visibility, pens, layer, home story and bottom offset; it also gets its Element ID, renovation status, classifications, element categories, property values, solid element operations and trims, and the old railing is deleted only once the new one is confirmed to be in the project. Each railing is recreated in two undo steps (create, then delete the old one), and when any step fails the old railing is kept as it was and no new railing is left behind. The result lists what could not be carried over (labels, dimensions, group). Settings given to single segments, nodes or posts of the old railing are not carried over: the new ones are generated from the railing's defaults, as when it is drawn again in Archicad. (since 2.0.1)
   railings[]: elementId: ElementId, ?coordinates: [Coordinate2D], ?polylineCoordinates: [Coordinate3D], ?polylineArcs: [PolyArc]
   → results: RecreatedElementsOrErrors
 
@@ -3110,7 +3112,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → results: [SplineMaxDistance | ErrorItem]
 
 ### GetProfileValuesOfElements
-# Returns the custom profiles walls, beams and columns use, with the values the element gives them: the width and height of the stretched profile and the value of each profile modifier, measured on the stretched profile of the element, or on its original profile when Archicad returns the stretched one without modifiers (one per Profile wall, one per Profile segment of a beam or column). Read only: the Archicad API has no function that writes an element's modifier values or stretch. (since 2.0.1)
+# Returns the custom profiles walls, beams and columns use, with the values the element gives them: the width and height of the stretched profile and the value of each profile modifier, measured on the stretched profile of the element, or on its original profile when Archicad returns the stretched one without modifiers, or on the profile attribute when Archicad returns no profile of a beam or column segment, or one without its profile attribute and modifiers (one per Profile wall, one per Profile segment of a beam or column). Read only: the Archicad API has no function that writes an element's modifier values or stretch. (since 2.0.1)
   elements: [ElementIdArrayItem]
   → profileValuesOfElements: [ElementProfileValuesOrError]
 
@@ -3580,7 +3582,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetClassificationItemVisibility
 # Tells whether the given classification items are visible (offered) for the given elements, element tool defaults and attributes, such as building materials. Non-existing targets and classification items are reported as errors. Visibility does not tell whether the target is classified with the item, and an item can be visible even if its parent item is not. (since 1.8.0)
-  targets: [ElementIdArrayItem | ClassificationVisibilityToolDefault | AttributeIdArrayItem], classificationItemIds: ClassificationItemIds
+  targets: [{elementId: ElementId} | {elementType: ElementType} | {attributeId: AttributeId}], classificationItemIds: ClassificationItemIds
   → classificationItemVisibilities: [ClassificationItemVisibilities | ErrorItem]
 
 ## Attribute Commands
@@ -4220,7 +4222,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetLibraryPartScripts
 # Gets the master, parameter, 2D, 3D and properties scripts of loaded library parts, given by name or by an element placed from them, with the unique ID of each part. A script section the part does not have is reported as not present. Password protected parts need their password. Available from Archicad 28. (since 2.0.0)
-  libraryParts: [LibraryPartScriptQueryByName | LibraryPartScriptQueryByElement], ?scripts: [LibraryPartReadableScriptType], ?password: string
+  libraryParts: [{libraryPartName: string} | {elementId: ElementId}], ?scripts: [LibraryPartReadableScriptType], ?password: string
   → libraryParts: [LibraryPartScriptsDetails | ErrorItem]
 
 ### GetLibraryPartFileInfo
@@ -4703,8 +4705,8 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → elements: ElementIdsOrErrors
 
 ### ModifySections
-# Changes the name and the reference ID of Section and Elevation elements, which the Project Map and the markers show, and moves their section line (startCoordinate, endCoordinate) and depth line (depth, only with the horizontal range Limited, which SetSectionsAndElevationsDetails sets). GetDetailsOfElements reads them back as name, idStr, startCoordinate, endCoordinate and depth. (since 2.0.0)
-  sectionsWithDetails[]: elementId: ElementId, ?name: string, ?id: string, ?startCoordinate: Coordinate2D, ?endCoordinate: Coordinate2D, ?depth: float
+# Changes the name and the reference ID of Section and Elevation elements, which the Project Map and the markers show, and moves their section line (startCoordinate, endCoordinate, which move the ends of a staggered line along its first and last segment, or every point with mainCoordinates) and depth line (depth, only with the horizontal range Limited, which SetSectionsAndElevationsDetails sets). GetDetailsOfElements reads them back as name, idStr, startCoordinate, endCoordinate and depth. (since 2.0.0)
+  sectionsWithDetails[]: elementId: ElementId, ?name: string, ?id: string, ?startCoordinate: Coordinate2D, ?endCoordinate: Coordinate2D, ?mainCoordinates: [Coordinate2D], ?depth: float
   → executionResults: ExecutionResults
 
 ### CreateInteriorElevations
@@ -4738,7 +4740,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
   → ExecutionResult
 
 ### RenameNavigatorItem
-# Renames a navigator item or changes its ID. Renaming the Layout Book item of a placed Drawing also sets the custom name of the Drawing. newId sets the custom layout number of a layout and the custom ID of any other item. For a Project Map section, elevation, detail or worksheet the name and ID of the element behind the viewpoint are changed, for an interior elevation those of the segment the item stands for; the change is undone when the item does not show the new name. The name and ID of other Project Map items (stories, schedules, ...) cannot be changed. A publisher set cannot be renamed (Archicad's API only reads publisher sets), so a new name or ID for the root item of a publisher set is refused. Fails when Archicad refuses the change or does not apply the new name or ID. With customName false the item drops its custom name and follows its Project Map source again. (since 1.5.4)
+# Renames a navigator item or changes its ID. Renaming the Layout Book item of a placed Drawing also sets the custom name of the Drawing. newId sets the custom layout number of a layout and the custom ID of any other item. For a Project Map section, elevation, detail or worksheet the name and ID of the element behind the viewpoint are changed, for an interior elevation those of the segment the item stands for; the change is undone when the item does not show the new name. A folder of the Project Map (Archicad 30) is renamed like a View Map folder, and its clone folders in the View Map follow; Archicad keeps the ID of a folder but does not show it in the Navigator. The name and ID of other Project Map items (stories, schedules, ...) cannot be changed. A publisher set cannot be renamed (Archicad's API only reads publisher sets), so a new name or ID for the root item of a publisher set is refused. Fails when Archicad refuses the change or does not apply the new name or ID. With customName false the item drops its custom name and follows its Project Map source again. (since 1.5.4)
   navigatorItemId: NavigatorItemId, ?newName: string, ?newId: string, ?customName: bool
   → ExecutionResult
 
@@ -5011,7 +5013,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### GetHotlinkDesignOptionTables
 # Retrieves the design option table of the given hotlink nodes and placed hotlink instances: the filter mode (main model only, by options or by combination), the design option sets, options and combinations of the hotlinked module and which of them are active. Available from Archicad 29. (since 2.0.0)
-  hotlinks: [HotlinkDesignOptionsByNode | HotlinkDesignOptionsByElement]
+  hotlinks: [{hotlinkNodeId: HotlinkNodeId} | {elementId: ElementId}]
   → hotlinkDesignOptionTables: [HotlinkDesignOptionTable | ErrorItem]
 
 ### SetHotlinkDesignOptionTables
@@ -5568,7 +5570,7 @@ Port discovery: scan 19723-19743 and ask each answering port `API.GetProductInfo
 
 ### CreateAnalyticalLoads
 # Creates analytical point, edge and surface loads from their settings, loaded member part and custom data, as GetAnalyticalLoads returns them, in one undo step. Available from Archicad 26. (since 1.8.0)
-  loads: [AnalyticalPointLoadData | AnalyticalEdgeLoadData | AnalyticalSurfaceLoadData]
+  loads: [{pointLoad: AnalyticalPointLoad} | {edgeLoad: AnalyticalEdgeLoad, customData: AnalyticalEdgeLoadCustomData} | {surfaceLoad: AnalyticalSurfaceLoad, customData: AnalyticalSurfaceLoadCustomData}]
   → elements: ElementIdsOrErrors
 
 ### CreateElementsFromAnalyticalMembers

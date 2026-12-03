@@ -3,7 +3,7 @@ name: archicad-automation
 description: "Operates Archicad through the Tapir add-on's JSON API (HTTP ports 19723-19743): inspect projects, create/modify elements, dimensions, layers, attributes, sections, details, layouts, publishing. Use when Archicad or Tapir is to be driven; pair with abstracting-building-models for drawings or scans."
 license: MIT
 metadata:
-  version: 4.3.0
+  version: 4.4.0
   author: weltmaister
 ---
 
@@ -147,7 +147,9 @@ lacks the Tapir 2.0.0 commands `CreateDetailMarkers`, `ModifyStairs`, `GetPublis
 `Get/SetSectionsAndElevationsDetails`; MCP 0.7.0 / multiconn 0.10.0 lists 801 commands;
 MCP 0.7.1 / multiconn 0.10.1 targets Tapir 2.0.1 with 843 commands, so Tapir 2.0.2's five new
 commands — `DuplicateAttributes`, `GetPolygonVertexIdsOfElements`, `Get/SetZoneStampOfDefaults`,
-`ModifyRadialDimensions` — are still missing there; verified 2026-12-01). MCP tool names are
+`ModifyRadialDimensions` — are still missing there; verified 2026-12-01; MCP 0.7.2 / multiconn
+0.10.2 on PyPI targets 2.0.2 with 848 commands and adds them — per its release notes, not verified
+live. Tapir 2.1.0 adds no command). MCP tool names are
 snake_case with a group prefix (`elements_get_element_fields`), not the Tapir names; search with
 `archicad_list_commands` first. MCP 0.7.1 is on GitHub only (tag `v0.7.1`, not on PyPI) and
 returns compact JSON. MCP 0.7.0 adds keyword search to
@@ -207,7 +209,7 @@ check each item for an `elementId` vs. an `error` object.
 |---|---|
 | `scripts/ac_lookup.py` | **Look-up tool** (step 5 above): command schemas per Tapir release, API limits, field coverage (which settings need `Get/SetElementFields`), the official Archicad Help per version/language. |
 | `references/tapir-verified-command-schemas.md` | **Read first.** Hand-verified field names, gotchas, and version gates for the most-used commands. The authority when unsure about a payload. |
-| `references/tapir-full-command-catalog.md` | Complete command list (Tapir 2.0.2, 836 commands) with input/response schemas — offline fallback for `ac_lookup.py cmd`. |
+| `references/tapir-full-command-catalog.md` | Complete command list (Tapir 2.1.0, 836 commands) with input/response schemas — offline fallback for `ac_lookup.py cmd`. |
 | `references/tapir-http-direct-protocol.md` | Protocol details, error semantics, command family overview. |
 | `references/modeling-rule-catalog.md` + `scripts/modeling_rules.py` | Fixed modelling rules for `build_from_model.py`: rule IDs with source/implementation/check, role table, situational defaults, live-proven API limits. |
 | `references/wall-reference-lines-and-opening-placement.md` | Wall reference-line direction rules, clean junctions, opening placement. |
@@ -249,9 +251,14 @@ check each item for an `elementId` vs. an `error` object.
   returned. Affected: `GetLibraryPartScripts`, `Get/SetLinkedPropertyObjectsOfElements`,
   `GetClassificationItemVisibility`, `GetHotlinkDesignOptionTables`, `CreateAnalyticalLoads`.
   On 2.0.2 send these only with items copied exactly from the schema (`ac_lookup.py cmd`), save
-  the project first. Fixed by #3211 after the release (expected in 2.0.3). Confirmed on AC26 and AC28
-  too (2026-12-01): the catalog checks `classifications_of_attributes`/`_elements` close Archicad on
-  2.0.2 and pass on 2.0.1.
+  the project first. Confirmed on AC26 and AC28 too (2026-12-01): the catalog checks
+  `classifications_of_attributes`/`_elements` close Archicad on 2.0.2 and pass on 2.0.1.
+  **Fixed in 2.1.0** (#3211 writes the alternatives out inline again); not yet re-run live on 2.1.0
+  — on an older install check `GetAddOnVersion` first.
+- **Since 2.0.2 some invalid inputs pass the schema check — still so in 2.1.0** (#3223, fix #3224
+  merged after the release): `SetGDLDate` (bare integer, date without seconds, month out of
+  range are written), `ModifyRoofs`/`ModifyShells` `cutBodyType`, module data without content.
+  Validate these inputs yourself and read the result back.
 - **Queries act on the active window** — `GetElementsByType` without `databases` lists the active
   view's elements (a section, say), not the floor plan. Check `GetCurrentWindowType`; pass
   `databases` or `ChangeWindow` first.
