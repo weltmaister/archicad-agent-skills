@@ -5,7 +5,7 @@ SemVer; `metadata.version` in the SKILL.md frontmatter mirrors the current versi
 ## [4.4.0] — 2026-12-03
 
 Synced to Tapir **2.1.0** (836 commands, none new), installed on AC26, AC28 and AC30 (GER);
-load verified live (version, loaded module, `GetZoneStampOfDefaults` on all three).
+load verified live (version, loaded module, `GetZoneStampOfDefaults` on all three); full catalog on AC28/AC30: 2.0.2 crash checks pass, one new failure (`ChangeWindow` with navigator item + window type).
 
 - Golden rule: the 2.0.2 crash on malformed items is fixed in 2.1.0 (#3211); the schema
   regressions of #3223 remain in 2.1.0 (fix #3224 after the release).

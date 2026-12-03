@@ -285,7 +285,12 @@ These fields exist since release 1.5.4; older releases return `4002`. **Verified
 
 Installed 2026-12-03 on AC26 (7004), AC28 (7006) and AC30 (3001), all GER: SHA-256 equals the
 release digest, `GetAddOnVersion` answers 2.1.0, the loaded module is the installed `.apx`, and
-`GetZoneStampOfDefaults` answers on all three. The catalog was **not** re-run yet.
+`GetZoneStampOfDefaults` answers on all three. Full catalog on AC28 and AC30 (465 checks): the
+three checks that crashed Archicad on 2.0.2 pass completely; every other failure also fails with
+the 2.0.2 build (re-run one by one), except one:
+
+- **`ChangeWindow` with both `navigatorItemId` and `windowType`** answers `success: false` on 2.1.0
+  (#2520 meant to keep it accepted, navigator item winning). Send only one of the two.
 
 - **Crash fix #3211 is in** (the six inline `oneOf` input schemas, see the 2.0.2 section below).
 - **#3223 is not fixed in 2.1.0** (fix #3224 came after the release): the 2.0.2 schema regressions

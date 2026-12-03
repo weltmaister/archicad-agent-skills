@@ -253,7 +253,7 @@ check each item for an `elementId` vs. an `error` object.
   On 2.0.2 send these only with items copied exactly from the schema (`ac_lookup.py cmd`), save
   the project first. Confirmed on AC26 and AC28 too (2026-12-01): the catalog checks
   `classifications_of_attributes`/`_elements` close Archicad on 2.0.2 and pass on 2.0.1.
-  **Fixed in 2.1.0** (#3211 writes the alternatives out inline again); not yet re-run live on 2.1.0
+  **Fixed in 2.1.0** (#3211 writes the alternatives out inline again; the three crashing checks pass on AC28 and AC30, 2026-12-03)
   — on an older install check `GetAddOnVersion` first.
 - **Since 2.0.2 some invalid inputs pass the schema check — still so in 2.1.0** (#3223, fix #3224
   merged after the release): `SetGDLDate` (bare integer, date without seconds, month out of
