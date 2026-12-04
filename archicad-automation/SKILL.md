@@ -3,7 +3,7 @@ name: archicad-automation
 description: "Operates Archicad through the Tapir add-on's JSON API (HTTP ports 19723-19743): inspect projects, create/modify elements, dimensions, layers, attributes, sections, details, layouts, publishing. Use when Archicad or Tapir is to be driven; pair with abstracting-building-models for drawings or scans."
 license: MIT
 metadata:
-  version: 4.4.0
+  version: 4.5.0
   author: weltmaister
 ---
 
@@ -67,6 +67,15 @@ a fake Archicad that mirrors live-measured behavior (`python -m unittest discove
    machines run different Tapir builds — never assume the documented catalog matches the
    connected instance. See `references/tapir-verified-command-schemas.md` → "Version variance".
 4. **Inspect before you mutate**: stories, layers, attributes, favorites, existing elements.
+   **Resolve the user's words before using them as parameters** (`ResolveNames`, Tapir ≥ 2.0.0,
+   read-only): every story, property, classification, layer, building material, composite, surface,
+   zone category or element type named in the request goes through it first, with its kind when
+   known. `found` → use the returned ids (story index, attribute id, `elementType`, `propertyId`,
+   classification ids); `closeMatches` → ask the user which one is meant, never pick one yourself;
+   `notFound` → say "this project has no X". A guessed name still returns an answer, only a wrong
+   one ("FireRating" vs. "Feuerwiderstand", "level 2" vs. story "02 First Floor" → no values found →
+   "no door has a fire rating"): **an empty result is never the answer before the names are
+   resolved.** Scripts do the same: `ResolveNames` first, stop with a message on `notFound`.
 5. **Look up before you write** (`scripts/ac_lookup.py`, standard library only; its data cache lives
    outside the skill in `~/.cache/archicad-lookup/`, override with `AC_LOOKUP_DATA`):
    1. `ac_lookup.py cmd <Command> --tapir <connected version>` — the command's schema from Tapir's
@@ -100,7 +109,19 @@ a fake Archicad that mirrors live-measured behavior (`python -m unittest discove
    their link, never commit it.
 6. Classify missing parameters: discoverable from the file / inferable / genuinely user-required.
    Ask concise questions only for the last group.
-7. Present non-trivial mutation plans before executing.
+7. Present non-trivial mutation plans before executing. **Commands that delete or replace run
+   with `"dryRun": true` first** when their schema has it (`ac_lookup.py cmd <Command>` shows
+   `?dryRun`; 31 commands in Tapir 2.1.0): `DeleteElements`, `DeleteSelectedElements`,
+   `DeleteStory`/`SetStories`, `DeleteAttributes`, `DeleteAndReplaceAttributes`,
+   `ReindexLayers`/`ReindexAttributes`, `ImportAttributesFromProject`, the property/classification
+   delete commands, `SetElementFields`, `SetPropertyValuesOfElements`, `SetClassificationsOfElements`,
+   `SetGDLParametersOfElements`, `SetCategoryValuesOf…`. **Many deletes have no `dryRun`** (favorites,
+   graphic overrides, design options, keynotes, hotlinks, MEP, analytical loads, project info
+   fields): for those, list what will go with a read call and get explicit approval. With `dryRun`
+   nothing changes and no undo step is
+   created; show the user what the response says would change (`wouldDelete…`, counts), then
+   repeat without `dryRun` after approval. Name the elements a change may touch ("the selected
+   walls only").
 8. Execute minimal HTTP calls; batch where safe (see the batching gotchas in the references).
 9. **Verify with read-only calls and report evidence.**
 
@@ -151,8 +172,11 @@ commands — `DuplicateAttributes`, `GetPolygonVertexIdsOfElements`, `Get/SetZon
 0.10.2 on PyPI targets 2.0.2 with 848 commands and adds them — per its release notes, not verified
 live. Tapir 2.1.0 adds no command). MCP tool names are
 snake_case with a group prefix (`elements_get_element_fields`), not the Tapir names; search with
-`archicad_list_commands` first. MCP 0.7.1 is on GitHub only (tag `v0.7.1`, not on PyPI) and
-returns compact JSON. MCP 0.7.0 adds keyword search to
+`archicad_list_commands` first (e.g. `project_resolve_names`, `elements_delete_elements`; the
+848-command registry of 0.7.2 was checked 2026-12-04). MCP 0.7.1+ returns compact JSON; all
+releases 0.6.8–0.7.2 are on PyPI (`tapir-archicad-mcp`). Setup, the fifth tool `archicad_get_job`
+(long commands, lost responses), pagination, HTTP transport and logs:
+`references/tapir-mcp-server.md`. MCP 0.7.0 adds keyword search to
 `archicad_list_commands` and an `elements_query` command (type, property, layer and
 classification filters; needs Tapir 2.0.0 or newer). Division of labour: the MCP for commands it lists (schema
 validation, logging, jobs); `ac_lookup.py` for the schema of the connected Tapir release, the API
@@ -211,6 +235,7 @@ check each item for an `elementId` vs. an `error` object.
 | `references/tapir-verified-command-schemas.md` | **Read first.** Hand-verified field names, gotchas, and version gates for the most-used commands. The authority when unsure about a payload. |
 | `references/tapir-full-command-catalog.md` | Complete command list (Tapir 2.1.0, 836 commands) with input/response schemas — offline fallback for `ac_lookup.py cmd`. |
 | `references/tapir-http-direct-protocol.md` | Protocol details, error semantics, command family overview. |
+| `references/tapir-mcp-server.md` | Tapir MCP server: install lines per client, its five tools, jobs and lost responses, pagination, `elements_query`, HTTP transport, logs, local models; Tapir's `llms.txt`/`commands.md` for script-writing agents. |
 | `references/modeling-rule-catalog.md` + `scripts/modeling_rules.py` | Fixed modelling rules for `build_from_model.py`: rule IDs with source/implementation/check, role table, situational defaults, live-proven API limits. |
 | `references/wall-reference-lines-and-opening-placement.md` | Wall reference-line direction rules, clean junctions, opening placement. |
 | `references/bim-element-modeling-rules.md` | Office-grade BIM semantics: mandatory classification triple, tool-choice matrix, per-storey walls, slab vs. build-up, roofs, openings/IfcOpenings, junction gates, zone QA. |
@@ -522,6 +547,11 @@ prefer native elements or individual parts, and verify every placement by boundi
 - Never delete, overwrite attributes/favorites, bulk-create, change layout conventions, or
   perform Teamwork reserve/release without explicit confirmation.
 - Default `overwriteExisting`-style flags to `false`.
+- Delete/replace commands: `"dryRun": true` first where the schema has it, show the result, then
+  run for real after approval (operating sequence step 7). Names from the user's words: `ResolveNames`
+  first (step 4). First tries of changing scripts on a copy of the project.
+- A lost or timed-out response to a changing command is not a failure: re-read the model (MCP:
+  `archicad_get_job()`) before repeating it — the command may have run, a retry duplicates.
 - If the open file is untitled or unsaved, say so before significant modelling.
 - If a command is missing on the connected build, state the limitation and offer a manual
   Archicad step — never invent a command.

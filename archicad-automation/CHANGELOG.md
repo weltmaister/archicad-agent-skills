@@ -2,6 +2,23 @@
 
 SemVer; `metadata.version` in the SKILL.md frontmatter mirrors the current version.
 
+## [4.5.0] — 2026-12-04
+
+Findings of archicad-api.com/ai/ and the Tapir MCP server repository (0.7.2) worked in.
+
+- Operating sequence step 4: resolve names from the user's words with `ResolveNames` (since 2.0.0)
+  before using them; found / closeMatches (ask) / notFound ("project has no X"); an empty result is
+  no answer before names are resolved.
+- Step 7 and safety rules: `"dryRun": true` first for the 31 commands that take it (listed); many
+  deletes have none (favorites, graphic overrides, design options, …) — read and ask instead.
+- Safety rule: a lost response to a changing command is not a failure; check `archicad_get_job()` /
+  re-read before repeating.
+- New `references/tapir-mcp-server.md`: install lines per client (Claude Desktop/Store bundle, Claude
+  Code, Codex, VS Code, Open WebUI, …), the five tools, jobs, pagination, `elements_query`, HTTP
+  transport and options, logs, local models, Tapir's `llms.txt`/`commands.md`.
+- Which channel: MCP 0.7.1 is on PyPI now (was "GitHub only"); MCP names checked against the 0.7.2
+  registry (`project_resolve_names`).
+
 ## [4.4.0] — 2026-12-03
 
 Synced to Tapir **2.1.0** (836 commands, none new), installed on AC26, AC28 and AC30 (GER);
