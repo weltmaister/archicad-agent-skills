@@ -4,7 +4,7 @@ Authoritative field reference for the most-used Scan-to-BIM commands. Verified *
 
 All commands go through the `API.ExecuteAddOnCommand` envelope (see SKILL.md "Protocol"). The field names below are the contents of `addOnCommandParameters`.
 
-**This file** is the hand-verified gotchas + key-field layer for the most-used commands. For the **complete list of all ~157 registered commands** with their input/response schemas, see `references/tapir-full-command-catalog.md` (generated from the add-on source, v1.5.3, amended with post-1.5.3 merges).
+**This file** is the hand-verified gotchas + key-field layer for the most-used commands — practice knowledge only. The current command list with schemas is the Tapir website https://archicad-api.com/archicad-addon/ (newest release) and `scripts/ac_lookup.py cmd <Command> --tapir <version>` (exact installed release). `references/tapir-full-command-catalog.md` is frozen at 2.1.0 and no longer maintained. The "New since release …" sections below are historical notes, not a command list to keep up to date.
 
 ## Version/build variance — mandatory probe at session start
 
@@ -280,6 +280,74 @@ These fields exist since release 1.5.4; older releases return `4002`. **Verified
 - **`SetDetailsOfElements` → `drawIndex`** (#436): repositions display order via `ACAPI_Grouping_Tool` (direct `drawIndex` set is a Graphisoft bug and silently ignored). Known limits: Door/Window/Skylight min level 7 (host-based stepping for 8–14); generic `Opening` immovable; multiple openings in the same host in one batch end at the same level.
 - **`GetDetailsOfElements` → `floorPlanPolygons`** (#437): optional per-element output — the cut-fill contour polygons as drawn in the floor plan, works for elements on any story (`allStories`) without switching the active view. Useful for outline extraction / overlay proofs.
 - **`ChangeWindow` → `storyIndex`** (#437): documented to switch the active story by index with `windowType:'FloorPlan'`, but a silent no-op on every release up to 1.6.0. **Works since 1.7.0** (#752, see the 1.7.0 section). `ChangeWindow {navigatorItemId}` is AC27+ only; AC25/AC26 reject it.
+
+## Field notes Tapir 2.2.0 on AC26 (heat-load tool, large survey-based project, read-only, 2026-12-13)
+
+- **Commands that do NOT exist in 2.2.0:** `GetTypesOfElements`, `GetDetailsOfClassificationItems`.
+  Element types: call `GetElementsByType` per type and match the GUIDs. Classification item names
+  and ids: official command `API.GetAllClassificationsInSystem` (not a Tapir command, no
+  `ExecuteAddOnCommand` envelope), walk the tree recursively through `children`.
+- **`GetClassificationsOfElements`:** `classificationSystemIds` is a list of objects
+  `[{"classificationSystemId":{"guid":…}}]`; a list of bare GUIDs fails (re-confirmed).
+- **Terrain = Meshes** classified "Geländegeometrie" (system "Archicad Klassifizierung 26").
+  `GetDetailsOfElements` on a Mesh returns `polygonCoordinates` (outline with z), `sublines`
+  (contour/ridge lines, very dense: 50 000–80 000 points per mesh) and `level`.
+  **Project elevation of a point = story elevation (`floorIndex` → `GetStories`) + `level` + point z.**
+  Example: terrain on story "Meerespiegel" (−91.51 m), point z 81.5–91 m → terrain at −10 … −0.5 m.
+- Terrain is a reference, not part of the building, and often sits on **hidden layers**: list it
+  with `GetElementsByType` **without** a visibility filter (`IsVisibleByLayer` would drop it).
+- Timing: `GetDetailsOfElements` for all 33 terrain meshes ≈ 10 s. A pure-Python Delaunay
+  triangulation over all points took > 6 min — triangulate only the nearest points around each
+  query point.
+- **`HighlightElements` with an empty `elements` list** clears the highlight (ClearElementHighlight
+  + redraw) and thereby also ends the 3D wireframe display switched on via `wireframe3D`.
+
+## Release 3.0.0 (2026-12-14, 4 new commands, 842 → 846)
+
+Major version for the Tapir Palette rework and progress/cancel support; no command was removed and
+no input key was dropped (schema diff 2.2.0 → 3.0.0). Installed 2026-12-14 on AC26, AC28, AC30 GER
+and AC30 INT (SHA-256 = release digest); live checks: see "Live checks 3.0.0" below.
+
+- **New commands:** `GetAppCommands {text?}` → `appCommands[] {appCommandId, text, category,
+  isEnabled, isChecked, opensDialog}`; `ExecuteAppCommand {appCommandId, text?}` (refuses disabled
+  commands, dialog commands, Save/Quit/Close Project/New & Reset, Close Tab of the floor plan, and any
+  command while a dialog is open; with `text` it runs only while the menu text is still exactly that);
+  `ShowScriptProgress {text?, done?, total?, end?}` → `{shown, stopRequested}` (ring in the Tapir
+  Palette; nothing shown while the palette is closed); `TestProgressRing` (developer).
+- **`ExecuteCommands` `resultOf`** (see SKILL.md step 8); `CreateDoors`/`CreateWindows` batchable
+  (floor plan only). The batchable list is the enum `BatchCommandName` (`ac_lookup.py cmd
+  ExecuteCommands --full`).
+- **`cancelled: true`** (`CancelledFlag`) can appear in the answer of long reads/writes
+  (`GetDetailsOfElements`, `GetPropertyValuesOfElements`, `SetPropertyValuesOfElements`, …) when the
+  user pressed Esc / Stop: lists are then shorter than the input.
+- `GetElementTable`: for a large project call `GetAllElements` once and pass the elements in chunks
+  of ~2000 (pages without elements list the whole project again).
+- `GetHotlinks {sourceLocation}`; `GetGDLParametersOfLibraryParts {parameterNames}`;
+  `CreateLibraryParts isSubtype`; `GetMEPSystemGroups rootRoutingElementId`; dimension `textBox.useLeaderLine`;
+  `lineCategory` (Drafting/Cut/Skin Separator) on lines, polylines, arcs, circles, splines;
+  `ModifyZones linkToSettings.homeStoryDifference`; railing default node/segment models; curtain-wall
+  boundary/corner frames; drawing title settings via `SetDetailsOfElements`. All from the release
+  notes and schemas, **not exercised live** unless listed below.
+- `ac_lookup.py` before 4.7.0 read only the first part of split groups in the 3.0.0 index (170 of 846
+  commands with a schema, the rest showed "(none)") — fixed; refresh with `ac_lookup.py sources --tapir 3.0.0`.
+
+### Live checks 3.0.0 (2026-12-14, blank templates, hidden Archicad)
+
+| | AC26 7004 GER | AC28 7006 GER | AC30 4000 GER | AC30 4000 INT |
+|---|---|---|---|---|
+| `GetAddOnVersion` / loaded module = installed `.apx` | 3.0.0 ✓ | 3.0.0 ✓ | 3.0.0 ✓ | 3.0.0 ✓ |
+| `GetAppCommands`, `ExecuteAppCommand`, `ShowScriptProgress` available | ✓ | ✓ | ✓ | ✓ |
+| `ExecuteCommands` dryRun `CreateWalls` + `CreateDoors` with `resultOf` (wall of command 0) | success, `rolledBack:true`, 0 walls/doors left | same | same | same |
+
+- `GetAppCommands {}` lists ~1450 entries on AC30. The Undo entry's text follows the last step and the
+  UI language: "Rückgängig Create PolyLine / EG" (AC26 GER), "Rückgängig Create PolyLine / Ground
+  Floor" (AC28/AC30 GER, English template stories), plain "Undo" (AC30 INT when nothing to undo yet).
+  Search with the language's word, or filter by `appCommandId` (`commandId` differed: 769 GER vs.
+  1025 INT for the entries found — **never hard-code the id**, read it each session).
+- `ExecuteAppCommand` with a stale `text` is refused: `-2130312312 "The command's menu text is '…'
+  now, not '…'"`. With the current text: `{success:true}`; on AC28 the polyline count went 1 → 0
+  (undo verified by count; on the other versions the count probe used a wrong type name and is not
+  evidence). Element type name for polylines is `PolyLine`.
 
 ## Release 2.1.0 (2026-12-03, no new commands, 836 → 836)
 
@@ -656,7 +724,7 @@ Large documentation/layout command set. On older releases → `4002`/`4010`. The
   - `GetDetailsOfElements` for a Roof: on older builds `{"error":"Not yet supported element type"}` (issue #569); **on 1.6.0 it returns roof details** (`roofClass`, `structureType`, `thickness`, `level`, `angle` — verified 2026-10-02). Read thickness and structure type back after every create; use `Get3DBoundingBoxes` for the heights.
   - WARNING — **Schema change since release 1.5.9:** `polygonCoordinates` is now REQUIRED even for the single-plane form — `pivotLine`+`angle` alone (valid on 1.5.6-1.5.8) returns `4002 'required' on #/roofsData/0`. `pivotLine`+`polygonCoordinates` together is accepted (creates a single-plane roof). Probe per build before use.
   - **`ModifyRoofs` — roof geometry is effectively immutable after creation:** on <= 1.5.8 builds, `level` was accepted and silently ignored (`succeeded:true`, bbox unchanged); since release 1.5.9, single-plane roofs at least get an honest per-item error `-2130312313 "Only multi-plane roofs are supported."` (live 2026-08-30). Correction = delete + recreate.
-- **`CreateMeshes`** exists and works — usable for terrain source layers (see the full catalog for the schema).
+- **`CreateMeshes`** exists and works — usable for terrain source layers (schema: `ac_lookup.py cmd CreateMeshes` or archicad-api.com). Reading existing terrain meshes (sublines, height formula): "Field notes Tapir 2.2.0 on AC26" above.
 - **`CreateRailings` since Tapir 1.8.0** (verified AC26 + AC28 with 2.0.0): `railingsData[{coordinates[], floorIndex, bottomOffset, height, favoriteName|templateElementId}]`. Posts, rails and panels come from the favorite, a template railing or the tool default. Linking a railing to a slab or stair edge is not possible through the Archicad API (Tapir "API limits").
 - WARNING — **AC29 issue (#481, unresolved on <= 1.5.8):** on Archicad 29 (observed with 1.5.5), `CreateWindows`/`CreateDoors` can return a **GUID without any element being created** (silent, no crash, also for single items, also with a valid favorite). A drastic proof of the meta rule: **NEVER infer success from the return value — always cross-read via `GetElementsByType` count / `GetDetailsOfElements`.** (A fix creating windows/doors from the floor-plan database, #559, is merged for the release after 1.5.8.)
 

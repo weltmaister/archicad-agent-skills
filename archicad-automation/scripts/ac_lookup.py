@@ -2,13 +2,13 @@
 """Look things up before writing Archicad automation: Tapir commands, Archicad API limits and the
 official Graphisoft Archicad Help of the version and language in use.
 
-    python ac_lookup.py cmd <name|regex> [--tapir 2.1.0]     schema, "since", verified notes
-    python ac_lookup.py find <words> [--tapir 2.1.0]         commands whose name/description match
+    python ac_lookup.py cmd <name|regex> [--tapir 3.0.0]     schema, "since", verified notes
+    python ac_lookup.py find <words> [--tapir 3.0.0]         commands whose name/description match
     python ac_lookup.py limits <words>                        rows of Tapir's "API limits" page
     python ac_lookup.py help <words> --ac 28 [--lang GER] [-n 5] [--full]
                                                              best Help pages (title, link, excerpt)
     python ac_lookup.py build-help --ac 28 [--lang GER]       (re)build the local Help index
-    python ac_lookup.py sources [--tapir 2.1.0]              refresh commands.json / limits for a release
+    python ac_lookup.py sources [--tapir 3.0.0]              refresh commands.json / limits for a release
     python ac_lookup.py fields <type|all> [path-regex] [--status generic] [--refresh]
                                                              which API fields a Tapir command has a key
                                                              for, which only Get/SetElementFields reach
@@ -60,10 +60,23 @@ def is_index(d: dict) -> bool:
     return isinstance(d, dict) and "groups" in d and not any("inputSchema" in c for c in d.get("commands", []))
 
 
+def group_files(d: dict) -> list[str]:
+    """Since Tapir 3.0.0 a large group is split into parts (commands/<slug>-1.json, -2.json, ...); the group file
+    itself then only lists names. Load the parts where a group has them, else the group file."""
+    files = []
+    for g in d["groups"]:
+        parts = g.get("parts") or []
+        if parts:
+            files += ["commands/" + p["json"].rsplit("/", 1)[-1] for p in parts]
+        else:
+            files.append(f"commands/{g['slug']}.json")
+    return files
+
+
 def expand_index(d: dict, ref: str) -> dict:
-    slugs = [g["slug"] for g in d["groups"]]
+    files = group_files(d)
     with ThreadPoolExecutor(8) as ex:
-        parts = list(ex.map(lambda s: json.loads(fetch(TAPIR_RAW.format(ref=ref, file=f"commands/{s}.json"), 120)), slugs))
+        parts = list(ex.map(lambda f: json.loads(fetch(TAPIR_RAW.format(ref=ref, file=f), 120)), files))
     full = {k: v for k, v in d.items() if k != "groups"}
     full["commands"] = [c for p in parts for c in p.get("commands", [])]
     full["schemaDefinitions"] = {k: v for p in parts for k, v in (p.get("schemaDefinitions") or {}).items()}
@@ -344,7 +357,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in ("cmd", "find", "limits"):
-        s = sub.add_parser(name); s.add_argument("query"); s.add_argument("--tapir", default="2.1.0")
+        s = sub.add_parser(name); s.add_argument("query"); s.add_argument("--tapir", default="3.0.0")
         s.add_argument("-n", type=int, default=10); s.add_argument("--full", action="store_true")
     for name in ("help", "build-help"):
         s = sub.add_parser(name)
@@ -352,7 +365,7 @@ def main():
             s.add_argument("query"); s.add_argument("-n", type=int, default=5)
             s.add_argument("--full", action="store_true"); s.add_argument("--any", action="store_true")
         s.add_argument("--ac", required=True); s.add_argument("--lang", default="GER")
-    s = sub.add_parser("sources"); s.add_argument("--tapir", default="2.1.0")
+    s = sub.add_parser("sources"); s.add_argument("--tapir", default="3.0.0")
     s = sub.add_parser("fields"); s.add_argument("type"); s.add_argument("path", nargs="?")
     s.add_argument("--status"); s.add_argument("-n", type=int, default=60); s.add_argument("--refresh", action="store_true")
     a = p.parse_args()

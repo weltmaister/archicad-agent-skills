@@ -191,5 +191,5 @@ Operational rule: if a TCP connect to the port succeeds but HTTP requests to the
 
 ## Reference files
 
-- **Full command catalog**: `tapir-full-command-catalog.md` (same directory)
+- **Command list (current)**: https://archicad-api.com/archicad-addon/ and `scripts/ac_lookup.py cmd`; `tapir-full-command-catalog.md` (same directory) is frozen at 2.1.0
 - **Verified command schemas**: `tapir-verified-command-schemas.md` (same directory)

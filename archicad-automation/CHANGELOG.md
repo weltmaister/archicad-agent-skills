@@ -2,6 +2,45 @@
 
 SemVer; `metadata.version` in the SKILL.md frontmatter mirrors the current version.
 
+## [4.7.0] — 2026-12-14
+
+Synced to Tapir **3.0.0** (846 commands, 4 new), installed on AC26, AC28, AC30 GER and AC30 INT;
+load and new commands verified live (version, loaded module, `ExecuteCommands` with `resultOf`,
+`ExecuteAppCommand` Undo with text guard).
+
+- `ac_lookup.py`: reads the split group files of the 3.0.0 index (`commands/<group>-<n>.json`);
+  before, 676 of 846 commands showed no schema. Default `--tapir` is 3.0.0. New test
+  `tests/test_ac_lookup_index.py`.
+- Step 8: `ExecuteCommands` `resultOf` (one undo step for a wall and its doors), batchable list =
+  `BatchCommandName` enum, `CreateDoors`/`CreateWindows` batchable (floor plan only).
+- Golden rules: Undo through `GetAppCommands`/`ExecuteAppCommand` with text guard; `cancelled: true`
+  answers of long reads are incomplete; failed creates now name the missing layer/attribute/part; list
+  of traps that 3.0.0 fixed (release notes, to verify by read-back).
+- Which channel: MCP 0.7.3 / multiconn 0.11.1 targets Tapir 2.2.0 — the four 3.0.0 commands go by
+  direct HTTP.
+- `tapir-verified-command-schemas.md`: section "Release 3.0.0" with live checks.
+
+## [4.6.0] — 2026-12-13
+
+archicad-api.com as the source of truth, and practice notes gathered since 4.5.0 (several sessions;
+collected here because they were not committed one by one).
+
+- New head section: archicad-api.com pages (`/archicad-addon/`, `/api-coverage/`, `/field-coverage/`,
+  `/limits/`, …) decide whether a command exists and which parameters it takes; this skill keeps no
+  own command list. `references/tapir-full-command-catalog.md` is frozen at 2.1.0.
+- Operating sequence: step 0 (read the planning documents of a tool planned earlier); Archicad terms
+  shown to the user come from the installed UI resources of the user's version and language.
+- `ExecuteCommands` (Tapir 2.2.0): one undo step, dryRun, test the value batch for new properties on
+  a project copy in a second hidden Archicad.
+- Hidden work on real projects: recovery dialog, migration assistant, read-only copy, `UpdateZones`
+  on AC26 unusable from the API, zone neighbours via `GetRelationsOfElements`, property value format,
+  renovation status, building materials, opening positions.
+- New references: `heat-load-from-model.md`, `mep-network-from-ifc.md` (AC26 HKLSE parts vs. AC27+
+  MEP routes), `script-ui-palettes.md`; new `scripts/printwindow_capture.ps1` (capture a palette or
+  dialog window).
+- `tapir-verified-command-schemas.md`: field notes Tapir 2.2.0 on AC26 (missing commands,
+  classification ids as objects, terrain meshes and their elevations).
+
 ## [4.5.0] — 2026-12-04
 
 Findings of archicad-api.com/ai/ and the Tapir MCP server repository (0.7.2) worked in.

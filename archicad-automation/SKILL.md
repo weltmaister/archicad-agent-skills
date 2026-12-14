@@ -3,7 +3,7 @@ name: archicad-automation
 description: "Operates Archicad through the Tapir add-on's JSON API (HTTP ports 19723-19743): inspect projects, create/modify elements, dimensions, layers, attributes, sections, details, layouts, publishing. Use when Archicad or Tapir is to be driven; pair with abstracting-building-models for drawings or scans."
 license: MIT
 metadata:
-  version: 4.5.0
+  version: 4.7.0
   author: weltmaister
 ---
 
@@ -19,6 +19,26 @@ Commands can return `succeeded: true` with per-item `error` objects, and in know
 GUID for an element that was never created. What works reliably is anything with an answer that
 can be checked by arithmetic — dimension closure, counts, bounding boxes; what needs human eyes
 is design intent and visual quality.
+
+**Source of truth for what Tapir can do: the Tapir website [archicad-api.com](https://archicad-api.com/)**
+(maintained with every weekly release). Before using a command or promising a Tapir capability,
+check there whether the command exists, which parameters it takes and where its limits are:
+
+| Page | Answers |
+|---|---|
+| [/archicad-addon/](https://archicad-api.com/archicad-addon/) | every JSON command with parameters, response, example and "since" version |
+| [/api-coverage/](https://archicad-api.com/api-coverage/) | which parts of the Archicad C++ API Tapir covers |
+| [/field-coverage/](https://archicad-api.com/field-coverage/) | which element settings a command writes by name, reads, or reaches only via `Get/SetElementFields` |
+| [/limits/](https://archicad-api.com/limits/) | what Graphisoft's API cannot do, with the workaround |
+| [/dev/](https://archicad-api.com/dev/) | how the add-on is built, how a command is added |
+| [/scripts/](https://archicad-api.com/scripts/), [/mcp/](https://archicad-api.com/mcp/), [/start/](https://archicad-api.com/start/), [/roadmap/](https://archicad-api.com/roadmap/) | community scripts and palette, MCP server, installation, planned work |
+
+The website describes the **newest** release; the connected Archicad may run an older one (the
+author's test machine runs Tapir 3.0.0 on AC26, AC28 and AC30 as of 2026-12-14). Always compare with `GetAddOnVersion` and
+the "since" version of the command, and use `ac_lookup.py cmd <Command> --tapir <version>` for the
+exact schema of the installed release. This skill keeps **no own command list** — only practice
+knowledge (traps, measured values, version-specific behaviour) belongs here and in
+`references/tapir-verified-command-schemas.md`.
 
 ## When to use
 
@@ -48,6 +68,11 @@ a fake Archicad that mirrors live-measured behavior (`python -m unittest discove
 
 ## Operating sequence
 
+0. **Continuing a tool or project that was planned earlier: read its planning documents first**
+   (description/spec, implementation plan, progress ledger — e.g. the `plan-path` file in the
+   repo's `.superpowers/sdd/` folder) and ask the architect assistant what it knows, BEFORE
+   proposing designs. Re-inventing decisions that were already made with the user (where results
+   are stored, help texts, look) costs trust; the user expects the agreed plan to be followed.
 1. **Discover the port**: scan 19723–19743 on the Archicad host; the first responding port is
    the active instance. The JSON server only listens while a project is open, and it listens on
    localhost only — if your agent runtime cannot reach the Archicad host's localhost (e.g. a
@@ -81,7 +106,8 @@ a fake Archicad that mirrors live-measured behavior (`python -m unittest discove
    1. `ac_lookup.py cmd <Command> --tapir <connected version>` — the command's schema from Tapir's
       own `commands.json` of exactly that release, the version it was added in, and our verified
       notes from `references/tapir-verified-command-schemas.md`. `find <words>` when the name is
-      unknown. Never guess field names; the catalog file is the offline fallback.
+      unknown. Never guess field names. Cross-check on [archicad-api.com/archicad-addon](https://archicad-api.com/archicad-addon/)
+      (newest release; compare the "since" version with the connected one).
    2. `ac_lookup.py limits <words>` — whether the Archicad API can do it at all (Tapir's "API
       limits" page, checked against the DevKits AC25–AC30). If not, say so and offer the
       workaround the page names instead of improvising.
@@ -102,6 +128,16 @@ a fake Archicad that mirrors live-measured behavior (`python -m unittest discove
       of the official Graphisoft Archicad Help **of the version and language in use**, with link and
       excerpt (`--full` for the page text). Follow how Archicad itself models the task; Help terms
       are the user's menu names. Build the index once per version: `build-help --ac 28 --lang GER`.
+      **Every Archicad term shown to the user (texts, tooltips, reports) must be the wording of the
+      user's version and language — never guessed or taken from another version's Help.** The
+      authoritative source is the installed UI resources: `<Archicad>\de-DE\Archicad.dlg.mui`
+      (UTF-8 JSON-like `"ArchicadDialog.…": "text"` pairs; read as UTF-8, not UTF-16; search them
+      with Python on the host, PowerShell mangles umlauts). Verified German AC26 terms:
+      "Projekt-Info" (Ablage > Info > Projekt-Info…), dialog "Projektlage", "Lage-Einstellungen…",
+      tool "Raum" (the zone tool; "Raumstempel", "Raumkategorie"), "Klassifizierung und
+      Eigenschaften", "Eigenschaften-Manager…", "Klassifizierungs-Manager…", "Infofenster",
+      "Vermessungspunkt", fields "Grundstück Komplette Adresse", "PLZ". A menu path you could not
+      confirm is left out rather than invented.
    5. Then the verified gotchas below and in the references. Routine, already-verified calls need
       only steps 1 and 5.
 
@@ -123,6 +159,28 @@ a fake Archicad that mirrors live-measured behavior (`python -m unittest discove
    repeat without `dryRun` after approval. Name the elements a change may touch ("the selected
    walls only").
 8. Execute minimal HTTP calls; batch where safe (see the batching gotchas in the references).
+   **Several changing commands that belong together go into ONE undo step with `ExecuteCommands`**
+   (Tapir ≥ 2.2.0, from AC26): `{undoName, commands:[{command, parameters}], dryRun?}`; the batch
+   stops at the first failure and Archicad rolls back everything, so there is no half-written
+   state. Only the commands in the schema's `BatchCommandName` enum are batchable (element
+   create/modify/move/delete, layers, property groups/definitions/values, classifications — not
+   `SetProjectInfoField`, `SetGeoLocation`, module data; no top-level `databaseId`);
+   `CreateDoors`/`CreateWindows` since 3.0.0, only while the floor plan is the current database.
+   **Since Tapir 3.0.0 a later command can use an earlier answer**: any parameter value may be
+   `{"resultOf": {"commandIndex": <n>, "path": "elements[0].elementId"}}` (index from 0, dotted path,
+   list items in brackets) — a wall and its doors become one undo step. Parameters with `resultOf`
+   are schema-checked only when that command runs; a bad path rolls the whole batch back. On 2.2.0
+   there is no `resultOf`: creating items and then using their ids needs two batches (two undo
+   steps). Creating new property definitions and writing their values still needs two batches when
+   the value command needs the new `propertyId` and `resultOf` cannot reach it. A `dryRun` batch
+   runs everything and rolls back with no undo step — use it to probe a write plan on the real
+   project; but properties created in a dry run do not exist afterwards, so the value batch for
+   NEW properties cannot be dry-run — test that step on a copy of the project, opened in a second
+   hidden Archicad of the same version (recipe in `references/heat-load-from-model.md`), so the
+   user's open project is never switched or touched. Also check before
+   the first write that the target zones carry a classification for which the new properties are
+   made available (otherwise values silently stay undefined) — query with the classification
+   system ids, see "Never report a model defect from an empty probe". Fall back to single commands when `ExecuteCommands` is not registered (error 4010).
 9. **Verify with read-only calls and report evidence.**
 
 For deliverables meant for human reading/publishing, establish orientation early: verify project
@@ -170,7 +228,9 @@ MCP 0.7.1 / multiconn 0.10.1 targets Tapir 2.0.1 with 843 commands, so Tapir 2.0
 commands — `DuplicateAttributes`, `GetPolygonVertexIdsOfElements`, `Get/SetZoneStampOfDefaults`,
 `ModifyRadialDimensions` — are still missing there; verified 2026-12-01; MCP 0.7.2 / multiconn
 0.10.2 on PyPI targets 2.0.2 with 848 commands and adds them — per its release notes, not verified
-live. Tapir 2.1.0 adds no command). MCP tool names are
+live. Tapir 2.1.0 adds no command; MCP 0.7.3 / multiconn 0.11.1 (PyPI 2026-12-08, `TAPIR_VERSION =
+"2.2.0"` in the wheel) knows `ExecuteCommands` but not the four 3.0.0 commands `GetAppCommands`,
+`ExecuteAppCommand`, `ShowScriptProgress`, `TestProgressRing` — send those by direct HTTP). MCP tool names are
 snake_case with a group prefix (`elements_get_element_fields`), not the Tapir names; search with
 `archicad_list_commands` first (e.g. `project_resolve_names`, `elements_delete_elements`; the
 848-command registry of 0.7.2 was checked 2026-12-04). MCP 0.7.1+ returns compact JSON; all
@@ -191,6 +251,11 @@ On AC26/1.7.1 it worked for layout windows only (floor plan and section windows 
 be saved as a picture") — check views through their drawing on a layout (`FitInWindow` on the
 drawing, then save the layout image). Keep GUI automation for what Tapir cannot do — check
 `ac_lookup.py limits <words>` first — and only with the user's consent.
+**Check your own work visually**, not only by API read-back: the user expects screenshots of what
+Archicad shows after a change. Tapir's image commands cover model and layout windows only; for
+Tapir palettes and dialogs capture the window with `scripts/printwindow_capture.ps1` (Windows
+host; run it in the user's interactive session, e.g. as a scheduled task with an Interactive
+principal — not in an SSH session 0, which has no desktop).
 
 Every Tapir command goes through the official envelope — the bare
 `{"command": "TapirCommand.X"}` form is rejected with error 2002:
@@ -233,7 +298,7 @@ check each item for an `elementId` vs. an `error` object.
 |---|---|
 | `scripts/ac_lookup.py` | **Look-up tool** (step 5 above): command schemas per Tapir release, API limits, field coverage (which settings need `Get/SetElementFields`), the official Archicad Help per version/language. |
 | `references/tapir-verified-command-schemas.md` | **Read first.** Hand-verified field names, gotchas, and version gates for the most-used commands. The authority when unsure about a payload. |
-| `references/tapir-full-command-catalog.md` | Complete command list (Tapir 2.1.0, 836 commands) with input/response schemas — offline fallback for `ac_lookup.py cmd`. |
+| `references/tapir-full-command-catalog.md` | **Frozen, no longer maintained** (Tapir 2.1.0, 836 commands). Emergency offline fallback only; current list: [archicad-api.com/archicad-addon](https://archicad-api.com/archicad-addon/) or `ac_lookup.py cmd`. |
 | `references/tapir-http-direct-protocol.md` | Protocol details, error semantics, command family overview. |
 | `references/tapir-mcp-server.md` | Tapir MCP server: install lines per client, its five tools, jobs and lost responses, pagination, `elements_query`, HTTP transport, logs, local models; Tapir's `llms.txt`/`commands.md` for script-writing agents. |
 | `references/modeling-rule-catalog.md` + `scripts/modeling_rules.py` | Fixed modelling rules for `build_from_model.py`: rule IDs with source/implementation/check, role table, situational defaults, live-proven API limits. |
@@ -251,8 +316,47 @@ check each item for an `elementId` vs. an `error` object.
 | `references/object-triage-and-opening-handing-notes.md` | Separating model objects from annotation libparts. |
 | `references/repair-vs-rebuild-decision.md` | When to keep patching vs. delete/recreate a group vs. rebuild. |
 | `references/schedule-scheme-xml.md` | Interactive schedule schemes: no API; writing the exported XML so Archicad imports it. |
+| `references/script-ui-palettes.md` | ShowScriptUI palettes: single-slot `SubmitResult` (sequence numbers), close/stop lifecycle, persisting decisions in model properties with a save button, minimized-Archicad trap, relaunching for live checks, Archicad-dialog style values, CEF DPI scaling fix per monitor (`GetDpiForWindow` of the palette, not the system DPI), tooltips for non-specialists (own `#tip` element), selection lists instead of typed keys, open/confirmed bands with multi-select, keeping fold state and scroll across redraws, precise required-field messages + rejection log, progress display during long reads, testing the page JS in node and full click round trips in headless Chromium via Playwright, live capture via `scripts/printwindow_capture.ps1` and chunked transfer. |
+| `references/mep-network-from-ifc.md` | Rebuilding an MEP engineer's pipe network from IFC: merge vs. rebuild per Archicad version, offline IFC census and ifcopenshell extraction, radiator matching in world coordinates, model radiators as source of truth, story assignment, topology from geometry (tolerances), AC26 copy-and-reshape + port read-back placement for HKLSE parts, valve/pump placeholders, joint-gap verification, properties. |
+| `references/heat-load-from-model.md` | Heat load from the model: external-dimension rule of DIN/TS 12831-1 6.1, calculating one building via the rooms selected in Archicad, neighbour-zone search above, where results/assumptions live (properties, IFC Psets), testing the save on a copy in a second hidden Archicad, writing the site location safely. |
 | `references/source-and-office-standard-checklist.md` | Source hierarchy, discovery questions, ask-vs-discover rules. |
 | `templates/` | Rebuild-plan and overlay-report templates. |
+
+**Community scripts first:** before writing a new Tapir script, search the marketplace
+(`https://archicad-api.com/scripts/`, source `ENZYME-APD/tapir-archicad-automation/tree/main/marketplace`;
+sparse `git clone` + grep is cheaper than the JS page). As of 2026-12-02 there is no envelope/heat-load
+script; as of 2026-12-14 none names walls/slabs/roofs by zone name + compass direction either (nearest:
+`door-window-numbering-by-zone`; outside Tapir the SomeStuff add-on writes `Sync_from{Coord:north_dir_str}`,
+8-point direction per wall from begC/endC/flipped + project north, no zone link); `RoomFinishesFromZones` shows the `GetZoneBoundaries` pattern. Write new scripts in the
+marketplace header format (`# /// tapir` block) so they run from the Tapir palette. Code
+documentation (comments, docstrings, commit messages) is written in English; only user-facing
+texts (palette, report) follow the user's language.
+Community posts (templates, UI conventions) live in the Tapir Discord (linked from archicad-api.com);
+read it, post only with the user's approval. Attachments are plain CDN URLs (curl).
+When the user mentions a discussion "before" a post, `search` for its keywords across channels —
+the earlier thread is often in another channel.
+
+**Working on a real project without disturbing the user:** start Archicad on the runner's hidden
+desktop (`runner_windows.start_hidden([exe, pln])`, community-test-runner on the Windows host) and
+open a **local copy** of a cloud-synced `.pln` read-only — never save into the sync folder from a
+hidden session (sync conflicts, invisible dialogs). The `ReparsePoint` attribute alone does not
+prove a cloud placeholder (a fully synced file carries it too); copying forces any download.
+A real project can open into **"Projektwiederherstellung"** (recovery data of an earlier crash):
+never answer it yourself — the data may be the user's unsaved work; show the hidden desktop to the
+user or quit without choosing.
+
+**Opening a real project hidden:** Archicad may stop at the dialog "Archicad Projektwiederherstellung" (autosave data from an earlier unclean session). Never answer it from a script, because declining can discard the user's unsaved work. Detect it with `runner_windows.dialogs({pid})`, stop, and ask the user. Either they look at it via `tapir_test_runner.py show`, or they open the project normally and decide, then restart.
+- When the user has approved it, a small dialog helper running in the user's session (scheduled task) can list and click the dialog's buttons on the runner's hidden desktop.
+- AC26 gave the warning "Temporäre Dateien können nicht gesichert werden" after recovery and then closed. Older projects open in AC30 instead. AC30 then shows the dialog "Migrationsassistent"; choose "Bibliothekenmigration abbrechen", because the run only reads and must change nothing. A 1 GB AC26 project in AC30 opens in about 2 minutes.
+- Element counts and attributes for the whole project come back in one run of about 30 seconds.
+- After a crashed hidden run, the copy is locked by its owner. On opening, Archicad shows the dialog "Kommentar" ("Dieses Projekt wird von … bearbeitet"); choose "Nur lesen".
+- When quitting, AC30 can stop at the dialog "Überprüfen und reparieren" (broken stair favourites). Choose "Später". Otherwise `QuitArchicad` hangs and the process keeps running.
+- `GetZoneBoundaries` (Tapir 2.0.2 and 2.0.1, AC30 3001; also AC28) closed Archicad at once on a large survey-based AC26 project (opened in a newer version with the library migration cancelled). On AC26 the command answers "only supported in ArchiCAD 28 or later". The same file opened in its own version AC26 reads GDL parameters fine, while AC28/AC30 return "Failed to get parameters". Read library-part parameters in the project's own version. For the elements that bound a room, use `GetRelationsOfElements` (API_RoomRelation, available from AC26). It lists walls, slabs, roofs, windows and doors per zone, plus `wallParts`, and handled 36 zones in 17 s on AC26. Only the newer `GetZoneBoundaries` (ZoneBoundaryQuery API) needs AC28+. To limit a check to a layer combination: use `GetLayerCombinations` (layers[].isHidden by guid) with `API.GetLayerAttributes` to get names, then `GetElementsByType` with filter `IsVisibleByLayer`. That filter uses the layer state of the CURRENT window, so the combination must be active there. Zone relations (`GetRelationsOfElements`) still return elements on hidden layers. Drop them yourself against the visible set. GetDetailsOfElements returns `elementId` nested (`{elementId:{elementId:{guid}}}`); pass the inner one back to the commands. On a Windows host reached over SSH, call Python with `-X utf8` (umlauts in Archicad names), and note that PowerShell 5 does not know `&&`. Archicad Energy Evaluation (VIP-Core hourly simulation) gives annual energy demand. It does not give a room-by-room design heat load to EN 12831. Its "design loads" cover the whole building and the help says they are not for sizing (AC30 help, Energiebewertung p.31). Compute room heat loads yourself from the model data, or in a heat-load program. The property "Lage"/"Position" (built-in category, Innen/Außen) is exported to IFC `IsExternal`. In the `wallParts` of `GetRelationsOfElements`, `begDistance`/`endDistance` are measured along the wall's reference line (from `begCoordinate`). They are not measured along the room polygon edge, and `roomEdgeIndex` does not map to the polygon edges one to one. Place probe points on the wall line. both as a batch and for a single Haus-B zone. The process ends with no error and no dialog (2026-12-01). For large migrated projects, compute the room envelope offline from zone polygons, wall lines and thickness, slab outlines and composites instead.
+- On the same file, `GetGDLParametersOfElements` returned "Failed to get parameters" for every radiator and zone. That run had the library migration cancelled and the copy outside its project folder (the project's own library folder was loaded). Library-part parameters are therefore not dependable there.
+- An AC26 restart after a recovery shows the dialog "Fortsetzen" and then opens only an untitled project. That is useless for reading.
+- A loop that waits for the log must delete the old log first. Otherwise it finds the end marker of the previous run and stops at once.
+- `GetDetailsOfElements` rejects `additionalFields: []` with "minItems". Leave the key out when it would be empty.
+- Most Zones in a survey-based model can be land parcels and building outlines from ALKIS, not rooms. In one project, 10 981 of 11 278 Zones sat on ALKIS layers. Filter by layer before using Zones as rooms.
 
 ## Golden rules (the short list)
 
@@ -262,12 +366,43 @@ check each item for an `elementId` vs. an `error` object.
   `succeeded: true` while deleting **nothing**. Since 1.6.0 `DeleteElements` answers
   `executionResults[]` per element, but reports a nonexistent guid as deleted — always re-count.
 - **`UpdateZones` without `zones` updates the selection — or, with nothing selected, EVERY zone**
+  Field note AC26 / Tapir 2.0.2: `UpdateZones {zones:[34 zones], keepStampPosition:true}` sent while the active window was the 3D model blocked the HTTP call for over 180 s. Archicad recovered without a crash, but the zones were evidently not recalculated: their relations still pointed to walls already set to `zoneRel:None`. Before UpdateZones, activate the floor plan, or let the user run Design → Update Zones there. Afterwards verify with `GetRelationsOfElements`. Second attempt (AC26, Tapir 2.0.2, FloorPlan active, a single zone): 90 s timeout, and the relations were still unchanged afterwards. Treat `UpdateZones` on AC26 as unusable and hand it to the user. Zone adjacency (heat load): a reliable neighbour is a wall that appears in the `wallParts` of two zones in `GetRelationsOfElements` (a shared Boundary wall). Walls set to zoneRel None, ReduceArea or SubtractFromZone never appear in `wallParts` and do not stop the zone (Help AC22 "Relation to Zones"), so zones can run into or through them. Detect those by sampling several points along the wall's part (not just the midpoint) on both sides and taking the majority, and skip wall ends whose length equals the thickness. A single midpoint can land in a wall junction and report "no neighbour" falsely. A missing neighbour alone is not evidence that the wall faces outside. Property "Lage"/Position = IFC IsExternal = "faces the outside of the building", NOT the thermal envelope.
+`SetPropertyValuesOfElements` (Tapir 2.0.2): `propertyValue` is `{value: "<string>"}`. A JSON number fails with "value is missing from propertyValue". Always dryRun first. `GetPropertyValuesOfElements.elements` needs `[{elementId:{guid}}]`; a bare `{guid}` gives "elementId is missing". A custom property that is not available for an element's classification (e.g. U-Wert on Skylights in one AC26 project) silently stays <Undefined>, so read it back. Wall cladding with referenceLine Inside that sits on the bearing wall face still appears in a zone's wallParts even with zoneRel None, but the zone outline is unchanged. Check the polygon before blaming the cladding.
+`SaveProject {}` (Tapir 2.0.2, AC26) saves in place and returns success. Verify it through the .pln LastWriteTime over SSH. Only call it when the user explicitly asks you to save. A standing save approval for one task covers later small property edits in the same task: write (dryRun first, old values logged), then save and check LastWriteTime again.
+Opening position in plan: `GetDetailsOfElements` of a Window/Door gives `ownerElementId` and `centerOffset` (along the owner wall's reference line from `begCoordinate`); Skylights carry `anchorPosition` instead. An opening in a wall whose "Lage"/Position is not Außen/External is an interior opening, so drop it from envelope or U-value lists.
+Renovation status is a built-in category property "Umbau-Status" (DynamicBuiltIn, guid 9CF14061-6E9C-45BE-BD8F-D3BCF59D218E in one AC26 project). Read it via `GetPropertyValuesOfElements` and filter on display value "Bestand"/"Neubau"/"Abbruch". The layer-visibility filter alone does not do it. Building materials: `CreateBuildingMaterials` with `overwriteExisting:true` and the full record read via `GetBuildingMaterials` (minus `index`) overwrites λ/density in place (verified readback AC26). `ModifyWalls` on a hidden layer returns "Failed to modify wall" honestly. Show the layer briefly with `CreateLayers overwriteExisting`, then restore it.
   (observed: 26 zones on one story changed at once, stair cores with clearly wrong areas; only
   closing without saving undid it). Since Tapir 2.0.0 pass `zones` (list of element IDs): every
   zone is checked first, hidden/locked ones fail the whole call, and Archicad applies the update
   right after the command returns — read the new geometry with a later call. On releases <= 1.8.x
   there is no `zones` parameter: recalculating one zone means back up, delete, `CreateZones`
   (see "Recreating a single zone" in `references/tapir-verified-command-schemas.md`).
+- **Never report a model defect from an empty or failed probe.** Re-run the probe with the full
+  required parameters and counter-check one element whose state is known before telling the user
+  "X has no Y". Example: `GetClassificationsOfElements` needs `classificationSystemIds` (ids from
+  `API.GetAllClassificationSystems`); an entry with only `classificationSystemId` and no
+  `classificationItemId` means "not classified in THAT system", not "unclassified" — a project
+  usually carries several systems (e.g. Klassifizierung 21/22/26) and only one is used.
+  The ids go in as objects: `classificationSystemIds:[{"classificationSystemId":{"guid":…}}]` —
+  bare GUIDs fail (re-confirmed Tapir 2.2.0, AC26). Item names and ids of a system: official
+  `API.GetAllClassificationsInSystem`, walked recursively through `children` (Tapir 2.2.0 has no
+  `GetDetailsOfClassificationItems`).
+- **Undo a step through the API (Tapir ≥ 3.0.0):** `GetAppCommands {text:"Undo"}` (menu texts are
+  in Archicad's language: "Rückgängig" in GER) lists menu commands with `appCommandId`, current
+  `text`, `isEnabled`, `opensDialog`; `ExecuteAppCommand {appCommandId, text}` runs one. Always pass
+  the `text` read just before (e.g. "Undo Create Morph"): the command is then refused if another
+  script or the user made a step in between, so an Undo never takes back someone else's work.
+  Commands that open a dialog, Save, Quit, Close Project, New & Reset and anything while a dialog
+  is open are refused by design. Prefer `ExecuteCommands` (one undo step) over undoing afterwards.
+- **Long reads can be cancelled (Tapir ≥ 3.0.0):** `GetDetailsOfElements`,
+  `GetPropertyValuesOfElements`, `SetPropertyValuesOfElements` and other long commands can be
+  stopped by the user (Esc or the Tapir Palette's Stop button). A stopped read answers with
+  `cancelled: true` and **shorter lists than the input** — never treat such an answer as complete;
+  a stopped change is undone. Check for `cancelled` in every long read.
+- **Since 3.0.0 failed creates say why:** when the tool default's layer, attribute or library part
+  is missing, Create commands name it and where it came from (tool default / favorite / request)
+  instead of a bare "Failed to create new …"; pass `layerIndex` explicitly. `CreateWindows`/
+  `CreateDoors` keep the opening on its wall's layer and now report a `layerIndex` they did not apply.
 - **Identify each Archicad by `API.GetProductInfo` / `GetProjectInfo`, never by its port** — ports
   follow the start order and swap between sessions.
 - **Tapir 2.0.2 can crash Archicad on a malformed input item** (#3202, #3210; seen on AC30 Win and
@@ -280,6 +415,19 @@ check each item for an `elementId` vs. an `error` object.
   `classifications_of_attributes`/`_elements` close Archicad on 2.0.2 and pass on 2.0.1.
   **Fixed in 2.1.0** (#3211 writes the alternatives out inline again; the three crashing checks pass on AC28 and AC30, 2026-12-03)
   — on an older install check `GetAddOnVersion` first.
+- **Tapir 3.0.0 (2026-12-14) fixed several "accepted and silently ignored" traps listed in this
+  skill** — on 3.0.0 they now work or answer an error; on older installs the old warnings still apply:
+  `CreateObjects`/`CreateLamps` keep the given `z` (were left at level 0); `CreateDrawings` of a
+  clipped view with stored zoom lands at the given position at any scale; `DeleteElements` deletes
+  elements hidden by the renovation filter, and no longer crashes Archicad when it deletes a
+  section/elevation/detail/worksheet marker whose own window is in front;
+  `CreateAssociativeDimensionsOnSection` returns an error instead of the id of a dimension Archicad
+  removed again; `ModifyShells isFlipped` really flips; `ModifyWalls` changes a polygonal wall's
+  outline; `ChangeFavorite`/`CreateFavorite` with `OverwriteExisting` really overwrite;
+  `GetModelExtent` works from the floor plan in AC28/AC30; `ImportFavorites` works in AC30; Modify
+  commands report "element is locked" (Edit > Lock) instead of blaming the layer; stair, mesh,
+  zone, label, railing and curtain-wall modifies put the element back when Archicad drops a value.
+  Source: 3.0.0 release notes — verify by read-back before relying on one of them.
 - **Since 2.0.2 some invalid inputs pass the schema check — still so in 2.1.0** (#3223, fix #3224
   merged after the release): `SetGDLDate` (bare integer, date without seconds, month out of
   range are written), `ModifyRoofs`/`ModifyShells` `cutBodyType`, module data without content.
@@ -527,6 +675,37 @@ Sources: Graphisoft Help "About Details" and "Create a Detail Drawing Viewpoint 
   masonry 625 beats timber 520). For timber that must stay visible (rafters, sill plates), assign a
   dedicated building material with higher priority instead of changing the global timber material.
 - A locked Windows screen stops UI automation; API calls keep working.
+
+## MEP: two different tools by Archicad version
+
+AC ≤ 26 "HKLSE-Modeller" (MEP Modeler add-on) and AC ≥ 27 "HKLSE-Designer" (route API in Tapir mostly AC28+) are **different tools,
+not a gap in Tapir's coverage**: the old one builds a network from separate HKLSE library objects
+("Rohr Gerade 26", "Rohr Biegung 26", "Rohr-T-Stück 26", "Heizkörper 1 26"), the new one has a native
+route element (polyline of segments, elbows generated) with its own Graphisoft API. The MEP route
+commands (`CreateMEPRoutingElements`, `GetMEPElements`, `ConnectMEPElements`, ...) therefore need
+AC28+ (AC26 answers "This command requires Archicad 28 or newer"). Explain this distinction to the
+user before proposing a pipe import, and ask which version the project will be edited in later —
+"editable afterwards" decides between the two.
+
+AC26 objects keep their connections in GDL parameters (`ConPosX/Y/Z_n`, `ConSystem_n`,
+`ConNominalWidth_n`, `MEP_Position`, `MEP_StrConnectionData` with the neighbour's **library part**
+GUID and connection index, not the neighbour element) — a connection is "matching part type at a
+coincident port", so a script connects by exact geometric snapping. Read them with
+`GetGDLParametersOfElements` in the project's own version. **`CreateObjects` cannot place HKLSE
+pipe parts on AC26** (straight, bend, tee, transformer fail with "Failed to create new Object";
+radiators work): copy an existing part of the same type with `CopyElements` and reshape it via
+`SetGDLParametersOfElements`; orient via `MEP_Position`, then place by the read-back
+`MEP_NumConnectionData` port offsets and verify joint gaps < 1 mm — full procedure, topology
+rules and valve placeholders in `references/mep-network-from-ifc.md`. Whether the MEP
+Modeler's pet-palette edits then drag the neighbours along is a UI check for the user on the copy.
+**Long builds and questions:** when a decision question times out unanswered and the work is on a
+copy, continue with the recommended option and say so — the user expects progress, not a halt
+("und?"). **No conversion path:** the MEP Designer was rebuilt from AC27 on; an AC26
+project opened in AC27+ shows old MEP elements as plain GDL objects (Help AC28 "Migration von
+HKLSE-Elementen"). New routes can be attached to them, but turning old pipes into routes means reading
+their geometry and rebuilding with `CreateMEPRoutingElements` (AC28+) — an AC26 network that later
+moves up is double work. Rebuilding a network from an engineer's IFC (geometry, stories, radiator
+matching, properties, AC26 vs AC28 paths): `references/mep-network-from-ifc.md`.
 
 ## Object and fixture placement: measure, then snap
 
