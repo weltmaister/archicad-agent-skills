@@ -2,6 +2,11 @@
 
 SemVer; `metadata.version` in the SKILL.md frontmatter mirrors the current version.
 
+## [4.9.1] — 2026-12-24
+
+- `library-elements-instead-of-morphs.md`: cast-iron column as GDL object, multi-segment column limits,
+  object angle in radians, opening width lost on library part change.
+
 ## [4.9.0] — 2026-12-24
 
 - New mandatory gate before the first use of every element type: Archicad Help, modelling guideline,

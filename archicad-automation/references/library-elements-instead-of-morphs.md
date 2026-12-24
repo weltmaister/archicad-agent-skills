@@ -25,6 +25,7 @@ A morph has no parameters, carries no opening logic and must be corrected by han
 | Masonry arch above a window | window parameters `bMasonryArch`, `gs_masonry_arch_*` (Help: "Rollschicht"); free-standing: object `Ziegelsturz gebogen` |
 | Brick sill | window parameters `gs_sill_outside`, `iSillType`, `gs_brick_sill_*`; free-standing: object `Fenstergesims` |
 | Glazing behind a narrow slit | slit = empty opening in the masonry; behind it one undivided fixed window in the lining wall, larger than the slit group so its frame stays out of sight. A window inside the slit reads as a small window with muntins |
+| Historic cast-iron column | own GDL object with subtype column (`CreateLibraryParts`, `REVOLVE` for foot, shaft, neck ring and capital, `BLOCK` for the head plate), one element per column, all sizes as parameters |
 | Kitchen units | `Unterschrank`, `Arbeitsplatte`, `Einbau Kochfeld` with their sink and tap parameters |
 | Glass partition with posts | curtain wall from a favorite, `primaryPattern` / `secondaryPattern` for the grid |
 | Chimney, stove | objects "Schornstein einzügig" (prefabricated), "Kamin freistehend"; set the chimney height through `ZZYZX`, `dimensions.z` was ignored |
@@ -39,6 +40,15 @@ A morph has no parameters, carries no opening logic and must be corrected by han
 - **Changing the library part resets values.** Set `hs` (springing height), height, sill height and
   sub-floor thickness again and read the bounding box; a front door floated 0.52 m above the floor.
 - **A batch with one unknown parameter fails for the whole element.** Not every part has `hs`.
+- **Compare the opening width after every library part change:** eight 0.10 m slits became 0.31 m wide with
+  `Leere Fensteröffnung`; two slits then read as one opening. Send width, height, sill height and
+  `centerOffset` through `ModifyWindows` and read them back.
+- **`CreateObjects.angle` is in radians.** Degrees are accepted and turn the object to a wrong angle; the
+  bounding box of a square part shows it.
+- **Multi-segment columns:** the API cannot add segments. A template favorite with several segments can be
+  reshaped (cross section, taper, surface per segment), but segment lengths are not kept (Tapir 3.0.0,
+  Archicad 30). Use a GDL object or let the user set the lengths once and save a favorite.
+- **Bounding boxes of new GDL objects** can have zero width in plan although the body is there. Check in 3D.
 - **`profileAngle` sign:** the z extent is the same for both signs. Measure a 0.1 m test beam with
   anchor TopCenter and compare the position across the roof, not the height.
 - **Find an unknown parameter in the library scripts** (`GetLibraryPartScripts`, then search for `call`
