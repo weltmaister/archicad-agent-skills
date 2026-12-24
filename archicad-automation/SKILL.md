@@ -3,7 +3,7 @@ name: archicad-automation
 description: "Operates Archicad through the Tapir add-on's JSON API (HTTP ports 19723-19743): inspect projects, create/modify elements, dimensions, layers, attributes, sections, details, layouts, publishing. Use when Archicad or Tapir is to be driven; pair with abstracting-building-models for drawings or scans."
 license: MIT
 metadata:
-  version: 4.9.1
+  version: 4.9.2
   author: weltmaister
 ---
 

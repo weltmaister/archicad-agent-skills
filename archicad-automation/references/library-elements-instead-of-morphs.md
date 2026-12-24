@@ -21,11 +21,11 @@ A morph has no parameters, carries no opening logic and must be corrected by han
 | Paint on one side of a timber | `ModifyBeams` `segments[].topMaterial`, no extra plate |
 | Roof lining | thin roof with holes, pivot line parallel to the main roof |
 | Roof window that opens | skylight hosted in the roof |
-| Fixed glazing flush with solar panels | glass roof piece filling whole panel fields, no frame; let it start at the eaves like neighbouring glass bands so the roof stays calm. Ask whether the glazing opens before choosing |
-| Masonry arch above a window | window parameters `bMasonryArch`, `gs_masonry_arch_*` (Help: "Rollschicht"); free-standing: object `Ziegelsturz gebogen` |
-| Brick sill | window parameters `gs_sill_outside`, `iSillType`, `gs_brick_sill_*`; free-standing: object `Fenstergesims` |
+| Fixed glazing flush with solar panels | glass roof piece one panel field wide, no frame, upper edge on a panel joint. Start it at the inner face of the eaves wall: glass over the wall shows the wall crown. Cut battens and lining to the same field. Ask whether the glazing opens before choosing; framed roof windows make a calm solar roof restless |
+| Masonry arch | object `Ziegelsturz gebogen` (`A` span, `ha` rise, `lb` brick height, `tb` brick width, `iDetLev3D` 3): real bricks, own renovation status, also works above blind windows. Window parameters (`bMasonryArch`, `gs_masonry_arch_*`) only when arch and window share the status. A vertically curved beam (`verticalCurveHeight`) fits too but shows no bricks |
+| Brick sill | object `Ziegelsturz schräg` with a side overhang `te` of 0.001 (straight soldier course); as window parameter `gs_sill_outside` with `iSillType` 2 (brick) |
 | Glazing behind a narrow slit | slit = empty opening in the masonry; behind it one undivided fixed window in the lining wall, larger than the slit group so its frame stays out of sight. A window inside the slit reads as a small window with muntins |
-| Historic cast-iron column | own GDL object with subtype column (`CreateLibraryParts`, `REVOLVE` for foot, shaft, neck ring and capital, `BLOCK` for the head plate), one element per column, all sizes as parameters |
+| Historic cast-iron column | own GDL object with subtype column (`CreateLibraryParts`, `REVOLVE` for foot, shaft, neck ring and capital, `BLOCK` for the head plate), one element per column, all sizes as parameters. Working scripts: `templates/cast-iron-column.gdl`. Take proportions from a photo (shaft diameter to height) and report them as estimated |
 | Kitchen units | `Unterschrank`, `Arbeitsplatte`, `Einbau Kochfeld` with their sink and tap parameters |
 | Glass partition with posts | curtain wall from a favorite, `primaryPattern` / `secondaryPattern` for the grid |
 | Chimney, stove | objects "Schornstein einzügig" (prefabricated), "Kamin freistehend"; set the chimney height through `ZZYZX`, `dimensions.z` was ignored |
@@ -49,6 +49,9 @@ A morph has no parameters, carries no opening logic and must be corrected by han
   reshaped (cross section, taper, surface per segment), but segment lengths are not kept (Tapir 3.0.0,
   Archicad 30). Use a GDL object or let the user set the lengths once and save a favorite.
 - **Bounding boxes of new GDL objects** can have zero width in plan although the body is there. Check in 3D.
+- **Reveal type "Anschlag" narrows the visible opening** by the left and right reveal value. Arches drawn for
+  the full opening then seem to float. Compare with a neighbouring opening of the same nominal width.
+- **`Ziegelsturz gebogen` keeps at least 0.02 m rise;** use `Ziegelsturz schräg` for straight courses.
 - **`profileAngle` sign:** the z extent is the same for both signs. Measure a 0.1 m test beam with
   anchor TopCenter and compare the position across the roof, not the height.
 - **Find an unknown parameter in the library scripts** (`GetLibraryPartScripts`, then search for `call`

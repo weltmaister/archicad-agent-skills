@@ -2,6 +2,11 @@
 
 SemVer; `metadata.version` in the SKILL.md frontmatter mirrors the current version.
 
+## [4.9.2] — 2026-12-24
+
+- `library-elements-instead-of-morphs.md`: masonry arches and brick sills with the brick lintel objects,
+  compared with window parameters and curved beams; reveal type trap.
+
 ## [4.9.1] — 2026-12-24
 
 - `library-elements-instead-of-morphs.md`: cast-iron column as GDL object, multi-segment column limits,
