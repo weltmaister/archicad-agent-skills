@@ -52,6 +52,14 @@ A morph has no parameters, carries no opening logic and must be corrected by han
 - **Reveal type "Anschlag" narrows the visible opening** by the left and right reveal value. Arches drawn for
   the full opening then seem to float. Compare with a neighbouring opening of the same nominal width.
 - **`Ziegelsturz gebogen` keeps at least 0.02 m rise;** use `Ziegelsturz schräg` for straight courses.
+- **Sills on new windows:** use the window parameters; keep separate objects where the sill has another
+  renovation status than the window.
+- **`Unterschrank`:** the origin is the rear left corner of the worktop, so a left overhang shifts the cabinet by
+  that amount. The body height is `ZZYZX`; plinth and worktop are added to it.
+- **Unreadable window parameters** ("Failed to get parameters", drawn as an empty hole): seen on one segment-arch
+  window at a width of 1.624 m; recreating it at 1.623 m fixed it. Read parameters back after creating openings.
+- **Infill walls** of an old opening are trimmed by new beams with a higher building material priority, even across
+  design options. Compare the bounding box with the intended height.
 - **`profileAngle` sign:** the z extent is the same for both signs. Measure a 0.1 m test beam with
   anchor TopCenter and compare the position across the roof, not the height.
 - **Find an unknown parameter in the library scripts** (`GetLibraryPartScripts`, then search for `call`
