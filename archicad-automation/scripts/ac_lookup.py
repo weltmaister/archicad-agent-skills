@@ -292,7 +292,10 @@ def toc_paths(base: str) -> dict[str, str]:
 def cmd_build_help(a):
     base = HELP.format(ac=a.ac, lang=a.lang)
     locs = re.findall(r"<loc>([^<]+)</loc>", fetch(f"{base}/sitemap.xml", 60).decode("utf-8", "replace"))
-    locs = [l.lstrip("/") for l in locs if l.endswith(".htm")]
+    # the AC30 sitemap writes "undefinedTopics/....html" instead of "/_AC28_Help/....htm"
+    locs = [re.sub(r"^undefined", "", l).lstrip("/") for l in locs if l.endswith((".htm", ".html"))]
+    if not locs:
+        sys.exit(f"no Help pages in {base}/sitemap.xml - the site layout changed, index not written")
     print(f"AC{a.ac} {a.lang}: {len(locs)} pages, reading the table of contents ...", flush=True)
     crumbs = toc_paths(base)
     db = help_db(a.ac, a.lang); db.parent.mkdir(parents=True, exist_ok=True)
@@ -315,6 +318,10 @@ def cmd_build_help(a):
                 con.execute("insert into pages values (?,?,?,?)", (title, crumbs.get(loc, ""), text, f"{base}/{loc}"))
             if done % 200 == 0:
                 print(f"  {done}/{len(locs)}", flush=True)
+    stored = con.execute("select count(*) from pages").fetchone()[0]
+    if stored < len(locs) / 2:
+        con.close(); tmp.unlink(missing_ok=True)
+        sys.exit(f"only {stored} of {len(locs)} Help pages could be read - index not written")
     con.execute("create table meta(k, v)")
     con.executemany("insert into meta values (?,?)", [("source", base), ("built", time.strftime("%Y-%m-%d")), ("pages", str(len(locs)))])
     con.commit(); con.close(); tmp.replace(db)
@@ -326,6 +333,8 @@ def cmd_help(a):
     if not db.exists():
         sys.exit(f"no Help index for AC{a.ac} {a.lang} - run: ac_lookup.py build-help --ac {a.ac} --lang {a.lang}")
     con = sqlite3.connect(db)
+    if not con.execute("select count(*) from pages").fetchone()[0]:
+        sys.exit(f"the Help index for AC{a.ac} {a.lang} is empty - rebuild it: ac_lookup.py build-help --ac {a.ac} --lang {a.lang}")
     terms = [t for t in re.findall(r"\w+", a.query) if len(t) > 1]
     q = " OR ".join(f'"{t}"*' for t in terms) if a.any else " ".join(f'"{t}"*' for t in terms)
     rows = con.execute("select title, path, url, snippet(pages, 2, '[', ']', ' … ', 24), body from pages "

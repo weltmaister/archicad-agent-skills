@@ -1,0 +1,63 @@
+# Library elements and parameters instead of morphs
+
+Read this before modelling windows, doors, shutters, roof battens, claddings, chimneys or glass walls.
+A morph has no parameters, carries no opening logic and must be corrected by hand after every change.
+
+## Order of choice
+
+1. Parameter of the element that is already there (muntins, shutters, trim, door panel).
+2. Another library part for the same opening (`ChangeLibraryPartOfElements`), then set the parameters.
+3. The proper tool: beam, roof, curtain wall, skylight, stair, object.
+4. A morph only for context (neighbouring buildings) or shapes that none of these can produce.
+
+| Instead of morphs for | Use |
+|---|---|
+| Muntins | window parameters `gs_sh` (horizontal), `gs_sv` (vertical), widths `gs_spb` / `gs_sps` |
+| Shutters, segmental arch | `F Segment-Abschluss 1-Fl`: `sonn`, `op_k` (pi = open, 0 = closed), `stock`, `matk`, `matl` |
+| Shutters, rectangular | `bSunshade`, `gs_sunShade_iType`, `gs_shutter_*` |
+| Projecting frame of a new window | `gs_trim_outside`, `gs_trim_thk_out`, `gs_trim_width_out`, `gs_trim_out_mat` |
+| Gate and door boards | door element with a board surface on `gs_leaf_mat` |
+| Battens, rafters, purlins | beams; `profileAngle` for the roof pitch |
+| Paint on one side of a timber | `ModifyBeams` `segments[].topMaterial`, no extra plate |
+| Roof lining | thin roof with holes, pivot line parallel to the main roof |
+| Roof window that opens | skylight hosted in the roof |
+| Fixed glazing flush with solar panels | glass roof piece filling whole panel fields, no frame; let it start at the eaves like neighbouring glass bands so the roof stays calm. Ask whether the glazing opens before choosing |
+| Masonry arch above a window | window parameters `bMasonryArch`, `gs_masonry_arch_*` (Help: "Rollschicht"); free-standing: object `Ziegelsturz gebogen` |
+| Brick sill | window parameters `gs_sill_outside`, `iSillType`, `gs_brick_sill_*`; free-standing: object `Fenstergesims` |
+| Glazing behind a narrow slit | slit = empty opening in the masonry; behind it one undivided fixed window in the lining wall, larger than the slit group so its frame stays out of sight. A window inside the slit reads as a small window with muntins |
+| Kitchen units | `Unterschrank`, `Arbeitsplatte`, `Einbau Kochfeld` with their sink and tap parameters |
+| Glass partition with posts | curtain wall from a favorite, `primaryPattern` / `secondaryPattern` for the grid |
+| Chimney, stove | objects "Schornstein einzügig" (prefabricated), "Kamin freistehend"; set the chimney height through `ZZYZX`, `dimensions.z` was ignored |
+| Railing on a stair | `CreateRailingsFromPolyline` with a z per node; its bounding box reads 0, so check it in an image |
+
+## Traps
+
+- **Shutters stay invisible although the parameter is on.** The model view option of the view decides
+  (`GetModelViewOptionDetails`: `bWindow3DSunShade_enable`, `iWindow3DSunShade`). In the office
+  template "30 Beispiel Entwurf" switches them off, "40" simplifies them, "50" shows them completely.
+- **The segmental shutter macro ends without geometry** when left, right and top reveal differ.
+- **Changing the library part resets values.** Set `hs` (springing height), height, sill height and
+  sub-floor thickness again and read the bounding box; a front door floated 0.52 m above the floor.
+- **A batch with one unknown parameter fails for the whole element.** Not every part has `hs`.
+- **`profileAngle` sign:** the z extent is the same for both signs. Measure a 0.1 m test beam with
+  anchor TopCenter and compare the position across the roof, not the height.
+- **Find an unknown parameter in the library scripts** (`GetLibraryPartScripts`, then search for `call`
+  and the macro name): the accessory often sits in the part already in use under another name.
+- **Skylights:** read the rafter axes first and place the window inside a rafter bay. Battens and lining
+  have to be split at the new openings. Compute the height of the glass above the floor before
+  promising a view out.
+- **Steel profiles anchor differently from rectangular beams:** after `profileId` the same `zCoordinate`
+  put the beam one profile height too low. Read the bounding box and correct it.
+- **Profile surface keys differ:** beams take `segments[].extrusionMaterial`, columns
+  `segments[].extrusionSurfaceMaterial`, both plus `endsMaterial`.
+- **New stair under beams:** compute headroom at the beam edge and the gap at the exit before creating it.
+- **"layer is hidden" on creation:** `ActivateLayerCombination` in the floor plan window first.
+- **Elements in an inactive design option cannot be deleted:** move them to the active option, delete.
+- **Reusing an ID** that still exists in the own register skips the creation silently. Compare counts.
+- **Locked elements:** if no own script set the lock, leave them and ask the user.
+
+## Attributes
+
+Use the template's building materials, surfaces, lines and fills. Create a new one only when the template
+has no equivalent, and say so. Clean up afterwards with `DeleteAndReplaceAttributes` (first `dryRun`,
+backup of the file before). Painted steel: `Stahl lackiert` with surface `Farbe grau DB 701`.

@@ -3,7 +3,7 @@ name: archicad-automation
 description: "Operates Archicad through the Tapir add-on's JSON API (HTTP ports 19723-19743): inspect projects, create/modify elements, dimensions, layers, attributes, sections, details, layouts, publishing. Use when Archicad or Tapir is to be driven; pair with abstracting-building-models for drawings or scans."
 license: MIT
 metadata:
-  version: 4.7.0
+  version: 4.9.0
   author: weltmaister
 ---
 
@@ -47,6 +47,29 @@ knowledge (traps, measured values, version-specific behaviour) belongs here and 
   trades (see "Documentation views" below).
 - Executing a source-derived building model produced by `abstracting-building-models`
   (use that skill FIRST when the task starts from scans, PDFs, photos, or vague references).
+
+## Gate before the first use of an element type (mandatory)
+
+Applies to every element type and every library part the first time a task creates it — walls and
+windows included, not only "special" workflows. No create call before all five points are done:
+
+1. **Archicad Help** of the version and language in use: `ac_lookup.py help "<element + feature>"
+   --ac <version> --lang <GER|INT|…> --full`. Read how Archicad itself builds the part and which
+   settings the tool offers. An answer of "0 hits" for a common word such as "Morph" means the local
+   index is broken, not that the Help is silent: rebuild it with `build-help`.
+2. **Modelling guideline**: `references/bim-element-modeling-rules.md` — tool choice, classification,
+   structural function, position, story, reference line. This decides the tool BEFORE drawing; the check
+   before the handover only confirms it.
+3. **Library and parameters**: list matching parts (`GetAvailableLibraryParts`) in the project language
+   and read ALL parameters of the candidate and of the element already in place
+   (`GetGDLParametersOfLibraryParts`). Look for the part as a setting of its host first: masonry arches,
+   brick sills, muntins, shutters and trims are window parameters.
+4. **Community** (community.graphisoft.com) when the Help names no clear way or a morph seems necessary.
+5. **One probe** outside the model: create, read back, look at it in 3D, delete.
+
+Write one line per element type into the build notes: `type | Help page | guideline rule | part or tool
+chosen | probe result`. Without that line the type counts as not researched. **A morph needs a written
+reason** naming the alternatives that were tried; "faster to script" is not a reason.
 
 ## Building a whole model: `scripts/build_from_model.py`
 
@@ -122,7 +145,8 @@ a fake Archicad that mirrors live-measured behavior (`python -m unittest discove
       prove a command takes the field as input — verify by read-back. `success:false` from
       `SetElementFields` can still mean the other fields WERE changed (verified AC30). Verified behaviour of the field
       commands: `references/tapir-verified-command-schemas.md` → "Element fields".
-   4. **For a workflow that is new or domain-heavy** (details, sections/elevations, layouts and
+   4. **For every element type at its first use (see the gate above) and for every workflow that is new
+      or domain-heavy** (details, sections/elevations, layouts and
       publishing, stairs and railings, zones, IFC, renovation, design options):
       `ac_lookup.py help "<words>" --ac <Archicad version> --lang <GER|INT|…>` — the matching pages
       of the official Graphisoft Archicad Help **of the version and language in use**, with link and
@@ -138,8 +162,8 @@ a fake Archicad that mirrors live-measured behavior (`python -m unittest discove
       Eigenschaften", "Eigenschaften-Manager…", "Klassifizierungs-Manager…", "Infofenster",
       "Vermessungspunkt", fields "Grundstück Komplette Adresse", "PLZ". A menu path you could not
       confirm is left out rather than invented.
-   5. Then the verified gotchas below and in the references. Routine, already-verified calls need
-      only steps 1 and 5.
+   5. Then the verified gotchas below and in the references. Repeated calls for a type that already has
+      its line in the build notes need only steps 1 and 5.
 
    The Graphisoft Help text is copyrighted: keep the index local, quote only short excerpts with
    their link, never commit it.
@@ -209,7 +233,16 @@ composites, profiles, properties, classifications, zone categories, model view o
 overrides, renovation filters, and layout-book/master-layout conventions. Do not create new
 office conventions when suitable resources already exist in the file; if external guidance
 conflicts with the open file, report the mismatch and ask instead of silently overwriting
-attributes or favorites. The full checklist (source hierarchy, discovery questions, when to ask
+attributes or favorites.
+
+**Standing modelling rules:**
+- Library elements and their parameters before Morphs (`references/library-elements-instead-of-morphs.md`).
+- The template's materials, surfaces, lines and fills before own ones; name every new one in the report.
+- Zone stamps have one text size throughout.
+- Apply `references/bim-element-modeling-rules.md` before drawing (gate above) and check against it again
+  before the handover; state deviations unasked.
+
+The full checklist (source hierarchy, discovery questions, when to ask
 vs. discover) is `references/source-and-office-standard-checklist.md`.
 
 ## Protocol
@@ -319,6 +352,13 @@ check each item for an `elementId` vs. an `error` object.
 | `references/script-ui-palettes.md` | ShowScriptUI palettes: single-slot `SubmitResult` (sequence numbers), close/stop lifecycle, persisting decisions in model properties with a save button, minimized-Archicad trap, relaunching for live checks, Archicad-dialog style values, CEF DPI scaling fix per monitor (`GetDpiForWindow` of the palette, not the system DPI), tooltips for non-specialists (own `#tip` element), selection lists instead of typed keys, open/confirmed bands with multi-select, keeping fold state and scroll across redraws, precise required-field messages + rejection log, progress display during long reads, testing the page JS in node and full click round trips in headless Chromium via Playwright, live capture via `scripts/printwindow_capture.ps1` and chunked transfer. |
 | `references/mep-network-from-ifc.md` | Rebuilding an MEP engineer's pipe network from IFC: merge vs. rebuild per Archicad version, offline IFC census and ifcopenshell extraction, radiator matching in world coordinates, model radiators as source of truth, story assignment, topology from geometry (tolerances), AC26 copy-and-reshape + port read-back placement for HKLSE parts, valve/pump placeholders, joint-gap verification, properties. |
 | `references/heat-load-from-model.md` | Heat load from the model: external-dimension rule of DIN/TS 12831-1 6.1, calculating one building via the rooms selected in Archicad, neighbour-zone search above, where results/assumptions live (properties, IFC Psets), testing the save on a copy in a second hidden Archicad, writing the site location safely. |
+| `references/renovation-building-model-build-and-check.md` | **Load for every existing/demolished/new building model:** order of work with ledger and probes, measured height/side/swing conventions, door threshold cuts, roof valleys, cut height per view, renovation colours with DIN pens, zones in sections, checking renders by numbers, final report. |
+| `references/plan-set-with-title-block.md` | **Load for every sheet set from a model** (plans, roof plan, sections, elevations with title block): order of work, view settings, chains, stamps, collisions, PDF checks, copying back. |
+| `references/photorendering-perspective-on-layout.md` | **Load for every rendering**, exterior or interior: scenes and render times, sun, materials, variant comparison, camera, lamps, image development, presentation sheet. |
+| `references/library-elements-instead-of-morphs.md` | Windows, doors, shutters, battens, claddings, glass walls: which parameter or tool replaces a morph, model view option trap for shutters, template attributes first |
+| `references/site-context-model-from-open-geodata.md` | Umgebungsmodell from state open data (LoD2 CityGML → Morphs, DGM → Mesh with sublines, DOP → base64 Picture, ALKIS parcel, bDOM − DGM → tree objects, winter ALS → leafless trees, forest backdrop fill), local origin and `SetGeoLocation` with meridian convergence, draw order, numeric verification. Trees (incl. leafless and forest fill) belong in every context model. |
+| `references/project-migration-to-new-template.md` + `scripts/dump_attrs.py`, `scripts/compare_template_attrs.py` | Moving a project to a newer version's template attributes: merge (Dazuladen) vs. converting in place, converting a copy to a "native" file (template indices, own attributes from 1000, purge, verification), how pros do it (Attribute-Manager, "Attribute durch Datei ersetzen", Tapir replace/reindex), layers aligned by name without deleting any (deleting a layer deletes section annotations), pens/combinations/MEP systems/override rules/favorites from the template, gate per stage, what Archicad's managers already do vs. the real gap, four-run read-only inventory in hidden Archicads, offline name comparison to an xlsx decision table, drop-down decision workbook (openpyxl data validation, `_xlfn.` formulas), keeping the template's indices (reindex own attributes first, then import by index, replace, split layers), layer mapping from the template's side, the marketplace Template Alignment script and its gaps, Global Library switch limits, migration dialogs. |
+| `references/classification-system-migration.md` | **Load before any change of classification system.** Converting the old system in place so schedules, rules and favorites keep working, property availability, building material classes, schedule comparison, write-protected look-alike system from an IFC hotlink, deleting old systems. |
 | `references/source-and-office-standard-checklist.md` | Source hierarchy, discovery questions, ask-vs-discover rules. |
 | `templates/` | Rebuild-plan and overlay-report templates. |
 

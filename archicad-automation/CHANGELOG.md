@@ -2,6 +2,24 @@
 
 SemVer; `metadata.version` in the SKILL.md frontmatter mirrors the current version.
 
+## [4.9.0] — 2026-12-24
+
+- New mandatory gate before the first use of every element type: Archicad Help, modelling guideline,
+  library parameters, community, one probe; one line per type in the build notes, morphs need a reason.
+- `ac_lookup.py build-help`: reads the changed Archicad 30 sitemap (`.html`, "undefined" prefix); an
+  empty index is refused instead of answering "0 hits" for every query.
+- `library-elements-instead-of-morphs.md`: masonry arch and brick sill as window parameters, slit
+  glazing, fixed roof glazing, kitchen units.
+
+## [4.8.0] — 2026-12-24
+
+- New references: renovation models, plan sets, photorendering, site context from open geodata, project
+  migration, classification system migration (with `dump_attrs.py`, `compare_template_attrs.py`).
+- New `references/library-elements-instead-of-morphs.md`: parameters and tools that replace morphs,
+  shutters hidden by the model view option, library part changes that reset values, template
+  attributes before own ones.
+- `renovation-building-model-build-and-check.md`: zone stamps keep one text size in all rooms.
+
 ## [4.7.0] — 2026-12-14
 
 Synced to Tapir **3.0.0** (846 commands, 4 new), installed on AC26, AC28, AC30 GER and AC30 INT;
