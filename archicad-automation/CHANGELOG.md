@@ -2,6 +2,10 @@
 
 SemVer; `metadata.version` in the SKILL.md frontmatter mirrors the current version.
 
+## [4.9.4] — 2026-12-24
+
+- `library-elements-instead-of-morphs.md`: floor plan symbols of brick lintel objects, cabinet row ends.
+
 ## [4.9.3] — 2026-12-24
 
 - `library-elements-instead-of-morphs.md`: sills as window parameters, base cabinet origin, unreadable window

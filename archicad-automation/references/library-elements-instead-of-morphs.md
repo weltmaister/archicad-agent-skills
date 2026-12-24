@@ -54,6 +54,10 @@ A morph has no parameters, carries no opening logic and must be corrected by han
 - **`Ziegelsturz gebogen` keeps at least 0.02 m rise;** use `Ziegelsturz schräg` for straight courses.
 - **Sills on new windows:** use the window parameters; keep separate objects where the sill has another
   renovation status than the window.
+- **Brick lintel objects draw a rectangle in the floor plan.** Hide it with `ModifyObjects`:
+  `isAutoOnStoryVisibility` false and `visibility.showOnHome` false. 3D, elevations and sections keep the object.
+  Always check the floor plan after replacing morphs, not only the 3D view.
+- **Cabinet rows need closed ends in plan:** `bShowCounterEdgeLeft` / `bShowCounterEdgeRight` on the end cabinets.
 - **`Unterschrank`:** the origin is the rear left corner of the worktop, so a left overhang shifts the cabinet by
   that amount. The body height is `ZZYZX`; plinth and worktop are added to it.
 - **Unreadable window parameters** ("Failed to get parameters", drawn as an empty hole): seen on one segment-arch
