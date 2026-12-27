@@ -3,7 +3,7 @@ name: archicad-automation
 description: "Operates Archicad through the Tapir add-on's JSON API (HTTP ports 19723-19743): inspect projects, create/modify elements, dimensions, layers, attributes, sections, details, layouts, publishing. Use when Archicad or Tapir is to be driven; pair with abstracting-building-models for drawings or scans."
 license: MIT
 metadata:
-  version: 4.9.4
+  version: 4.9.5
   author: weltmaister
 ---
 
@@ -219,6 +219,11 @@ same symbol size.
 steal the foreground focus (verified AC26) — the user can keep working in other programs, but not in
 the same Archicad project. UI automation cannot run "on a separate virtual desktop" in parallel:
 all Windows virtual desktops share one mouse and keyboard, simulated input goes to the visible one.
+
+**Where to run Archicad:** use the visible desktop for design work the user needs to follow or inspect;
+use a hidden desktop for unattended tests and inventories. Work on a local copy, and copy results back
+only if the original file is unchanged.
+
 **Long jobs:** if the shell tool has a short timeout, run scripts detached (`Start-Process … 
 -RedirectStandardOutput log`) and poll the log; a killed client can leave half-done steps (e.g. a
 duplicate drawing) — re-list and clean up. Batched `SetDetailsOfElements` on ~30 elements took

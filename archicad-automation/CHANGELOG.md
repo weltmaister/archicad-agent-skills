@@ -2,6 +2,10 @@
 
 SemVer; `metadata.version` in the SKILL.md frontmatter mirrors the current version.
 
+## [4.9.5] — 2026-12-27
+
+- Added general guidance on choosing a visible desktop for user-inspectable design work and a hidden desktop for unattended tests, using a local copy.
+
 ## [4.9.4] — 2026-12-24
 
 - `library-elements-instead-of-morphs.md`: floor plan symbols of brick lintel objects, cabinet row ends.
