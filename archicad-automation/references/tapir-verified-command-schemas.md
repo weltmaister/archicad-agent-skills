@@ -302,6 +302,54 @@ These fields exist since release 1.5.4; older releases return `4002`. **Verified
 - **`HighlightElements` with an empty `elements` list** clears the highlight (ClearElementHighlight
   + redraw) and thereby also ends the 3D wireframe display switched on via `wireframe3D`.
 
+## Releases 3.1.0 (2026-12-21) and 3.2.0 (2026-12-28), 9 new commands, 846 → 855
+
+No command and no input key was dropped (schema diff 3.0.0 → 3.2.0). Installed 2026-12-29 on AC26, AC28,
+AC30 GER and AC30 INT (SHA-256 = release digest).
+
+- **New in 3.1.0:** `GetRenovationStatusOfElements {elements}`, `SetRenovationStatusOfElements
+  {elementsWithRenovationStatus:[{elementId, renovationStatus}], dryRun?}`.
+- **New in 3.2.0:** `Get3DModelBodiesOfElements {elements?, includeSurfaces?}`; `CreateWallEnds
+  {wallEndsData:[{ownerWallId, end: Beginning|End, libraryPartName?, parameters?, id?}]}` (straight walls
+  only, one per end; a wall end is a Window element); `SetProfileValuesOfElements` (one wall/beam/column);
+  `Get/SetStairSymbolParametersOfDefaults` (tool defaults only, placed stairs do not change);
+  `MoveClassificationItems` (rewrites the whole system by import, items keep their guid);
+  `ShowQuickPick {items:[{id, label, detail?}], multiSelect?, allowCustomText?}` (waits for the user —
+  never call it unattended).
+- **New keys:** `dryRun` on `Recreate{Windows,Doors,Skylights,Zones,Stairs,Railings,CurtainWalls,AngleDimensions}`
+  (41 commands have it now); `SetGDLParametersOfElements readBack`; `SaveCurrentWindowAsImage
+  width/height/resolution`; `ScaleElements factorZ/centerZ` (morphs); `GetDetailsOfElements filters`;
+  `GetViewOptions includeGDLOptions`; `GetCameras cameraSets`; `DeleteNavigatorItems deleteSubsetContents`
+  (AC29+); `ModifyMEPPreferenceTables referenceIdsToAdd`; `SetElementNotificationClient clientId`.
+- **The 3.1.0 notes say `SetDetailsOfElements` "now requires typeSpecificDetails.visible"** — this concerns only
+  the new stair sub-element variant. A plain `{layerIndex}` change still works (measured AC26 + AC28).
+- **Fixes that lift older warnings (release notes, not measured unless listed below):** `ReindexLayers`/
+  `ReindexAttributes` move the conditions of graphic override rules along (3.1.0) and handle attributes used in
+  window/door parameters (3.1.0); `GetSectionsAndElevationsDetails` returns the `databaseId` (3.1.0);
+  `SetLibraries` takes the answer of `GetLibraries` as it is (3.1.0); `CreateObjects`/`CreateLamps` hit story and
+  height also with a section window active (3.1.0); `CreateSurfaces` with `overwriteExisting` replaces the
+  texture picture (3.2.0, #4463); `UpdateDrawings` reports per drawing and fails for one that stays outdated (3.2.0);
+  graphic override rule/combination commands work on AC25/AC26 (3.2.0); `GetLayoutSettings` gives the layout
+  name without its number on AC28+ (3.2.0); `GetCutPolygonsOfElements`, `GetSurfaceQuantitiesOfElements` and
+  `ModifyLabels` with `midCoordinate` alone no longer close Archicad (3.2.0).
+
+### Live checks 3.2.0 (2026-12-29, blank templates)
+
+| | AC26 7004 GER | AC28 7006 GER | AC30 4000 GER | AC30 4000 INT |
+|---|---|---|---|---|
+| `GetAddOnVersion` / loaded module = installed `.apx` | ✓ | ✓ | ✓ | ✓ |
+| all 9 new commands registered | ✓ | ✓ | ✓ | ✓ |
+| `SetRenovationStatusOfElements`: `dryRun` changes nothing, real call reads back `Demolished` | ✓ | ✓ | ✓ | ✓ |
+| `CreateWallEnds` creates; deleting the wall deletes it (`deletedDependentElements`) | created | ✓ | ✓ | ✓ |
+| Morph axes: box 4×1×1, `xAxis` +Y → y 900…904, x 899…900 | ✓ | ✓ | not run | not run |
+| `Get3DModelBodiesOfElements` after `ChangeWindow` to 3D: `present`, morph 6 faces | ✓ | ✓ | not run | not run |
+| `CreateSurfaces` overwrite: new `texture.name`, `mirrorX` true → false | ✓ | ✓ | not run | not run |
+
+- The surface check reads back names and switches only. `texture.name` was already right before the fix while
+  the old picture stayed, so confirm the picture itself in a 3D image.
+- `SaveCurrentWindowAsImage {width:1600, height:900}` of the 3D window: exact on AC28; AC26 wrote
+  1599 × 900 and answered an **error although the file was saved** — check the file, do not just retry.
+
 ## Release 3.0.0 (2026-12-14, 4 new commands, 842 → 846)
 
 Major version for the Tapir Palette rework and progress/cancel support; no command was removed and

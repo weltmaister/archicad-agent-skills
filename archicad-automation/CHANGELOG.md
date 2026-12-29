@@ -2,6 +2,15 @@
 
 SemVer; `metadata.version` in the SKILL.md frontmatter mirrors the current version.
 
+## [4.10.0] — 2026-12-29
+
+- Tapir 3.1.0 / 3.2.0: nine new commands, new keys, corrected morph axes, changed listing of
+  `GetDetailsOfElements`, live checks on AC26, AC28 and AC30 (GER, INT).
+- `Get/SetRenovationStatusOfElements` and `Get3DModelBodiesOfElements` as the recommended way.
+- MCP 1.0.0 / multiconn 0.11.4 targets Tapir 3.1.0: the seven 3.2.0 commands go by direct HTTP.
+- `project-migration-to-new-template.md`: texture overwrite fixed in 3.2.0.
+- Room Heat Load exists in the script marketplace (the old "no such script" note was outdated).
+
 ## [4.9.5] — 2026-12-27
 
 - Added general guidance on choosing a visible desktop for user-inspectable design work and a hidden desktop for unattended tests, using a local copy.

@@ -3,7 +3,7 @@ name: archicad-automation
 description: "Operates Archicad through the Tapir add-on's JSON API (HTTP ports 19723-19743): inspect projects, create/modify elements, dimensions, layers, attributes, sections, details, layouts, publishing. Use when Archicad or Tapir is to be driven; pair with abstracting-building-models for drawings or scans."
 license: MIT
 metadata:
-  version: 4.9.5
+  version: 4.10.0
   author: weltmaister
 ---
 
@@ -34,7 +34,7 @@ check there whether the command exists, which parameters it takes and where its 
 | [/scripts/](https://archicad-api.com/scripts/), [/mcp/](https://archicad-api.com/mcp/), [/start/](https://archicad-api.com/start/), [/roadmap/](https://archicad-api.com/roadmap/) | community scripts and palette, MCP server, installation, planned work |
 
 The website describes the **newest** release; the connected Archicad may run an older one (the
-author's test machine runs Tapir 3.0.0 on AC26, AC28 and AC30 as of 2026-12-14). Always compare with `GetAddOnVersion` and
+author's test machine runs Tapir 3.2.0 on AC26, AC28 and AC30 as of 2026-12-29). Always compare with `GetAddOnVersion` and
 the "since" version of the command, and use `ac_lookup.py cmd <Command> --tapir <version>` for the
 exact schema of the installed release. This skill keeps **no own command list** — only practice
 knowledge (traps, measured values, version-specific behaviour) belongs here and in
@@ -171,7 +171,7 @@ a fake Archicad that mirrors live-measured behavior (`python -m unittest discove
    Ask concise questions only for the last group.
 7. Present non-trivial mutation plans before executing. **Commands that delete or replace run
    with `"dryRun": true` first** when their schema has it (`ac_lookup.py cmd <Command>` shows
-   `?dryRun`; 31 commands in Tapir 2.1.0): `DeleteElements`, `DeleteSelectedElements`,
+   `?dryRun`; 41 commands in Tapir 3.2.0): `DeleteElements`, `DeleteSelectedElements`,
    `DeleteStory`/`SetStories`, `DeleteAttributes`, `DeleteAndReplaceAttributes`,
    `ReindexLayers`/`ReindexAttributes`, `ImportAttributesFromProject`, the property/classification
    delete commands, `SetElementFields`, `SetPropertyValuesOfElements`, `SetClassificationsOfElements`,
@@ -268,7 +268,9 @@ commands — `DuplicateAttributes`, `GetPolygonVertexIdsOfElements`, `Get/SetZon
 0.10.2 on PyPI targets 2.0.2 with 848 commands and adds them — per its release notes, not verified
 live. Tapir 2.1.0 adds no command; MCP 0.7.3 / multiconn 0.11.1 (PyPI 2026-12-08, `TAPIR_VERSION =
 "2.2.0"` in the wheel) knows `ExecuteCommands` but not the four 3.0.0 commands `GetAppCommands`,
-`ExecuteAppCommand`, `ShowScriptProgress`, `TestProgressRing` — send those by direct HTTP). MCP tool names are
+`ExecuteAppCommand`, `ShowScriptProgress`, `TestProgressRing` — send those by direct HTTP; MCP 1.0.0 /
+multiconn 0.11.4 (`SUPPORTED_TAPIR_VERSION = "3.1.0"` in the wheel, not run live) has the 3.0.0 and 3.1.0
+commands but not the seven of 3.2.0). MCP tool names are
 snake_case with a group prefix (`elements_get_element_fields`), not the Tapir names; search with
 `archicad_list_commands` first (e.g. `project_resolve_names`, `elements_delete_elements`; the
 848-command registry of 0.7.2 was checked 2026-12-04). MCP 0.7.1+ returns compact JSON; all
@@ -369,8 +371,8 @@ check each item for an `elementId` vs. an `error` object.
 
 **Community scripts first:** before writing a new Tapir script, search the marketplace
 (`https://archicad-api.com/scripts/`, source `ENZYME-APD/tapir-archicad-automation/tree/main/marketplace`;
-sparse `git clone` + grep is cheaper than the JS page). As of 2026-12-02 there is no envelope/heat-load
-script; as of 2026-12-14 none names walls/slabs/roofs by zone name + compass direction either (nearest:
+sparse `git clone` + grep is cheaper than the JS page). A room heat-load script (*Room Heat Load*,
+EN 12831-1) is in the marketplace since Tapir 3.1.0 — check its result against a hand calculation; as of 2026-12-14 none names walls/slabs/roofs by zone name + compass direction either (nearest:
 `door-window-numbering-by-zone`; outside Tapir the SomeStuff add-on writes `Sync_from{Coord:north_dir_str}`,
 8-point direction per wall from begC/endC/flipped + project north, no zone link); `RoomFinishesFromZones` shows the `GetZoneBoundaries` pattern. Write new scripts in the
 marketplace header format (`# /// tapir` block) so they run from the Tapir palette. Code
@@ -473,6 +475,26 @@ Renovation status is a built-in category property "Umbau-Status" (DynamicBuiltIn
   commands report "element is locked" (Edit > Lock) instead of blaming the layer; stair, mesh,
   zone, label, railing and curtain-wall modifies put the element back when Archicad drops a value.
   Source: 3.0.0 release notes — verify by read-back before relying on one of them.
+- **Tapir 3.1.0 / 3.2.0 (2026-12-21 / 2026-12-28) — what changes for existing scripts:**
+  - **Morph axes were inverted before 3.2.0.** `CreateMorphs`/`ModifyMorphs` now turn a morph the way
+    `xAxis`/`yAxis`/`zAxis` say, and `GetDetailsOfElements` reads them the same way (measured AC26 + AC28:
+    box 4×1×1 with `xAxis` = +Y runs 4 m along y). A script that sent the inverse rotation as a
+    workaround must send the real one now; gate it on `GetAddOnVersion`.
+  - `GetDetailsOfElements` **without** `elements` leaves out zone stamps and the parts of stairs and
+    railings; `filters:["IncludeSubElemObjects"]` brings them back (release notes) — re-check counts taken
+    with older releases before comparing. `elementId` comes only when `fields` lists it or no `elements`
+    are given, and per the release notes no longer double-nested.
+  - **Renovation status:** `Get/SetRenovationStatusOfElements` (≥ 3.1.0; `Existing|New|Demolished`, any UI
+    language, every element type, `dryRun`) replaces the detour over category values. Read-back verified on
+    AC26, AC28, AC30. A door or window in a New or Demolished wall keeps the wall's status (reported as failure).
+  - **Why is an element missing in 3D?** `Get3DModelBodiesOfElements` (≥ 3.2.0) reads the current 3D model
+    without rebuilding it and names the reason. In a session whose 3D window was never opened everything is
+    `absent` / `unknown` — `ChangeWindow {windowType:"3DModel"}` first (measured AC26 + AC28).
+  - `Recreate*` commands have `dryRun` (which labels, dimensions, group would be lost);
+    `SetGDLParametersOfElements {readBack:true}` lists asked/kept per parameter;
+    `CreateWallEnds`, `SetProfileValuesOfElements`, `MoveClassificationItems`, `ShowQuickPick` are new.
+  - Details, fixes that lift older warnings, live checks: `references/tapir-verified-command-schemas.md`
+    → "Releases 3.1.0 and 3.2.0".
 - **Since 2.0.2 some invalid inputs pass the schema check — still so in 2.1.0** (#3223, fix #3224
   merged after the release): `SetGDLDate` (bare integer, date without seconds, month out of
   range are written), `ModifyRoofs`/`ModifyShells` `cutBodyType`, module data without content.

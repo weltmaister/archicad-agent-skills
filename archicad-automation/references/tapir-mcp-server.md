@@ -5,7 +5,8 @@ forks: <https://github.com/SzamosiMate/tapir-archicad-MCP>, PyPI package `tapir-
 entry point `archicad-server`. It talks to the same Tapir commands on port 19723+ through
 `multiconn_archicad`; it is not part of Tapir. State checked 2026-12-04: release 0.7.2
 (multiconn 0.10.2, targets Tapir 2.0.2, 848 registered commands; Tapir 2.1.0
-adds no command). Discovery warns when the installed Tapir differs from the targeted one.
+adds no command). Newest on PyPI 2026-12-29: 1.0.0 (multiconn 0.11.4, targets Tapir 3.1.0; not run live).
+Discovery warns when the installed Tapir differs from the targeted one.
 
 ## Install (the client starts the server; needs `uv` on the Archicad machine)
 

@@ -165,7 +165,7 @@ Archicad (several instances are fine) and save each verified stage under its own
    - **Template check rules query the template's classification system** and report nonsense until the elements are
      moved to it.
    - **Surface textures**: `CreateSurfaces` with `overwriteExisting` can report success and keep the old picture
-     (seen on Tapir 3.0.0: the old file location wins over the new name). A newly created surface takes the
+     (seen on Tapir 3.0.0: the old file location wins over the new name; fixed in 3.2.0 per its release notes, #4463). A newly created surface takes the
      texture. Read `texture.name` back.
 
 **Gate for every stage** (one script, short output, save under a new name only when all pass): element types and
